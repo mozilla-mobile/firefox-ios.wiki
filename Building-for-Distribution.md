@@ -1,0 +1,41 @@
+Building for Distribution
+=========================
+
+Prepare a Python virtualenv, which is needed for the l10n scripts.
+
+The only Python module needed is `lxml`. If you can install it system-wide outside of a virtualenv then that will also work fine.
+
+```
+% virtualenv ~/env
+% source ~/env/bin/activate
+% pip install lxml
+```
+
+If lxml fails to install with errors about `libxml(2)` then you need to install the Xcode command line tools first. And maybe run `xcode-select -s /Applications/Xcode.app` to point things to the right spot.
+
+```
+% cd ~/Projects
+% git clone git@github.com:mozilla/firefox-ios.git firefox-ios-23
+% cd firefox-ios-23
+% git checkout -b builds/AuroraV23
+% git push --set-upstream origin builds/AuroraV23
+% ./checkout.sh
+% scripts/set-build-version 23
+% git status
+% git commit Client/Info.plist Extensions/SendTo/Info.plist Extensions/ShareTo/Info.plist -m 'Updated build number'
+% git add -f Carthage
+% git commit Carthage -m 'Import dependencies'
+% source ~/env/bin/activate
+(env)% scripts/import-locales.sh
+(env)% git add firefox-ios-l10n Client/*.lproj Extensions/SendTo/*.lproj Extensions/ShareTo/*.lproj Client.xcodeproj/project.pbxproj
+(env)% git commit -m 'Import localized files'
+(env)% git push
+```
+
+Clean build folder
+Archive FennecAurora
+Export for Enterprise Deployment as FennecAurora-23.ipa
+
+Clean build folder
+Archive Firefox
+Export to App Store
