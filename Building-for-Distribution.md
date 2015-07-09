@@ -32,10 +32,12 @@ If lxml fails to install with errors about `libxml(2)` then you need to install 
 (env)% git push
 ```
 
-Clean build folder
-Archive FennecAurora
-Export for Enterprise Deployment as FennecAurora-23.ipa
+Aurora build:
+* Clean build folder
+* Archive FennecAurora
+* Export for Enterprise Deployment as FennecAurora-23.ipa
 
-Clean build folder
-Archive Firefox
-Export to App Store
+App store / TestFlight build:
+* Clean build folder
+* Archive Firefox
+* Export to App Store
