@@ -22,7 +22,7 @@ If lxml fails to install with errors about `libxml(2)` then you need to install 
 % ./checkout.sh
 % scripts/set-build-version 23
 % git status
-% git commit Client/Info.plist Extensions/SendTo/Info.plist Extensions/ShareTo/Info.plist -m 'Updated build number'
+% git commit Client/Info.plist Extensions/SendTo/Info.plist Extensions/ShareTo/Info.plist Extensions/ViewLater/Info.plist -m 'Updated build number'
 % git add -f Carthage
 % git commit Carthage -m 'Import dependencies'
 % source ~/env/bin/activate
