@@ -27,7 +27,7 @@ If lxml fails to install with errors about `libxml(2)` then you need to install 
 % git commit Carthage -m 'Import dependencies'
 % source ~/env/bin/activate
 (env)% scripts/import-locales.sh
-(env)% git add firefox-ios-l10n Client/*.lproj Extensions/SendTo/*.lproj Extensions/ShareTo/*.lproj Client.xcodeproj/project.pbxproj
+(env)% git add firefox-ios-l10n Client/*.lproj Extensions/SendTo/*.lproj Extensions/ViewLater/*.lproj Extensions/ShareTo/*.lproj Client.xcodeproj/project.pbxproj
 (env)% git commit -m 'Import localized files'
 (env)% git push
 ```
