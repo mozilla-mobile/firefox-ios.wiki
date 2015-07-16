@@ -8,7 +8,7 @@ The only Python module needed is `lxml`. If you can install it system-wide outsi
 ```
 % virtualenv ~/env
 % source ~/env/bin/activate
-% pip install lxml
+% STATIC_DEPS=true pip install lxml
 ```
 
 If lxml fails to install with errors about `libxml(2)` then you need to install the Xcode command line tools first. And maybe run `xcode-select -s /Applications/Xcode.app` to point things to the right spot.
