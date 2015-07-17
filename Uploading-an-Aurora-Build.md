@@ -4,7 +4,7 @@ Once you have a `FennecAurora-25.ipa` archive file, this is how to put it online
 
 ```
 BUILD=25
-scp FennecAurora-$BUILD.ipa people.mozilla.org:/home/iosbuilds/builds/
+scp FennecAurora-$BUILD.ipa people.mozilla.org:/home/iosbuilds/builds/FennecAurora-$BUILD.ipa
 ssh people.mozilla.org
 chmod 644 /home/iosbuilds/builds/FennecAurora-$BUILD.ipa
 ```
