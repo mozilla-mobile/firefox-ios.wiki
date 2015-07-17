@@ -27,3 +27,5 @@ ln -sf FennecAurora-$BUILD.plist FennecAurora.plist
 ```
 
 (Note that the html file references `FennecAurora-$BUILD.plist`. We alias it to `FennecAurora.plist` because that is what the update check looks for.)
+
+If you want to test before you make the new files current, just point your iOS device at `https://people.mozilla.org/iosbuilds/index-NN.html` and see if the install works.
