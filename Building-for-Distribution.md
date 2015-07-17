@@ -8,6 +8,7 @@ The only Python module needed is `lxml`. If you can install it system-wide outsi
 ```
 % virtualenv ~/env
 % source ~/env/bin/activate
+% brew install libxml2
 % STATIC_DEPS=true pip install lxml
 ```
 
