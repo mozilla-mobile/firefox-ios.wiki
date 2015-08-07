@@ -14,9 +14,9 @@ For the sake of example, the target name for our sample application will be call
 
 * Make sure Xcode is installed on your system
 
-1. Right click on the .xcarchive and selected 'Show Package Contents'
+1. Right click on the .xcarchive and select **_'Show Package Contents'_**
 
-2. Copy the dSYMs/Client.app.dsym and Products/Applications/Client files into a new folder
+2. Copy the **_dSYMs/Client.app.dsym_** and **_Products/Applications/Client_** files into a new folder
 
 3. Copy the .crash log file into the same folder
 
