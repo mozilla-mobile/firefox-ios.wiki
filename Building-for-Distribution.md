@@ -21,9 +21,9 @@ If lxml fails to install with errors about `libxml(2)` then you need to install 
 % git checkout -b builds/AuroraV23
 % git push --set-upstream origin builds/AuroraV23
 % ./checkout.sh
-% scripts/set-build-version 23
 % git status
-% git commit Client/Info.plist Extensions/SendTo/Info.plist Extensions/ShareTo/Info.plist Extensions/ViewLater/Info.plist -m 'Updated build number'
+% vim/emacs Client/Configuration/BaseConfig.xcconfig (Updated Version/Build number as needed)
+% git commit Client/Configuration/BaseConfig.xcconfig -m 'Updated build number'
 % git add -f Carthage
 % git commit Carthage -m 'Import dependencies'
 % source ~/env/bin/activate
