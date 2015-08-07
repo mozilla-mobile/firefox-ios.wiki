@@ -10,23 +10,25 @@ Sometimes we want to be able to grab a .crash from a device directly to debug an
 
 **How to symbolicate .crash logs**
 
+For the sake of example, the target name for our sample application will be called Client.
+
 * Make sure Xcode is installed on your system
 
 1. Right click on the .xcarchive and selected 'Show Package Contents'
 
-2. Copy the dSYMs/<target name>.app.dsym and Products/Applications/<target name> files into a new folder where <target name> is the name of your application target.
+2. Copy the dSYMs/Client.app.dsym and Products/Applications/Client files into a new folder
 
 3. Copy the .crash log file into the same folder
 
 4. (Optional) Before you try symbolicating you can verify that the .crash was indeed generated from this build by running the following command:
 
- `xcrun dwarfdump --uuid <target name>.app/<target name>`
+ `xcrun dwarfdump --uuid Client.app/Client`
 
  The output of this command looks something like:
  
  ```
- UUID: <uuid1> (armv7) <target name>.app/<target name>
- UUID: <uuid2> (arm64) <target name>.app/<target name>
+ UUID: <uuid1> (armv7) Client.app/Client
+ UUID: <uuid2> (arm64) Client.app/Client
  ```
 
  Now, open the .crash log in your favorite text editor and locate the line that starts with 'Binary Images:'. The first line below should contain your target's binary image name and a UUID beside it inside a set of brackets (for example <5451723e95c038029f2a749af0d8b02d>). This UUID should match one of the outputted UUIDs from the dwarfdump command you ran. This also tells you which architecture this .crash should be decoded with.
@@ -52,7 +54,7 @@ Last Exception Backtrace:
 
  I would grab the address (0x1001757d4) and run the following command:
 
- `xcrun atos -o <target name>.app/<target name> -arch <architecture> -l <binary image address> 0x1001757d4`
+ `xcrun atos -o Client.app/Client -arch <architecture> -l <binary image address> 0x1001757d4`
 
  Which will output the following symbolicated line:
 
@@ -60,6 +62,6 @@ Last Exception Backtrace:
 
 7. As useful as symbolicating a single line is, you probably want to symbolicate a set of addresses instead. You can create a .txt file that lists all of the address you're interesting per a line and feed it to the atos command like so:
 
- `xcrun atos -o <target name>.app/<target name> -arch <architecture> -l <binary address> -f addr.txt`
+ `xcrun atos -o Client.app/Client -arch <architecture> -l <binary address> -f addr.txt`
 
  This will print out all of the provided addresses symbolicated.
