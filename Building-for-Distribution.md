@@ -24,8 +24,8 @@ If lxml fails to install with errors about `libxml(2)` then you need to install 
 % git status
 % vim/emacs Client/Configuration/BaseConfig.xcconfig (Updated Version/Build number as needed)
 % git commit Client/Configuration/BaseConfig.xcconfig -m 'Updated build number'
-% git add -f Carthage
-% git commit Carthage -m 'Import dependencies'
+% git add -f Carthage ThirdParty/google-breakpad
+% git commit Carthage ThirdParty/google-breakpad -m 'Import dependencies'
 % source ~/env/bin/activate
 (env)% scripts/import-locales.sh
 (env)% git add firefox-ios-l10n Client/*.lproj Extensions/SendTo/*.lproj Extensions/ViewLater/*.lproj Extensions/ShareTo/*.lproj Client.xcodeproj/project.pbxproj
