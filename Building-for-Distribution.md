@@ -26,6 +26,11 @@ If lxml fails to install with errors about `libxml(2)` then you need to install 
 % git commit Client/Configuration/BaseConfig.xcconfig -m 'Updated build number'
 % git add -f Carthage ThirdParty/google-breakpad
 % git commit Carthage ThirdParty/google-breakpad -m 'Import dependencies'
+```
+
+> If you are building for release (App Store), then please update the `INCOMPLETE_LOCALES` array in the the `import-locales.sh` script so that it lists all the incomplete locales to skip for the import. You can check the status on the [L10N dashboard](https://l10n.mozilla-community.org/~flod/webstatus/?product=firefox-ios). Then call `import-locales.sh` with the `--only-complete` flag to automatically remove these incomplete locales after checking out the SVN repository.
+
+```
 % source ~/env/bin/activate
 (env)% scripts/import-locales.sh
 (env)% git add firefox-ios-l10n Client/*.lproj Extensions/SendTo/*.lproj Extensions/ViewLater/*.lproj Extensions/ShareTo/*.lproj Client.xcodeproj/project.pbxproj
