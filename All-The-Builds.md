@@ -16,38 +16,36 @@ Firefox
 Test
 ====
 
-[need to work out how to do this without an explicit device ID]
-
 Client
 -------
-`xcodebuild test -project Client.xcodeproj -scheme Client -destination 'id=408D4DB6-2B80-4F5B-A33C-F1ECAA222F63'`
+`xcodebuild test -project Client.xcodeproj -scheme Client -destination '<device id>'`
 
 Aurora
 -------
-`xcodebuild test -project Client.xcodeproj -scheme FennecAurora -destination 'id=408D4DB6-2B80-4F5B-A33C-F1ECAA222F63'`
+`xcodebuild test -project Client.xcodeproj -scheme FennecAurora -destination '<device id>'`
 
 Firefox
 -------
-`xcodebuild test -project Client.xcodeproj -scheme Firefox -destination 'id=408D4DB6-2B80-4F5B-A33C-F1ECAA222F63'`
+`xcodebuild test -project Client.xcodeproj -scheme Firefox -destination '<device id>'`
 
 Archive
 =======
 
 Aurora
 ------
-`xcodebuild clean archive -archivePath ./FennecAurora.xcarchive  -project Client.xcodeproj -scheme FennecAurora` 
+`xcodebuild clean archive -archivePath <archive path>  -project Client.xcodeproj -scheme FennecAurora` -sdk iphoneos
 
 Firefox
 -------
-`xcodebuild clean archive -archivePath ./Firefox.xcarchive  -project Client.xcodeproj -scheme Firefox` 
+`xcodebuild clean archive -archivePath <archive path>  -project Client.xcodeproj -scheme Firefox`  -sdk iphoneos
 
 Export
 ======
 
 Aurora
 ------
-`xcodebuild -exportArchive -archivePath ./FennecAurora.xcarchive -exportFormat 'ipa' -exportPath ../Builds/Aurora/Aurora-29a`
+`xcodebuild -exportArchive -archivePath <archive path> -exportFormat 'ipa' -exportPath <export path>`
 
 Firefox
 -------
-`xcodebuild -exportArchive -archivePath ./Firefox.xcarchive -exportFormat app -exportPath ../Builds/Firefox/Firefox-29a`  
+`xcodebuild -exportArchive -archivePath <archive path> -exportFormat app -exportPath <export path>`  
