@@ -33,11 +33,11 @@ Archive
 
 Aurora
 ------
-`xcodebuild clean archive -archivePath <archive path>  -project Client.xcodeproj -scheme FennecAurora` -sdk iphoneos
+`xcodebuild clean archive -archivePath <archive path>  -project Client.xcodeproj -scheme FennecAurora -sdk iphoneos` 
 
 Firefox
 -------
-`xcodebuild clean archive -archivePath <archive path>  -project Client.xcodeproj -scheme Firefox`  -sdk iphoneos
+`xcodebuild clean archive -archivePath <archive path>  -project Client.xcodeproj -scheme Firefox -sdk iphoneos`
 
 Export
 ======
