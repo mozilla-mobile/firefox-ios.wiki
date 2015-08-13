@@ -44,8 +44,8 @@ Export
 
 Aurora
 ------
-`xcodebuild -exportArchive -archivePath <archive path> -exportFormat 'ipa' -exportPath <export path>`
+`xcodebuild -exportArchive -archivePath <archive path> -exportFormat 'ipa' -exportPath <export path> -exportProvisioningProfile 'Fennec Aurora'`
 
 Firefox
 -------
-`xcodebuild -exportArchive -archivePath <archive path> -exportFormat app -exportPath <export path>`  
+`xcodebuild -exportArchive -archivePath <archive path> -exportFormat app -exportPath <export path> -exportProvisioningProfile 'Firefox'`  
