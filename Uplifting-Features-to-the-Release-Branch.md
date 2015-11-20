@@ -6,6 +6,8 @@ With the current model being that development of features land on master, we nee
 
 2. Find the commit hashes of the commit BEFORE the merge of your feature (this should be the last commit on that feature branch) and the last commit on master where you branched your feature branch from. Let's call these FH (feature head) and MB (master base).
 
+Usually you can find the parent you want via `^2`. If your merge is, say, `1e57eac39b9488c3747a76dc63f8b0c58f74c007`, you can use `git log -r "1e57eac39b9488c3747a76dc63f8b0c58f74c007^2"` to see the feature branch parent.
+
 3. Checkout the commit before the merge (`git checkout <FH>`). 
 
 4. Rebase your features commits onto the release branch using the commit the feature branch was started on (MB). This looks like `git rebase --onto <release-branch-name> <MB>`
