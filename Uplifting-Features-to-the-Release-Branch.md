@@ -18,10 +18,22 @@ With the current model being that development of features land on master, we nee
 
 5. Check out your release branch. If this was the last branch you were on, you can use `git checkout -` to flip back and forth.
 
-6. Merge the rebased changes onto your release branch. Typically those rebased changes were your previous head, so you can use `git merge --no-ff -m "Bug 1234567 - Fix frobnicator. r=reviewer (uplift). -`.
+6. Merge the rebased changes onto your release branch. Typically those rebased changes were your previous head, so you can use `git merge --no-ff -m "Bug 1234567 - Fix frobnicator. r=reviewer (uplift)." -`.
 
 7. If you didn't add `-m` to the merge command, enter a descriptive merge commit name for the feature that was uplifted. Include the bug number and the reviewer.
 
 8. If there were any follow-up fixes merged, follow the same process for those (or cherry-pick them into your transplanted branch before merge). If there were any follow-up commits directly to master, you can use `git cherry-pick` to grab them now.
 
 That's it! You should now have the commits that consist of your feature branch overlaid on top of your release branch.
+
+You can push this to the release branch, without forcing.
+
+The commands are summarized below.
+```
+git checkout <FH>
+git rebase --onto <release-branch-name> <MB>
+git checkout <release-branch-name>
+git merge --no-ff -m "Bug 1234567 - Fix frobnicator. r=reviewer (uplift)." -
+git log origin/<release-branch-name>.. # check
+git push origin <release-branch-name>
+```
