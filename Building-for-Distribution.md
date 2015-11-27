@@ -2,7 +2,7 @@ Building for Distribution
 =========================
 
 
-Building Using Fastlane
+## Building Using Fastlane
 ========================
 
 If you are performing an aurora or l10n build you may wish to use fastlane to do the work for you. You can run fastlane from the root directory of your firefox-ios repository folder.
@@ -18,7 +18,7 @@ Running this command will create an ipa and symbols and store them in a `builds`
 % git push --set-upstream origin builds/<build-name>
 ```
 
-Building Manually
+## Building Manually
 ==================
 
 Prepare a Python virtualenv, which is needed for the l10n scripts.
