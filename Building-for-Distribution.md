@@ -15,6 +15,7 @@ Running this command will create an ipa and symbols and store them in a `builds`
 % git pull
 % ./checkout.sh
 % fastlane <aurora|l10n> build:<build-number> version:<version-number> localise:true username:<apple-id>
+% git push --set-upstream origin builds/<build-name>
 ```
 
 Building Manually
