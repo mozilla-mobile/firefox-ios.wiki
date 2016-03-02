@@ -12,6 +12,10 @@ snapshot --project Client.xcodeproj --scheme L10nSnapshotTests \
 
 *It is best to test with a non-english language to make sure you catch cases where you may incorrectly depend on English localizable ui items.*
 
+## How do tests run
+
+dekdjekde
+
 ## Adding accessibility identifiers
 
 The most reliable way to find a button in a UI Test is by using the `accessibilityIdentifier` on elements.
