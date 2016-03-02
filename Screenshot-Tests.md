@@ -8,6 +8,8 @@ This is good for a test run with just one device and one language:
 snapshot --project Client.xcodeproj --erase_simulator --devices "iPhone 6s" --languages "nl" --scheme L10nSnapshotTests
 ```
 
+*It is best to test with a non-english language to make sure you catch cases where you may incorrectly depend on English localizable ui items.*
+
 ## Adding accessibility identifiers
 
 The most reliable way to find a button in a UI Test is by using the `accessibilityIdentifier` on elements.
