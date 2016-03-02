@@ -1,3 +1,25 @@
+
+Adding accessibility identifiers
+
+The most reliable way to find a button in a UI Test is by using the `accessibilityIdentifier` on elements.
+
+Please give the `accessibilityIdentifier` a name that looks like `ClassName.componentName`.
+
+For example, the button to toggle private mode now has a `accessibilityIdentifier` named `"TabTrayController.togglePrivateMode"`. This is long, but it makes it very clear what the button is. It leaves no room for ambiguity or confusion.
+
+Then you can simply use code like this:
+
+```
+func test04PrivateBrowsingTabsEmptyState() {
+    let app = XCUIApplication()
+    app.buttons["URLBarView.tabsButton"].tap() // Open tabs tray
+    app2.buttons["TabTrayController.togglePrivateMode"] // Switch to private mode
+    snapshot("PrivateBrowsingTabsEmptyState-01")
+    app2.buttons["TabTrayController.togglePrivateMode"] // Switch back from private mode
+    app.collectionViews.cells.elementBoundByIndex(0).tap() // Close tabs tray by selecting first tab
+}
+```
+
 Things to know about Screenshot Tests
 
 * You can set enviroinment variables in the `setUp()` method. Currently only `MOZ_SKIP_WHATSNEW` and `MOZ_WIPE_PROFILE` exist.
