@@ -5,7 +5,9 @@ Follow BUILDING.md first and make sure you can run the app in the simulator.
 This is good for a test run with just one device and one language:
 
 ```
-snapshot --project Client.xcodeproj --erase_simulator --devices "iPhone 6s" --languages "nl" --scheme L10nSnapshotTests
+snapshot --project Client.xcodeproj --scheme L10nSnapshotTests \
+  --erase_simulator \ # TODO Not sure if required
+  --devices "iPhone 6s" --languages "nl"
 ```
 
 *It is best to test with a non-english language to make sure you catch cases where you may incorrectly depend on English localizable ui items.*
