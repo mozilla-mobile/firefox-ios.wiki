@@ -1,3 +1,13 @@
+## Running L10N Snapshots
+
+Follow BUILDING.md first and make sure you can run the app in the simulator.
+
+This is good for a test run with just one device and one language:
+
+```
+snapshot --project Client.xcodeproj --erase_simulator --devices "iPhone 6s" --languages "nl" --scheme L10nSnapshotTests
+```
+
 ## Adding accessibility identifiers
 
 The most reliable way to find a button in a UI Test is by using the `accessibilityIdentifier` on elements.
@@ -25,4 +35,3 @@ func test04PrivateBrowsingTabsEmptyState() {
 * The `setUp()` function is called before every test runs? IS THIS CORRECT?
 * Create separate test functions to capture managable units. For example do not combine screenshots for many parts of the app in a single test. Instead create multiple tests.
 * The order of the tests is very important. Xcode runs the tests sorted by name. This is why the tests are currently numbered like `func test01Intro()` and `func test02SettingsScreen()`.
-
