@@ -26,10 +26,8 @@ Then you can simply use code like this:
 func test04PrivateBrowsingTabsEmptyState() {
     let app = XCUIApplication()
     app.buttons["URLBarView.tabsButton"].tap() // Open tabs tray
-    app2.buttons["TabTrayController.togglePrivateMode"] // Switch to private mode
+    app.buttons["TabTrayController.togglePrivateMode"].tap() // Switch to private mode
     snapshot("PrivateBrowsingTabsEmptyState-01")
-    app2.buttons["TabTrayController.togglePrivateMode"] // Switch back from private mode
-    app.collectionViews.cells.elementBoundByIndex(0).tap() // Close tabs tray by selecting first tab
 }
 ```
 
