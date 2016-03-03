@@ -16,6 +16,12 @@ snapshot --project Client.xcodeproj --scheme L10nSnapshotTests \
 
 dekdjekde
 
+## Naming tests and snapshot images
+
+Please give tests a descriptive name that makes it clear what we are screenshotting. Like `IntroScreen` or `ClearPrivateData`.
+
+Please name images like `Settings-01`, `Settings-02`, etc. This way they are grouped together and and up as files named like `iPhone4s-Settings-01.png` which makes it easy to post-process them and group them.
+
 ## Adding accessibility identifiers
 
 The most reliable way to find a button in a UI Test is by using the `accessibilityIdentifier` on elements.
