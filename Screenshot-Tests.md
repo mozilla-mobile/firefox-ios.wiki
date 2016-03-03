@@ -6,7 +6,7 @@ This is good for a test run with just one device and one language:
 
 ```
 snapshot --project Client.xcodeproj --scheme L10nSnapshotTests \
-  --erase_simulator \ # TODO Not sure if required
+  --erase_simulator \
   --devices "iPhone 6s" --languages "nl"
 ```
 
