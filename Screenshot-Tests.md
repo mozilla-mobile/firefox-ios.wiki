@@ -18,9 +18,11 @@ dekdjekde
 
 ## Naming tests and snapshot images
 
-Please give tests a descriptive name that makes it clear what we are screenshotting. Like `IntroScreen` or `ClearPrivateData`.
+Please give tests a descriptive name that makes it clear what we are screenshotting. Like `test01IntroScreen` or `test55ClearPrivateData`.
 
-Please name images like `Settings-01`, `Settings-02`, etc. This way they are grouped together and and up as files named like `iPhone4s-Settings-01.png` which makes it easy to post-process them and group them.
+Tests have a sequence number in the name to ensure that they execute in the right order. Xcode runs the tests alphabetically so if one test depends on the state of another test, this is a simple way to ensure that order is maintained.
+
+Please name `snapshot()` images like `Settings-01`, `Settings-02`, etc. This way they are grouped together and and up as files named like `iPhone4s-Settings-01.png` which makes it easy to post-process them and group them.
 
 ## Adding accessibility identifiers
 
