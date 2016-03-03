@@ -50,3 +50,4 @@ Some random documents that I found useful:
 * http://masilotti.com/ui-testing-cheat-sheet/
 * https://www.bignerdranch.com/blog/ui-testing-in-xcode-7-part-1-ui-testing-gotchas/
 * http://stackoverflow.com/questions/34164660/how-do-i-perform-a-tap-and-drag-in-xcode-ui-test-scripts
+* http://stackoverflow.com/questions/34164660/how-do-i-perform-a-tap-and-drag-in-xcode-ui-test-scripts
