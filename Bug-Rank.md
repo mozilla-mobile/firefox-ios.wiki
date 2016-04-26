@@ -11,4 +11,4 @@ Some guidelines on how to rank a bug. Lower is higher importance.
 7. Something not pixel perfect.
 8. -
 9. -
-10. Not on any list. Not very urgent. We'll get to it when we have time. Contributor bug. Feature or improvement scheduled for some later time.
+10. Not on any list. Not very urgent. We'll get to it when we have time. Feature or improvement scheduled for some later time.
