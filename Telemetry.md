@@ -5,6 +5,8 @@ This page describes the fields that we send in the *Core Ping*. The *Core Ping* 
 
 The *Core Ping* is anonymized and cannot be connected to an individual user. Only aggregate data is used for reporting.
 
+The full *Core Ping* can be seen at [Telemetry/CorePing.swift](https://github.com/mozilla-mobile/firefox-ios/blob/master/Telemetry/CorePing.swift)
+
 defaultMailClient
 -
 
