@@ -1,5 +1,3 @@
-# Activity Stream Telemetry 📊
-
 The New Tab experience for Activity Stream on iOS makes use of a Swift version of the [Ping Centre](https://github.com/mozilla/ping-centre) for sending data to our telemetry servers. 
 
 All pings for the New Tab screen contain the following information ([source](https://github.com/mozilla-mobile/firefox-ios/blob/master/Client/Frontend/Home/ActivityStreamPanel.swift#L657)):
