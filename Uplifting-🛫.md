@@ -1,6 +1,14 @@
-### Uplifting
+### Easy Uplifting  ✅
 
-With the current model being that development of features land on master, we need a way to uplift specific features into the release branch for the next release. To do this using git,
+For patches which only contain one commit, simply running `git cherry-pick <commit>` from the release branch you want to uplift to will suffice. When uplifting PRs with many commits, Github's command line tool [hub](https://github.com/github/hub) makes this a breeze. While on the release branch, running:
+
+`hub am <link to PR>`
+
+You'll be able to overlay the PRs commits onto of the release branch you're interested in uplifting to.
+
+### Advanced Uplifting  ⚠️
+
+Interesting in uplifting without using `hub`? Continue onwards to learn more about transplanting commits and branches using git.
 
 1. Check out master and find the merge commit for the feature you're interested in uplifting. Often a friendly developer will have posted this to the bug, but otherwise you can use `git log --oneline --decorate`.
 
