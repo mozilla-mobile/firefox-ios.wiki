@@ -1,1 +1,0 @@
-### This is where we will put all the docs and notes for the plan to restructure BrowserViewController
