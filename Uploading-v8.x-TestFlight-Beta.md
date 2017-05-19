@@ -27,3 +27,33 @@ export SENTRY_TOKEN=YOUR_SECRET_TOKEN_HERE
 sentry-cli-Darwin-x86_64 --log-level=debug --auth-token $SENTRY_TOKEN \
     upload-dsym --org operations --project firefox-ios-rk dSYMS
 ```
+
+## Uploading iOS Symbols
+
+None of this is awesome:
+
+```
+cd ~/Documents/Symbols
+mkdir tmp
+cd tmp
+pip install symsynd==1.3.0
+pip install click
+wget https://github.com/getsentry/symsynd/archive/1.3.0.tar.gz
+tar xvfz 1.3.0.tar.gz
+```
+
+Generate ZIP files with iOS symbols:
+
+```
+python symsynd-1.3.0/extract-all.py --sdk iOS ~/Library/Developer/Xcode/iOS\ DeviceSupport/10.2.1\ \(14D27\)
+python symsynd-1.3.0/extract-all.py --sdk iOS ~/Library/Developer/Xcode/iOS\ DeviceSupport/10.3.1\ \(14E304\)
+python symsynd-1.3.0/extract-all.py --sdk iOS ~/Library/Developer/Xcode/iOS\ DeviceSupport/10.3.2\ \(14F89\)
+```
+
+Installing the symbols:
+
+Unclear where this needs to happen. I think on the server?
+
+```
+sentry dsym import-system-symbols *.zip
+```
