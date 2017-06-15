@@ -20,6 +20,7 @@ Because Fennec_Enterprise_UITests scheme requires a separate license, XCode will
 Tests under UITests package are considered as 'grey-box' tests, where tests can inject specific configuration or values into the target app prior to testing.  It uses a mix of KIFTest and EarlGrey. 
 * KIFTest link: https://github.com/kif-framework/KIF
 * Earl Grey link: https://github.com/google/EarlGrey
+**If you need to modify the app's settings in order to run tests, then you'll need to write XCUITests**
 
 Initially, KIFTest was used, but Earl Grey was used later to cover the areas where KIF failed on timing/element detection.  
 
@@ -28,12 +29,13 @@ One downside of UITests is that the app does not reset between tests - the same 
 One another thing is that because the tests technically execute as unit tests, one cannot pause the execution and manipulate the UI of the app.  The UI will be frozen, and it will interact only when the test is running.
 
 # XCUITests
-Tests under this package are considered complete black-box tests, with no visibility to the innards of the Firefox iOS app state. This is also the test suite that takes most time, with slightly over an hour of execution time.
+Tests under this package are considered complete black-box tests, with no visibility to the innards of the Firefox iOS app state. This is also the test suite that takes most time, with slightly over an hour of execution time. There are many helpful websites on writing XCUITests, like [this one](http://masilotti.com/ui-testing-cheat-sheet/).
+**If you need to write a black-box UI test, then you'll need to write XCUITests**
 
 One downside of XCUITests is that it appears the SimplePageServer (to prop up mock websites) does not start properly when the XCUITest script calls them. Any solution to this issue will be welcomed.
 
 ## FxScreengraph
-
+This deserves a [separate wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest).  It is strongly recommended to use FxScreenGraph when writing a XCUITest.
 
 # Status
 The UI Test automation status is being updated here: http://bit.ly/2sxBw7Z  You are welcome to take one from our to-do lists and make contributions.
