@@ -20,7 +20,7 @@ Because Fennec_Enterprise_UITests scheme requires a separate license, XCode will
 Tests under UITests package are considered as 'grey-box' tests, where tests can inject specific configuration or values into the target app prior to testing.  It uses a mix of KIFTest and EarlGrey. 
 * KIFTest link: https://github.com/kif-framework/KIF
 * Earl Grey link: https://github.com/google/EarlGrey
-**If you need to modify the app's settings in order to run tests, then you'll need to write XCUITests**
+**If you need to modify the app's settings in order to run tests, then you'll need to write UITest**
 
 Initially, KIFTest was used, but Earl Grey was used later to cover the areas where KIF failed on timing/element detection.  
 
