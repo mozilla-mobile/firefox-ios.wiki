@@ -9,6 +9,8 @@ The tests are listed in XCode under the Test navigator tab. Tests that are not e
 # Schemes
 Currently, Fennec_Enterprise_UITests scheme is executed on Buddybuild for UI Testing, and this scheme can be also used locally to execute tests on simulators. This scheme has additional libraries (Namely, KIFTest and EarlGrey) which are required to run tests in UITests package.  
 
+If you would like to run UITests on Buddybuild for your PR, please change your PR's scheme to Fennec_Enterprise_UITests scheme. (Click the cogwheel icon next to the title of your PR)  But be prepared to wait for next 2 hours.
+
 ## Running on Device
 Because Fennec_Enterprise_UITests scheme requires a separate license, XCode will complain if one tries to run the test on the actual device.  One workaround is to enable UITests/XCUITests in Fennec scheme, as it does not require the enterprise provisioning profile in the Client setting.  However, to run UITests, one must include additional parameters in the Test section of the scheme.
 * On 'Arguments Passed On Launch', add 'FIREFOX_CLEAR_PROFILE' and 'FIREFOX_TEST'
