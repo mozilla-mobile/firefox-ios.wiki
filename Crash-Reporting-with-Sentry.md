@@ -14,11 +14,13 @@ On the server side there is a dashboard that the Firefox for iOS team uses to lo
 
 The server is hosted and maintained by Mozilla. There are no third-parties involved, all crash reports to directly from Firefox for iOS to the Sentry server hosted by Mozilla.
 
-## Data Collection
+## Sentry Reports
 
 A typical Sentry crash report contains three categories of data: device, application, crash.
 
 ### Device Information
+
+Sentry collects basic information about the device the application is running on. Both static (device type) and dynamic (memory in use, boot time).
 
 ```
 model_id: "J82AP",
@@ -34,6 +36,8 @@ type: "device"
 ```
 
 ### Application Information
+
+Sentry collects basic information about Firefox for iOS. The `device_app_hash` is a Sentry generated identifier that allows it to group crash reports for a specific client. This identifier is unique to Sentry and is useless outside of Sentry. It cannot be used to correlate a specific user to a crash. It is also not related to any identifiers that Firefox for iOS uses internally.
 
 ```
 executable_path: "/var/containers/Bundle/Application/07A66DB3-33D8-4C98-ABE6-AE3571A0189C/Client.app/Client",
