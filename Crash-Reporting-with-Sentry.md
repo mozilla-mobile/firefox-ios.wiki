@@ -54,12 +54,18 @@ app_build: "4558"
 
 #### Exception message
 
+Every crash report contains a *reason* - why did this crash happen. Sometimes it is a descriptive message that iOS makes available, other times it is empty.
+
 ```
 NSInternalInconsistencyException - fatalApplication threw exception NSInternalInconsistencyException:
 attempt to delete item 1 from section 0 which only contains 1 items before the update
 ```
 
 #### Images
+
+Every crash report contains a list of *libraries* and *frameworks* that the application links against. These include: Frameworks written by the Firefox for iOS team, Third-Party frameworks that we *link against* and finally *system frameworks*.
+
+The `UUID` fields in these image descriptions are the same for every copy of Firefox for iOS and are not connected to a specific installation, device or user.
 
 ```
 cpu_subtype: 0,
@@ -90,6 +96,8 @@ uuid: "1F670947-59DE-3818-9883-0A3692EDFF0F"
 ```
 
 #### Stack trace
+
+Every crash report contains a *stack trace*, which shows what functions in the Firefox for iOS code led to this crash. It includes names of iOS system functions and FIrefox for iOS functions.
 
 ```
 0   CoreFoundation                  0x30f7ccfe0         __exceptionPreprocess
