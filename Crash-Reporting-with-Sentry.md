@@ -14,4 +14,114 @@ On the server side there is a dashboard that the Firefox for iOS team uses to lo
 
 The server is hosted and maintained by Mozilla. There are no third-parties involved, all crash reports to directly from Firefox for iOS to the Sentry server hosted by Mozilla.
 
-## 
+## Data Collection
+
+A typical Sentry crash report contains three categories of data: device, application, crash.
+
+### Device Information
+
+```
+model_id: "J82AP",
+family: "iOS",
+arch: "arm64",
+storage_size: 31989477376,
+free_memory: 206585856,
+memory_size: 2084569088,
+boot_time: "2017-07-22T20:24:34Z",
+model: "iPad5,4",
+usable_memory: 1860943872,
+type: "device"
+```
+
+### Application Information
+
+```
+executable_path: "/var/containers/Bundle/Application/07A66DB3-33D8-4C98-ABE6-AE3571A0189C/Client.app/Client",
+app_identifier: "org.mozilla.ios.Firefox",
+device_app_hash: "971aee19c94f2ec9b35518973bd306020745cabb",
+build_type: "app store",
+app_start_time: "2017-07-25T13:57:23Z",
+app_version: "8.0",
+type: "app",
+app_build: "4558"
+```
+
+### Crash Information
+
+#### Images
+
+```
+cpu_subtype: 0,
+name: "/var/containers/Bundle/Application/07A66DB3-33D8-4C98-ABE6-AE3571A0189C/Client.app/Client",
+revision_version: 0,
+major_version: 0,
+image_vmaddr: "0x100000000",
+image_addr: "0x100060000",
+minor_version: 0,
+cpu_type: 16777228,
+image_size: 3571712,
+type: "apple",
+uuid: "D16EC59F-2361-3621-A62F-AB41F5F0F869"
+```
+
+```
+cpu_subtype: 0,
+name: "/System/Library/Frameworks/Accelerate.framework/Frameworks/vImage.framework/vImage",
+revision_version: 0,
+major_version: 331,
+image_vmaddr: "0x1826db000",
+image_addr: "0x18f347000",
+minor_version: 5,
+cpu_type: 16777228,
+image_size: 2732032,
+type: "apple",
+uuid: "1F670947-59DE-3818-9883-0A3692EDFF0F"
+```
+
+#### Stack trace
+
+```
+0   CoreFoundation                  0x30f7ccfe0         __exceptionPreprocess
+1   libobjc.A.dylib                 0x30cdb4538         objc_exception_throw
+2   CoreFoundation                  0x30f7cceb4         +[NSException raise:format:arguments:]
+3   Foundation                      0x310d7a720         -[NSAssertionHandler handleFailureInMethod:object:file:lineNumber:description:]
+4   UIKit                           0x31c446d24         -[UICollectionView _endItemAnimationsWithInvalidationContext:tentativelyForReordering:animator:]
+5   UIKit                           0x31bd09f1c         -[UICollectionView _updateRowsAtIndexPaths:updateAction:]
+6   Client                          0x2000c9e9c         specialized TopTabsViewController.((reloadData in _3434E9307FC2B0225EF0EAC66FE81010)() -> ()).(closure #1) (TopTabsViewController.swift:454)
+7   Client                          0x2000c5304         [inlined] TopTabsViewController.((reloadData in _3434E9307FC2B0225EF0EAC66FE81010)() -> ()).(closure #1)
+8   Client                          0x2000c5304         partial apply for TopTabsViewController.((reloadData in _3434E9307FC2B0225EF0EAC66FE81010)() -> ()).(closure #1)
+9   UIKit                           0x31bb733dc         +[UIView(UIViewAnimationWithBlocks) _setupAnimationWithDuration:delay:view:options:factory:animations:start:animationStateGenerator:completion:]
+10  UIKit                           0x31bcb7a24         +[UIView(UIViewAnimationWithBlocks) animateWithDuration:animations:completion:]
+11  Client                          0x2000c0150         TopTabsViewController.(reloadData in _3434E9307FC2B0225EF0EAC66FE81010)() -> () (TopTabsViewController.swift:463)
+12  Client                          0x2000c2e60         [inlined] TopTabsViewController.tabManager(TabManager, didSelectedTabChange : Tab?, previous : Tab?) -> ()
+13  Client                          0x2000c2e60         @objc TopTabsViewController.tabManager(TabManager, didSelectedTabChange : Tab?, previous : Tab?) -> ()
+14  Client                          0x2000c3084         [inlined] dynamic TopTabsViewController.tabManager(TabManager, didSelectedTabChange : Tab?, previous : Tab?) -> ()
+15  Client                          0x2000c3084         protocol witness for TabManagerDelegate.tabManager(TabManager, didSelectedTabChange : Tab?, previous : Tab?) -> () in conformance TopTabsViewController (TopTabsViewController.swift:497)
+16  Client                          0x20025945c         [inlined] specialized TabManager.(selectTab(Tab?, previous : Tab?) -> ()).(closure #1) (TabManager.swift:192)
+17  Client                          0x20025945c         [inlined] TabManager.(selectTab(Tab?, previous : Tab?) -> ()).(closure #1) (TabManager.swift:192)
+18  Client                          0x20025945c         [inlined] thunk
+19  Client                          0x20025945c         [inlined] specialized Sequence.forEach((A.Iterator.Element) throws -> ()) throws -> ()
+20  Client                          0x20025945c         specialized TabManager.selectTab(Tab?, previous : Tab?) -> () (TabManager.swift:192)
+21  Client                          0x2000c1970         [inlined] TabManager.selectTab(Tab?, previous : Tab?) -> ()
+22  Client                          0x2000c1970         TopTabsViewController.togglePrivateModeTapped() -> () (TopTabsViewController.swift:215)
+23  Client                          0x2000c1a40         @objc TopTabsViewController.togglePrivateModeTapped() -> ()
+24  UIKit                           0x31bb73010         -[UIApplication sendAction:to:from:forEvent:]
+25  UIKit                           0x31bb72f90         -[UIControl sendAction:to:forEvent:]
+26  UIKit                           0x31bb5d504         -[UIControl _sendActionsForEvents:withEvent:]
+27  UIKit                           0x31bb72874         -[UIControl touchesEnded:withEvent:]
+28  UIKit                           0x31bb72390         -[UIWindow _sendTouchesForEvent:]
+29  UIKit                           0x31bb6d728         -[UIWindow sendEvent:]
+30  UIKit                           0x31bb3e33c         -[UIApplication sendEvent:]
+31  UIKit                           0x31c338014         __dispatchPreprocessedEventFromEventQueue
+32  UIKit                           0x31c332770         __handleEventQueue
+33  UIKit                           0x31c332b9c         __handleHIDEventFetcherDrain
+34  CoreFoundation                  0x30f77b42c         __CFRUNLOOP_IS_CALLING_OUT_TO_A_SOURCE0_PERFORM_FUNCTION__
+35  CoreFoundation                  0x30f77ad04         __CFRunLoopDoSources0
+36  CoreFoundation                  0x30f7789a8         __CFRunLoopRun
+37  CoreFoundation                  0x30f6a8da4         CFRunLoopRunSpecific
+38  GraphicsServices                0x312b78074         GSEventRunModal
+39  UIKit                           0x31bba3058         UIApplicationMain
+40  Client                          0x2000695dc         main (main.swift:16)
+41  libdyld.dylib                   0x30d6ca59c         start
+```
+
