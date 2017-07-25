@@ -48,6 +48,13 @@ app_build: "4558"
 
 ### Crash Information
 
+#### Exception message
+
+```
+NSInternalInconsistencyException - fatalApplication threw exception NSInternalInconsistencyException:
+attempt to delete item 1 from section 0 which only contains 1 items before the update
+```
+
 #### Images
 
 ```
