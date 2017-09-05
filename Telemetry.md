@@ -1,7 +1,7 @@
 Telemetry
 =========
 
-This page describes the fields that we send in the *Core Ping*. The *Core Ping* is sent periodically when the app goes into the background. It is an opt-out telemetry ping that you can disable via *Settings* → *Send Anonymous Usage Data*.
+This page describes the fields that we send in the *Core Ping*. The *Core Ping* is sent periodically when the app goes into the background. It is an opt-out telemetry ping that you can disable via *Settings* → *Send Usage Data*.
 
 The *Core Ping* is anonymized and cannot be connected to an individual user. Only aggregate data is used for reporting.
 
