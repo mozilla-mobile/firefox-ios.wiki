@@ -43,5 +43,6 @@ If you want real-time feedback then just remove the log redirection temporarily 
 
 ### Running from Xcode
 
-## Working on tests
+Running tests from Xcode is as simple as changing the current scheme to *L10n Snapshot Tests* and selecting an iPhone simulator. Then hit the little diamond next to a test and it will build and run in the selected simulator.
 
+This is a normal test session so you can set breakpoints, look at the logs, etc. Screenshots made with the `snapshot()` method are not saved anywhere I think, but you can go into the *Report Navigator* and see the screenshots that Xcode made as part of your test run.
