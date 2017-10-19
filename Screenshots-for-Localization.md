@@ -45,4 +45,21 @@ If you want real-time feedback then just remove the log redirection temporarily 
 
 Running tests from Xcode is as simple as changing the current scheme to *L10n Snapshot Tests* and selecting an iPhone simulator. Then hit the little diamond next to a test and it will build and run in the selected simulator.
 
-This is a normal test session so you can set breakpoints, look at the logs, etc. Screenshots made with the `snapshot()` method are not saved anywhere I think, but you can go into the *Report Navigator* and see the screenshots that Xcode made as part of your test run.
+This is a normal test session so you can set breakpoints, look at the logs, etc. 
+
+Screenshots made with the `snapshot()` method are saved in `$HOME/Library/Caches/tools.fastlane/screenshots`, 
+
+You will need to create this directory before you start, otherwise you get lots of errors.
+
+```
+# Create the screenshots directory
+mkdir -p ~/Library/Caches/tools.fastlane/screenshots
+```
+
+Then looking at them:
+```
+# Look at the screenshots you made from Xcode.
+open ~/Library/Caches/tools.fastlane/screenshots -a preview
+```
+
+You can also go into the *Report Navigator* and see the screenshots that Xcode made as part of your test run.
