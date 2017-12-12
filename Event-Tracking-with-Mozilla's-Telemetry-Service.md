@@ -78,47 +78,58 @@ If the ping was received successfully, the server responds with an HTTP `200` st
 
 The event ping contains a list of events ([see event format on readthedocs.io](https://firefox-source-docs.mozilla.org/toolkit/components/telemetry/telemetry/collection/events.html)) for the following actions:
 
-### Sessions
+### App Lifecycle
 
-| Event                                    | category | method     | object | value  |
-|------------------------------------------|----------|------------|--------|--------|
-| Start session (App is in the foreground) | action   | foreground | app    |        |
-| Stop session (App is in the background)  | action   | background | app    |        |
+| Event                               | category | method     | object | value  |
+|-------------------------------------|----------|------------|--------|--------|
+| App is foregrounded (session start) | action   | foreground | app    |        |
+| App is backgrounded (session end)   | action   | background | app    |        |
 
-### Browsing
+### Bookmarks
 
-| Event                                  | category | method                | object          | value         | extras     |
-|----------------------------------------|----------|-----------------------|-----------------|---------------|------------|
-| URL entered                            | action   | type_url              | search_bar      |               |            |
-| Paste and Go                           | action   | click                 | paste_and_go    |               |            |
-| Search hint clicked ("Search for ..")  | action   | select_query          | search_bar      |               |            |
-| Focus opened from extension            | action   | opened_from_extension | app             |               |            |
-| User opened external link from Focus   | action   | open                  | request_handler | external link |            |
-| User cancelled opening external link   | action   | cancel                | request_handler | external link |            |
-| User clicked a new link on webpage     | action   | click                 | website_link    |               |            |
-| Autofill popup is shown                | action   | show                  | autofill        |               |            |
-| Autofill performed                     | action   | click                 | autofill        |               |            |
+| Event                                             | category | method                | object            | value                 | extras                      |
+|---------------------------------------------------|----------|-----------------------|-------------------|-----------------------|-----------------------------|
+| View Bookmarks list from Home Panel tab button    | action   | view                  | bookmarks-panel   | home-panel-tab-button |                             |
+| View Bookmarks list from App Menu                 | action   | view                  | bookmarks-panel   | app-menu              |                             |
+| Add Bookmark from Page Action Menu                | action   | add                   | bookmark          | page-action-menu      |                             |
+| Add Bookmark from Share Menu                      | action   | add                   | bookmark          | share-menu            |                             |
+| Add Bookmark from Activity Stream context menu    | action   | add                   | bookmark          | activity-stream       |                             |
+| Delete Bookmark from Page Action Menu             | action   | delete                | bookmark          | page-action-menu      |                             |
+| Delete Bookmark from Activity Stream context menu | action   | delete                | bookmark          | activity-stream       |                             |
+| Delete Bookmark from Home Panel via long-press    | action   | delete                | bookmark          | bookmarks-panel       | { "gesture": "long-press" } |
+| Delete Bookmark from Home Panel via swipe         | action   | delete                | bookmark          | bookmarks-panel       | { "gesture": "swipe" }      |
+| Open Bookmark from Awesomebar search results      | action   | open                  | bookmark          | awesomebar-results    |                             |
+| Open Bookmark from Home Panel                     | action   | open                  | bookmark          | bookmarks-panel       |                             |
+
+### Reader Mode
+
+| Event                                          | category | method                | object                   | value               | extras     |
+|------------------------------------------------|----------|-----------------------|--------------------------|---------------------|------------|
+| Open Reader Mode                               | action   | tap                   | reader-mode-open-button  |                     |            |
+| Leave Reader Mode                              | action   | tap                   | reader-mode-close-button |                     |            |
+
+### Reading List
+
+| Event                                          | category | method                | object            | value               | extras     |
+|------------------------------------------------|----------|-----------------------|-------------------|---------------------|------------|
+| Add item to Reading List from Toolbar          | action   | add                   | reading-list-item | reader-mode-toolbar |            |
+| Add item to Reading List from Share Extension  | action   | add                   | reading-list-item | share-extension     |            |
+| Add item to Reading List from Page Action Menu | action   | add                   | reading-list-item | page-action-menu    |            |
+| Open item from Reading List                    | action   | open                  | reading-list-item |                     |            |
+| Delete item from Reading List from Toolbar     | action   | delete                | reading-list-item | reader-mode-toolbar |            |
+| Delete item from Reading List from Home Panel  | action   | delete                | reading-list-item | reading-list-panel  |            |
+| Mark Item As Read                              | action   | tap                   | reading-list-item | mark-as-read        |            |
+| Mark Item As Unread                            | action   | tap                   | reading-list-item | mark-as-unread      |            |
 
 ### Settings
 
 | Event                          | category | method    | object                  | value | extras               |
-|--------------------------------|----------|-----------|-------------------------|-------|--------------------------
-| Setting changed                | action   | change    | setting                 | <key> | `{ "to": <value> }`  |
-| Opened settings                | action   | click     | settings_button         |       |                      |
-| Removed custom Domain          | action   | removed   | custom_domain           |       |                      |
-| Reordered custom Domain        | action   | reordered | custom_domain           |       |                      |
-| Changed custom Domain          | action   | change    | custom_domain           |       |                      |
-
-### Tracking Protection
-
-| Event                          | category | method    | object                     | value | extras               |
-|--------------------------------|----------|-----------|----------------------------|-------|--------------------------
-| Closed T.P. Drawer             | action   | close     | tracking_protection_drawer |       |                      |
-| Opened T.P. Drawer             | action   | open      | tracking_protection_drawer |       |                      |
-| T.P. Setting Changed           | action   | change    | tracking_protection_toggle |       | `{ "to": <value> }`  |
+|--------------------------------|----------|-----------|-------------------------|-------|----------------------|
+| Setting changed                | action   | change    | setting                 | <key> | { "to": <value> }    |
 
 ## Limits
 
+* An event ping will not be sent until at least 3 events are recorded
 * An event ping will contain up to but no more than 500 events
 * No more than 40 pings per type (core/event) are stored on disk for upload at a later time
 * No more than 100 pings are sent per day
