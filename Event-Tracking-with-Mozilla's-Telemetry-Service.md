@@ -127,6 +127,13 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 |--------------------------------|----------|-----------|-------------------------|-------|----------------------|
 | Setting changed                | action   | change    | setting                 | <key> | { "to": (value) }    | 
 
+### QR Codes
+
+| Event                          | category | method    | object                  |
+|--------------------------------|----------|-----------|-------------------------|
+| URL-based QR code scanned      | action   | scan      | qr-code-url             |
+| Non-URL-based QR code scanned  | action   | scan      | qr-code-text            |
+
 ## Limits
 
 * An event ping will not be sent until at least 3 events are recorded
