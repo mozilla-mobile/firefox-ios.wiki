@@ -2,12 +2,12 @@
 This wiki is to describe the state of test automation in Firefox for iOS.
 
 # Current Status
-In master branch, every check in is verified with unit test suite upon merge. It is also enabled by default on Buddybuild when a build is triggered via a PR request.  However, UI tests are scheduled to execute on master branch once per day due to its size.  It takes about 2 hours to complete on buddybuild.
+In master branch, every check in is verified with unit test suite upon merge. It is also enabled by default on Buddybuild when a build is triggered via a PR request.  However, UI/XCUI tests are scheduled to execute on master branch, and on release branches, once per day due to its size.  It takes about 2 hours to complete on buddybuild.
 
 The tests are listed in XCode under the Test navigator tab. Tests that are not enabled for the selected scheme would be greyed out.
 
 # Schemes
-Currently, Fennec_Enterprise_UITests scheme is executed on Buddybuild for UI Testing, and this scheme can be also used locally to execute tests on simulators. This scheme has additional libraries (Namely, KIFTest and EarlGrey) which are required to run tests in UITests package.  
+Currently, Fennec_Enterprise_UITests scheme is executed on Buddybuild for UI Testing, Fennec_Enterprise_XCUITest and Fennec_Enterprise_XCUITest_iPad for XCUI Tests. These schemes can be also used locally to execute tests on simulators. Fennec_Enterprise_UITests scheme has additional libraries (Namely, KIFTest and EarlGrey) which are required to run tests in UITests package.  For Fennec_Enterprise_XCUITests schemas MappaMundi library is required.
 
 If you would like to run UITests on Buddybuild for your PR, please change your PR's scheme to Fennec_Enterprise_UITests scheme. (Click the cogwheel icon next to the title of your PR)  But be prepared to wait for next 2 hours.
 
@@ -38,7 +38,7 @@ One downside of XCUITests is that it appears the SimplePageServer (to prop up mo
 This deserves a [separate wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest).  It is strongly recommended to use FxScreenGraph when writing a XCUITest.
 
 # Status
-The UI Test automation status is being updated here: http://bit.ly/2sxBw7Z  You are welcome to take one from our to-do lists and make contributions.
+The UI/XCUI Test automation status is being updated here: http://bit.ly/2sxBw7Z  You are welcome to take one from our to-do lists and make contributions.
 
 # Questions
 Please send questions to npark@mozilla.com or ping :njpark in mozilla irc.
