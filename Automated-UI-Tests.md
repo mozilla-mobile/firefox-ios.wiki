@@ -34,6 +34,31 @@ Tests under this package are considered complete black-box tests, with no visibi
 
 One downside of XCUITests is that it appears the SimplePageServer (to prop up mock websites) does not start properly when the XCUITest script calls them. Any solution to this issue will be welcomed.
 
+When launching these tests the app will start from a clean state, like a fresh install everytime. There are some ways to change this behaviour in order to have data pre-loaded or to start from a different initial state:
+
+### Data pre-loaded
+So far, prepopulating the History and Bookmarks is possible by loading the Browser DB created while browsing into the app. This DB is created and stored in real devices or simulators and can be found in a similar path:
+
+``` ~/Library/Developer/CoreSimulator/Devices/67435AFB-B729-4FC9-9AE1-D4B87B3E1690/data/Containers/Shared/AppGroup/0BCCF7DE-43EE-4E71-A030-63C667336BDE/profile.profile/browser.db```
+
+Then the DB file has to be copied to the [test-fixtures](https://github.com/mozilla-mobile/firefox-ios/tree/master/test-fixtures) folder. Now it could be used by any existing or new XCUITest:
+
+```
+   func testWithPrepopulatedDB() {
+        let file = "NameYourDB-browser.db"
+        let arg = LaunchArguments.LoadDatabasePrefix + file
+        app.terminate()
+        restart(app, args: [LaunchArguments.SkipIntro, LaunchArguments.SkipWhatsNew, arg])
+        // Now there will be items in the History and/or Bookmarks
+        ...
+   }
+```
+Further work to be able to get different prepopulated data, like Logins DB is [ongoing](https://bugzilla.mozilla.org/show_bug.cgi?id=1438110)
+
+### Change inital state
+In order to be able to change the initial state of the app is possible to use arguments when launching the app. There are already some defined [here](https://github.com/mozilla-mobile/firefox-ios/blob/master/Shared/LaunchArguments.swift).
+Using these arguments allows us to, for example, skip the intro or clear profile. Check how the defined ones [work](https://github.com/mozilla-mobile/firefox-ios/blob/master/Client/Application/TestAppDelegate.swift). In addition to those, more arguments can be added for example to start the app with a different setting by default, using one of the already defined [PrefsKeys](https://github.com/mozilla-mobile/firefox-ios/blob/9e0c46607a5f6c24f64fc59d01dd9742e0c3419e/Shared/Prefs.swift) or adding a new one.  
+
 ## FxScreengraph
 This deserves a [separate wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest).  It is strongly recommended to use FxScreenGraph when writing a XCUITest.
 
