@@ -39,7 +39,7 @@ When launching these tests the app will start from a clean state, like a fresh i
 ### Data pre-loaded
 So far, prepopulating the History and Bookmarks is possible by loading the Browser DB created while browsing into the app. This DB is created and stored in real devices or simulators and can be found in a similar path:
 
-``` ~/Library/Developer/CoreSimulator/Devices/67435AFB-B729-4FC9-9AE1-D4B87B3E1690/data/Containers/Shared/AppGroup/0BCCF7DE-43EE-4E71-A030-63C667336BDE/profile.profile/browser.db```
+``` ~/Library/Developer/CoreSimulator/Devices/<DeviceID>/data/Containers/Shared/AppGroup/<AppGroupID>/profile.profile/browser.db```
 
 Then the DB file has to be copied to the [test-fixtures](https://github.com/mozilla-mobile/firefox-ios/tree/master/test-fixtures) folder. Now it could be used by any existing or new XCUITest:
 
@@ -53,6 +53,13 @@ Then the DB file has to be copied to the [test-fixtures](https://github.com/mozi
         ...
    }
 ```
+The ability to store and access the generated DB could be very useful for future tests and different tests scenarios. For example, it is possible to create a script which runs different tests and manages the DB so that it can be used for others. Please see [video example here](https://youtu.be/OKsdn5tkMec)
+  1. TestA is launched. It creates a browser DB.
+  2. DB is saved and stored correctly.
+  3. TestB is launched. It uses the previous created DB.
+
+From here many more options are available for testing.
+
 Further work to be able to get different prepopulated data, like Logins DB is [ongoing](https://bugzilla.mozilla.org/show_bug.cgi?id=1438110)
 
 ### Change inital state
