@@ -111,7 +111,7 @@ uuid: "1F670947-59DE-3818-9883-0A3692EDFF0F"
 
 #### Stack trace
 
-Every crash report contains a *stack trace*, which shows what functions in the Firefox for iOS code led to this crash. It includes names of iOS system functions and FIrefox for iOS functions.
+Every crash report contains a *stack trace*, which shows what functions in the Firefox for iOS code led to this crash. It includes names of iOS system functions and Firefox for iOS functions.
 
 ```
 0   CoreFoundation                  0x30f7ccfe0         __exceptionPreprocess
