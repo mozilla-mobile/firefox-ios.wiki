@@ -1,6 +1,6 @@
 # Firefox iOS Telemetry Info
-- [Event-Tracking-with-Mozilla's-Telemetry-Service](../Event-Tracking-with-Mozilla's-Telemetry-Service)
-- [Activity-Stream-Telemetry](../Activity-Stream-Telemetry)
+- [Event-Tracking-with-Mozilla's-Telemetry-Service](Event-Tracking-with-Mozilla's-Telemetry-Service)
+- [Activity-Stream-Telemetry](Activity-Stream-Telemetry)
 
 # "Firefox iOS won't build!"
 
