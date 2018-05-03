@@ -144,6 +144,18 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | URL-based QR code scanned      | action   | scan      | qr-code-url             |
 | Non-URL-based QR code scanned  | action   | scan      | qr-code-text            |
 
+
+### App Share Extension
+
+| Event                          | category | method    | object                  |
+|--------------------------------|----------|-----------|-------------------------|
+| Send to device tapped    | app-extension-action   | send-to-device    |  "url"  |
+| Open in firefox tapped | app-extension-action   | application-open-url    | "url"  |
+| Bookmark this page tapped | app-extension-action   | bookmark-this-page   | "url"  |
+| Add to reading list tapped | app-extension-action   | add-to-reading-list    | "url"  |
+
+"url" is an object code, literally "url", not an URL itself.
+
 ## Limits
 
 * An event ping will not be sent until at least 3 events are recorded
