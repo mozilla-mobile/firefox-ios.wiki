@@ -4,6 +4,8 @@ Firefox for iOS uses Mozilla's own [Telemetry](https://gecko.readthedocs.io/en/l
 
 The app uses Mozilla's own framework linked into Firefox for iOS and a [data collection service](https://wiki.mozilla.org/Telemetry) run by Mozilla. The framework is open source and MPL 2.0 licensed. It is hosted at [https://github.com/mozilla-mobile/telemetry-ios](https://github.com/mozilla-mobile/telemetry-ios). Firefox for iOS pulls in an unmodified copy of the framework via [Carthage](https://github.com/Carthage/Carthage).
 
+<sup>Example of bug to add telemetry: https://bugzilla.mozilla.org/show_bug.cgi?id=1455672</sup>
+
 ## Telemetry Pings
 
 The Telemetry framework collects and sends two types of pings to Mozilla's Telemetry backend:
