@@ -44,6 +44,16 @@ These parameters are documented at [https://firefox-source-docs.mozilla.org/tool
 
 If the ping was received successfully, the server responds with an HTTP `200` status code.
 
+#### Additional items added to the Core Ping
+
+- defaultMailClient
+
+The defaultMailClient field contains the URL scheme of the mail client that the user wants to use for mailto: links. It is used to measure usage of this feature, to see how effective feature promotion campaigns are and to report back to third-party mail clients what percentage of users is using their client. Duration: There is no intent to remove this field.
+
+- defaultNewTabExperience
+
+The defaultNewTabExperience field contains the name of the view that the user wants to see on new tabs. For example History, Homepage or Blank. It is used to measure usage of this feature, to see how effective feature promotion campaigns are and to establish a baseline number for when we introduce the new Activity Stream features. Duration: There is no intent to remove this field.
+
 ### Event Ping
 
 #### Request
