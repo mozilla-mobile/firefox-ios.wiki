@@ -155,6 +155,7 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | Open in firefox tapped | app-extension-action   | application-open-url    | "url"/"searchText"  |
 | Bookmark this page tapped | app-extension-action   | bookmark-this-page   | "url"  |
 | Add to reading list tapped | app-extension-action   | add-to-reading-list    | "url"  |
+| Load in Background tapped | app-extension-action   | load-in-background    | "url"  |
 
 "url" is an object code, literally "url", not an URL itself.
 
