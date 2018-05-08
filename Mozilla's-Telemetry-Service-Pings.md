@@ -152,7 +152,7 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | Event                          | category | method    | object                  |
 |--------------------------------|----------|-----------|-------------------------|
 | Send to device tapped    | app-extension-action   | send-to-device    |  "url"  |
-| Open in firefox tapped | app-extension-action   | application-open-url    | "url"/"searcText"  |
+| Open in firefox tapped | app-extension-action   | application-open-url    | "url"/"searchText"  |
 | Bookmark this page tapped | app-extension-action   | bookmark-this-page   | "url"  |
 | Add to reading list tapped | app-extension-action   | add-to-reading-list    | "url"  |
 
