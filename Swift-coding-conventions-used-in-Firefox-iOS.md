@@ -7,9 +7,10 @@ Callers expect `completion` blocks to run on the main thread, this helps to cont
 ```
 func exampleOfCallingBackOnMainThread(completion: () -> Void) { 
   DispatchQueue.global().async {
-  doLotsOfWork()
-  DispatchQueue.main.async { 
-    completion() // completion is on main, good!
+    doLotsOfWork()
+    DispatchQueue.main.async { 
+      completion() // completion is on main, good!
+    }
   }
 }
 ```
