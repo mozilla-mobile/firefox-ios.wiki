@@ -168,6 +168,17 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | Tapping on the Search Bar in Website Data                 | action   | tap                  | search-website-data   |               |                             |
 | Tapping on clearAllWebsiteData button in Website Data                | action   | tap                   | clear-website-data-button          |       |                             |
 
+
+### New Tab Settings
+
+| Event                                             | category | method                | object            | value                 | extras                      |
+|---------------------------------------------------|----------|-----------------------|-------------------|-----------------------|-----------------------------|
+| Tapping Top Sites button in New Tab Settings    | action   | tap                  | show-top-sites-button   |  |                             |
+| Tapping Blank Page button in New Tab Settings                | action   | tap                  | show-blank-page-button   |               |                             |
+| Tapping Bookmarks button in New Tab Settings                | action   | tap                   | show-bookmarks-button         |       |                             |
+| Tapping History button in New Tab Settings                | action   | tap                   | show-history-button          |       |                             |
+| Tapping Homepage button in New Tab Settings                | action   | tap                   | show-homepage-button          |       |                             |
+
 ## Limits
 
 * An event ping will not be sent until at least 3 events are recorded
