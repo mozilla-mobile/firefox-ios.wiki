@@ -72,5 +72,18 @@ This deserves a [separate wiki page](https://github.com/mozilla-mobile/firefox-i
 # Status
 The UI/XCUI Test automation status is being updated here: http://bit.ly/2sxBw7Z  You are welcome to take one from our to-do lists and make contributions.
 
+## Criteria for Automation. Best Practices
+In order to create new tests these are good practices to follow:
+- Have a clear goal of the test
+- Make it simply, breaking it into clear steps
+- The best approach would be to create one test for one major task
+
+## What to automate
+- Common scenarios. Do not try to create tests for edge cases
+- Basic scenarios with as simple as possible scripts
+- Try to minimize the external dependencies
+- Short tests are more likely to be stable
+- General cases, if tests only apply for one device has to be clearly specified
+
 # Questions
 Please send questions to npark@mozilla.com or ping :njpark in mozilla irc.
