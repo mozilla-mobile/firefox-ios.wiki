@@ -7,9 +7,15 @@ In master branch, every check in is verified with unit test suite upon merge. It
 The tests are listed in XCode under the Test navigator tab. Tests that are not enabled for the selected scheme would be greyed out.
 
 # Schemes
-Currently, Fennec_Enterprise_UITests scheme is executed on Buddybuild for UI Testing, Fennec_Enterprise_XCUITest and Fennec_Enterprise_XCUITest_iPad for XCUI Tests. These schemes can be also used locally to execute tests on simulators. Fennec_Enterprise_UITests scheme has additional libraries (Namely, KIFTest and EarlGrey) which are required to run tests in UITests package.  For Fennec_Enterprise_XCUITests schemas MappaMundi library is required.
+Currently, there are four schemes executed on BuddyBuild for running the tests. They run on a daily basis on master and the production branch thanks to a scheduled build:
+* Fennec_Enterprise_UITests scheme for UI Testing.
+* Fennec_Enterprise_XCUITest scheme for XCUITesting. This scheme runs around 170-190 tests. It runs once for iPhone and once for iPad every day. 
+* Fennec_Enterprise_SmokeXCUITest. This scheme has a set of tests that runs daily as part of a bigger Smoketest suite where the rest of the tests can't be automated.
+* Fennec_Enterprise_XCUITests_Integration. This schema runs for every PR thanks to an environment set with Jenkins. It only runs 4 tests which involve Firefox-iOS and Desktop. The aim of this is to test that the Sync works between platforms, that's why its name.
 
-If you would like to run UITests on Buddybuild for your PR, please change your PR's scheme to Fennec_Enterprise_UITests scheme. (Click the cogwheel icon next to the title of your PR)  But be prepared to wait for next 2 hours.
+These schemes can be also used locally to execute tests on simulators. Fennec_Enterprise_UITests scheme has additional libraries (Namely, KIFTest and EarlGrey) which are required to run tests in UITests package.  For Fennec_Enterprise_XCUITests schemes MappaMundi library is required.
+
+If you would like to run UITests on Buddybuild for your PR, please change your PR's scheme to Fennec_Enterprise_UITests scheme. (Click the cogwheel icon next to the title of your PR)  But be prepared to wait for next 2 hours. And same for XCUITests.
 
 ## Running on Device
 Because Fennec_Enterprise_UITests scheme requires a separate license, XCode will complain if one tries to run the test on the actual device.  One workaround is to enable UITests/XCUITests in Fennec scheme, as it does not require the enterprise provisioning profile in the Client setting.  However, to run UITests, one must include additional parameters in the Test section of the scheme.
@@ -32,11 +38,14 @@ One another thing is that because the tests technically execute as unit tests, o
 Tests under this package are considered complete black-box tests, with no visibility to the innards of the Firefox iOS app state. This is also the test suite that takes most time, with slightly over an hour of execution time. There are many helpful websites on writing XCUITests, like [this one](http://masilotti.com/ui-testing-cheat-sheet/).
 **If you need to write a black-box UI test, then you'll need to write XCUITests**
 
-One downside of XCUITests is that it appears the SimplePageServer (to prop up mock websites) does not start properly when the XCUITest script calls them. Any solution to this issue will be welcomed.
+One downside of XCUITests is that it appears the SimplePageServer (to prop up mock websites) does not start properly when the XCUITest script calls them. The workaround for this has been the use of `GCDWebServers`. Thanks to that is possible to use testing websites. There are [several examples](https://github.com/mozilla-mobile/firefox-ios/blob/master/XCUITests/WebPagesForTesting.swift) already implemented. A quick how to use it would be:
+* Create your testing website in the correct folder, [test-fixtures](https://github.com/mozilla-mobile/firefox-ios/tree/master/test-fixtures) folder
+* Add the test name where the [server](https://github.com/mozilla-mobile/firefox-ios/blob/master/XCUITests/WebPagesForTesting.swift) is implemented
+* Open your website as a regular one: `navigator.openURL(path(forTestPage: "testing-page.html"))` or `navigator.openNewURL(urlString: path(forTestPage: "testing-page.html"))`
 
 When launching these tests the app will start from a clean state, like a fresh install everytime. There are some ways to change this behaviour in order to have data pre-loaded or to start from a different initial state:
 
-### Data pre-loaded
+### Pre-loaded data
 So far, prepopulating the History and Bookmarks is possible by loading the Browser DB created while browsing into the app. This DB is created and stored in real devices or simulators and can be found in a similar path:
 
 ``` ~/Library/Developer/CoreSimulator/Devices/<DeviceID>/data/Containers/Shared/AppGroup/<AppGroupID>/profile.profile/browser.db```
@@ -62,7 +71,7 @@ From here many more options are available for testing.
 
 Further work to be able to get different prepopulated data, like Logins DB is [ongoing](https://bugzilla.mozilla.org/show_bug.cgi?id=1438110)
 
-### Change inital state
+### Change initial state
 In order to be able to change the initial state of the app is possible to use arguments when launching the app. There are already some defined [here](https://github.com/mozilla-mobile/firefox-ios/blob/master/Shared/LaunchArguments.swift).
 Using these arguments allows us to, for example, skip the intro or clear profile. Check how the defined ones [work](https://github.com/mozilla-mobile/firefox-ios/blob/master/Client/Application/TestAppDelegate.swift). In addition to those, more arguments can be added for example to start the app with a different setting by default, using one of the already defined [PrefsKeys](https://github.com/mozilla-mobile/firefox-ios/blob/9e0c46607a5f6c24f64fc59d01dd9742e0c3419e/Shared/Prefs.swift) or adding a new one.  
 
@@ -70,7 +79,7 @@ Using these arguments allows us to, for example, skip the intro or clear profile
 This deserves a [separate wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest).  It is strongly recommended to use FxScreenGraph when writing a XCUITest.
 
 # Status
-The UI/XCUI Test automation status is being updated here: http://bit.ly/2sxBw7Z  You are welcome to take one from our to-do lists and make contributions.
+The UI/XCUI Test automation status is being updated here: http://bit.ly/2sxBw7Z and also there is a [bugzilla backlog](https://mzl.la/2xMEs0X).  You are welcome to take one from our to-do lists and make contributions.
 
 ## Criteria for Automation. Best Practices
 In order to create new tests these are good practices to follow:
