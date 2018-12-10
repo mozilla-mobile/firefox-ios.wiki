@@ -1,1 +1,1 @@
-Add -[WKWebView evaluateJavaScript:completionHandler:]
+Moved to https://github.com/mozilla-mobile/firefox-ios/wiki/Mozilla%27s-Telemetry-Service-Pings
