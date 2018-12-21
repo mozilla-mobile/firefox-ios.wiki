@@ -1,0 +1,19 @@
+WKWebView has no native API to restore history in the web view.
+
+History is restored by using injected JS, the `sessionrestore.html` file in the bundle. 
+
+Overview:
+- Tab history is queried from the `WKWebView.backForwardList` and stored on disk, along with the current position in the list.
+- On tab restore, `sessionrestore.html` is loaded, and arguments are passed to the page with the list of history URLs, and the current position
+- `sessionrestore.html` performs `window.history.pushState()` for each URL in the history, then sets the current position in the history using `window.history.go()`.
+
+### Implementation details
+
+- WKURLScheme is used to provide single-origin URLs for manipulating `window.history`. The scheme and domain used is `internal://local/`; The same-origin-restricted JS APIs we use are satisfied by that root URL.
+- `internal://local/sessionrestore?history=<list of URLs and current index>` is the first URL loaded in a tab. The `history` param is parsed, and each item is pushed using an URL format of `internal://local/sessionrestore?url=<actual URL>` to populate the browser history.
+- The `sessionrestore.html` is loaded using `WKWebView.load(request)`, and the `load` API creates an entry on the history stack for the webview. Thus, the current page has to be replaced in-place to avoid further modifying the stack. This is done with `location.replace(<actual URL>)`. 
+- Location replace also has to happen when going back/forward in the history, these urls will appear as `internal://local/sessionrestore?url=<actual URL>`. The WKURLScheme handler will load a placeholder page in the web view first, then replace the location to the actual URL. This appears to be the only method of redirection using WKURLScheme (and related) API.
+
+### Securing URLs
+
+- Not mentioned above is that internal:// URLs have a `uuidkey=<a uuid>` URL parameter. The UUID is generated once at app start, and internal history URLs must have a valid `uuidkey` param to be loaded. This ensures only the native history restoration can push these URLs.
