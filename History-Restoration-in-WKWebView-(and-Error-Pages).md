@@ -28,6 +28,10 @@ To provide a history entry for showing the error page in-content, `WKWebView.loa
 ### URL Format
 The error page urls are of the format `internal://local/errorpage?<many params>` with URL parameters providing the original URL and details of the error.
 
-### Loading original page
+### Loading the original page
 The error page (i.e. the page with the URL `internal://local/errorpage?...`) acts a placeholder in the history for back/forward navigation, and for history restoration. If the original page needs to be loaded, the original URL is extracted from the error page and is loaded in-place with `location.replace` (any equivalent JS is acceptable that avoids doing a `WKWebView.load` and blowing away the forward history).
+
+### Securing error pages
+
+To ensure only the app can request these, they are secured with the `uuidkey` URL param as above.
  
