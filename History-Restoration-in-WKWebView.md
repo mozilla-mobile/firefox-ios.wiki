@@ -9,7 +9,7 @@ Overview:
 
 ### Implementation details
 
-- WKURLScheme is used to provide single-origin URLs for manipulating `window.history`. The scheme and domain used is `internal://local/`; The same-origin-restricted JS APIs we use are satisfied by that root URL.
+- WKURLScheme is used to provide single-origin URLs for manipulating `window.history`. The scheme and domain used is `internal://local/`; the same-origin-restricted JS APIs we use are satisfied by that root URL.
 - `internal://local/sessionrestore?history=<list of URLs and current index>` is the first URL loaded in a tab. The `history` param is parsed, and each item is pushed using an URL format of `internal://local/sessionrestore?url=<actual URL>` to populate the browser history.
 - The `sessionrestore.html` is loaded using `WKWebView.load(request)`, and the `load` API creates an entry on the history stack for the webview. Thus, the current page has to be replaced in-place to avoid further modifying the stack. This is done with `location.replace(<actual URL>)`. 
 - Location replace also has to happen when going back/forward in the history, these urls will appear as `internal://local/sessionrestore?url=<actual URL>`. The WKURLScheme handler will load a placeholder page in the web view first, then replace the location to the actual URL. This appears to be the only method of redirection using WKURLScheme (and related) API.
