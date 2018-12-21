@@ -20,12 +20,14 @@ Overview:
 
 # Error Page Handling
 
-WKWebView delegate `didFailProvisionalNavigation` will be called when a page fails to load. Note that the webview history will be unchanged.
-To provide a history entry `WKWebView.load(request)` is used to load a placeholder HTML page, which will show our internal error page.
+WKWebView delegate `didFailProvisionalNavigation` will be called when a page fails to load.
+Note that the webview history will be unchanged at this point.
+
+To provide a history entry for showing the error page in-content, `WKWebView.load(request)` is used to load a HTML page which will show the internal error page; different HTML is shown depending on the type of error. 
 
 ### URL Format
 The error page urls are of the format `internal://local/errorpage?<many params>` with URL parameters providing the original URL and details of the error.
 
 ### Loading original page
-Now this error page can act as a placeholder in the history for back/forward navigation, and for history restoration. If the original page needs to be loaded, the original URL is extracted from the error page and is loaded in-place with `location.replace` (or equivalent API that avoids doing a `WKWebView.load` and blowing away the forward history).
+The error page (i.e. the page with the URL `internal://local/errorpage?...`) acts a placeholder in the history for back/forward navigation, and for history restoration. If the original page needs to be loaded, the original URL is extracted from the error page and is loaded in-place with `location.replace` (any equivalent JS is acceptable that avoids doing a `WKWebView.load` and blowing away the forward history).
  
