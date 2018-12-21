@@ -17,3 +17,12 @@ Overview:
 ### Securing URLs
 
 - Not mentioned above is that internal:// URLs have a `uuidkey=<a uuid>` URL parameter. The UUID is generated once at app start, and internal history URLs must have a valid `uuidkey` param to be loaded. This ensures only the native history restoration can push these URLs.
+
+# Error Page Handling
+
+WKWebView delegate `didFailProvisionalNavigation` will be called when a page fails to load. Note that the webview history will be unchanged.
+To provide a history entry `WKWebView.load(request)` is used to load a placeholder HTML page, which will show our internal error page.
+The error page urls are of the format `internal://local/errorpage?<many params>` with URL parameters providing the original URL and details of the error.
+
+Now this error page can act as a placeholder in the history for back/forward navigation, and for history restoration. If the original page needs to be loaded, the original URL is extracted from the error page and is loaded in-place with `location.replace` (or equivalent API that avoids doing a `WKWebView.load` and blowing away the forward history).
+ 
