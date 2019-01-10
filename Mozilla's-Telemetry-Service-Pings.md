@@ -179,6 +179,17 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | Tapping History button in New Tab Settings                | action   | tap                   | show-history-button          |       |                             |
 | Tapping Homepage button in New Tab Settings                | action   | tap                   | show-homepage-button          |       |                             |
 
+
+### Translation
+
+| Event                                                               | category | method    | object  | value            | extras                                            |
+|---------------------------------------------------------------------|----------|-----------|---------|------------------|---------------------------------------------------|
+| Prompt to translate tab to user's native language                   | prompt   | translate | tab     | -n/a-            | "from": (lang), "to": (lang)                      |
+| Accept offer to translate tab                                       | action   | translate | tab     | -n/a-            | "action": "accept", "from": (lang), "to": (lang)  |
+| Decline offer to translate tab                                      | action   | translate | tab     | -n/a-            | "action": "decline", "from": (lang), "to": (lang) |
+| Toggle setting to offer to translate tabs to user's native language | action   | change    | setting | show-translation | "to": ("on", "off")                               |
+
+
 ## Limits
 
 * An event ping will not be sent until at least 3 events are recorded
