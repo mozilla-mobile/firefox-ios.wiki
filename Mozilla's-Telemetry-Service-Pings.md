@@ -185,11 +185,11 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 
 | Event                                                               | category | method    | object  | value            | extras                                            |
 |---------------------------------------------------------------------|----------|-----------|---------|------------------|---------------------------------------------------|
-| Prompt to translate tab to user's native language                   | prompt   | translate | tab     | -n/a-            | "from": (lang), "to": (lang)                      |
-| Accept offer to translate tab                                       | action   | translate | tab     | -n/a-            | "action": "accept", "from": (lang), "to": (lang)  |
-| Decline offer to translate tab                                      | action   | translate | tab     | -n/a-            | "action": "decline", "from": (lang), "to": (lang) |
-| Toggle setting to offer to translate tabs to user's native language | action   | change    | setting | show-translation | "to": ("on", "off")                               |
-
+| Prompt to translate tab to user's native language                   | prompt   | translate | tab     | -n/a-            | "from": (value), "to": (value)                      |
+| Accept offer to translate tab                                       | action   | translate | tab     | -n/a-            | "from": (value), "to": (value), "action": "accept"  |
+| Decline offer to translate tab                                      | action   | translate | tab     | -n/a-            | "from": (value), "to": (value), "action": "decline" |
+| Toggle setting off to offer to translate tabs to user's native language | action   | change    | setting | show-translation | "to": "off"                           |
+| Toggle setting on to offer to translate tabs to user's native language  | action   | change    | setting | show-translation | "to": "on"                            |
 
 ## Limits
 
