@@ -167,7 +167,7 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 |---------------------------------------------------|----------|-----------------------|-------------------|-----------------------|-----------------------------|
 | Tapping Website Data in Data Management Menu   | action   | tap                  | website-data-button   |  |                             |
 | Tapping on the Search Bar in Website Data                 | action   | tap                  | search-website-data   |               |                             |
-| Tapping on clearAllWebsiteData button in Website Data                | action   | tap                   | clear-website-data-button          |       |                             |
+| Tapping on 'Clear All Website Data' button in Website Data                | action   | tap                   | clear-website-data-button          |       |                             |
 
 
 ### New Tab Settings
