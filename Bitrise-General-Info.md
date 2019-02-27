@@ -86,7 +86,16 @@ Once the set up finished, builds are available in the dashboard. Some examples:
 - Build running the [Smoketest on simulator](https://app.bitrise.io/build/653279ede009af13)
 - Build running the [Smoketest on real device](https://app.bitrise.io/build/c3dee94e74ddc88c)
 
+## Current Configuration
+Currently Bitrise is configured to run the Smoketest suite on simulator for a new commit on master.
+This configuration is using PushInMasterTests Workflow.
 
+The first intention was to run tests also for every PR but there is a limitation about the availability of Certificates and Provisioning Profiles for PRs in open source projects. There are workarounds to have this working but since it would require some extra work having the checks on master is enough at the moment.
+
+There are more workflows defined:
+- TestingWorkflow: used to experiment how to add new steps and so
+- TestingWorkflowAllTestsScenarios: Where all the steps needed for running the different tests in the different scenarios are defined so that it is easy to go there and pick the needed ones.
+- Primary: is the workflow created by default which currently has same steps as the PushInMaster used but with less configurations in terms on environmental variables.
 
 
 
