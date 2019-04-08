@@ -97,7 +97,7 @@ There are more workflows defined:
 - TestingWorkflowAllTestsScenarios: Where all the steps needed for running the different tests in the different scenarios are defined so that it is easy to go there and pick the needed ones.
 - Primary: is the workflow created by default which currently has same steps as the PushInMaster used but with less configurations in terms on environmental variables.
 
-
+Tests executions can be seen going to the [general dashboard](https://app.bitrise.io/app/6c06d3a40422d10f#/builds) or visiting the slack channel #firefox-ios-alerts where everytime a build finishes there is a notification with the status.
 
 
 
