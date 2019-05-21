@@ -1,3 +1,5 @@
+# Old page: Scheduled for deletion #
+
 There is always new Xcode releases coming and in order to get the project working on them, sometimes some changes/steps are needed.
 The project is now working on Xcode 9.3.x and 9.4.x.
 
