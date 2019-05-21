@@ -1,3 +1,5 @@
+# Old page: Scheduled for deletion #
+
 ### Easy Uplifting  ✅
 
 For patches which only contain one commit, simply running `git cherry-pick <commit>` from the release branch you want to uplift to will suffice. When uplifting PRs with many commits, Github's command line tool [hub](https://github.com/github/hub) makes this a breeze. While on the release branch, running:
