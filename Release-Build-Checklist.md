@@ -1,3 +1,25 @@
+## In BuddyBuild, for an ITC build:
+- Set schemes to Firefox / Firefox Beta
+- enable: build for archive
+- disable: only run tests
+- optional: disable tests
+
+## Git and source changes
+- Create new vXX.x branch
+- Update <string>18.0</string> (for whatever original version) everywhere. (We should more formally define this)
+- Update Client/Info.plist MozWhatsNewTopic
+- Update buddybuild_prebuild.sh uses of SENTRY_DSN_BETA_XXX
+
+## Sentry
+- Create new product, like firefox-ios-200 for v20.0
+- Grab the private DSN URL from that product, add it to BuddyBuild env for SENTRY_DSN_BETA_XXX
+
+## App Store Connect
+- Ensure release is set to use a 7-day rollout
+- Copy translations from SUMO what's new for a given version.
+
+# Old Info:
+
 ## Pre-Build Checklist
 
 1. Have we enabled all the features for this release in `AppConstants.swift`
