@@ -8,7 +8,7 @@
 - Create new vXX.x branch
 - Update <string>18.0</string> (for whatever original version) everywhere. (We should more formally define this)
 - Update Client/Info.plist MozWhatsNewTopic
-- Update buddybuild_prebuild.sh uses of SENTRY_DSN_BETA_XXX
+- Update buddybuild_prebuild.sh uses of SENTRY_DSN_BETA_XXX (Why? We should stop this step)
 
 ## Sentry
 - Create new product, like firefox-ios-200 for v20.0
