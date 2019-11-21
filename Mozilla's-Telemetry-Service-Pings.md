@@ -180,7 +180,6 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | Tapping History button in New Tab Settings                | action   | tap                   | show-history-button          |       |                             |
 | Tapping Homepage button in New Tab Settings                | action   | tap                   | show-homepage-button          |       |                             |
 
-
 ### Translation
 
 | Event                                                               | category | method    | object  | value            | extras                                            |
@@ -190,6 +189,13 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | Decline offer to translate tab                                      | action   | translate | tab     | -n/a-            | "from": (value), "to": (value), "action": "decline" |
 | Toggle setting off to offer to translate tabs to user's native language | action   | change    | setting | show-translation | "to": "off"                           |
 | Toggle setting on to offer to translate tabs to user's native language  | action   | change    | setting | show-translation | "to": "on"                            |
+
+### Private Mode
+
+| Event                                                               | category | method    | object  | value            | extras                                            |
+|---------------------------------------------------------------------|----------|-----------|---------|------------------|---------------------------------------------------|
+| Add tab                  | action   | add | tab     | "normal-tab" or "private-tab"           | -n/a-                     |
+| Private mode button toggled      | action   | tap | private-browsing-button | -n/a-          | -n/a-                     |
 
 ## Limits
 
