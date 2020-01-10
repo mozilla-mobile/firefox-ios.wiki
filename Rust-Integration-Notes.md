@@ -1,0 +1,1 @@
+`carthage build --no-skip-current --platform iOS --verbose --configuration Debug --cache-builds`
