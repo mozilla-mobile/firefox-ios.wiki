@@ -197,6 +197,14 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 | Add tab                  | action   | add | tab     | "normal-tab" or "private-tab"           | -n/a-                     |
 | Private mode button toggled      | action   | tap | private-browsing-button | -n/a-          | -n/a-                     |
 
+### Tracking Protection
+
+| Event                                                               | category | method    | object  | value            | extras                                            |
+|---------------------------------------------------------------------|----------|-----------|---------|------------------|---------------------------------------------------|
+| Whitelist site                  | action   | add | tracking-protection-whitelist     | -n/a-   | -n/a-                     |
+| Change tracking protection strength   | action   | change   | setting | profile.prefkey.trackingprotection.strength  | "basic" or "strict"                                                |
+| Open tracking protection menu   | action   | click   | tracking-protection-menu | -n/a-  | -n/a-  |                  
+
 ## Limits
 
 * An event ping will not be sent until at least 3 events are recorded
