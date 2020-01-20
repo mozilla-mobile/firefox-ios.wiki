@@ -3,7 +3,8 @@
 - enable: build for archive
 - disable: only run tests
 - optional: disable tests
-
+- In `Deployments` tab, deploy the current branch to Apple
+ 
 ## Git and source changes
 - Create new vXX.x branch
 - Update <string>18.0</string> (for whatever original version) everywhere. (We should more formally define this)
