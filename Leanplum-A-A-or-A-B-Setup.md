@@ -1,4 +1,4 @@
-# Goal: 
+# Goal
 To be able to run A/A or A/B tests while utilizing Leanplum's platform and gather results. 
 
 ## Creating a sample A/B test on Leanplum (LP)
