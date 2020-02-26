@@ -7,7 +7,7 @@
  
 ## Git and source changes
 - Create new vXX.x branch
-- Update <string>18.0</string> (for whatever original version) everywhere. (We should more formally define this)
+- Update version number using `update_version.sh`
 - Update Client/Info.plist MozWhatsNewTopic
 - Update buddybuild_prebuild.sh uses of SENTRY_DSN_BETA_XXX (Why? We should stop this step)
 
@@ -19,20 +19,13 @@
 - Ensure release is set to use a 7-day rollout
 - Copy translations from SUMO what's new for a given version.
 
-# Old Info:
+## Security Advisories
+### Setup
+- git clone git@github.com:mozilla/foundation-security-advisories-private.git 
+- git clone https://github.com/tomrittervg/secadv.git
+- cd secadv && cp apikey-example.py apikey.py
+- Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py
+### Checking for Advisories
+- cd ../secadv
+- ./ios_advisory (version)
 
-## Pre-Build Checklist
-
-1. Have we enabled all the features for this release in `AppConstants.swift`
-2. Have we put in the right environment for *Adjust* in the `Firefox.xcconfig`
-3. Have we updated the build number and version in `BaseConfig.xcconfig`
-4. Have we run `import-locales.sh` with the `--release` option
-5. Have we updated the What's New URL (`new-ios-X0`) in `BrowserViewController.swift` - Needs better mechanism
-
-## Post-Build Checklist
-
-Upload a build to iTunes Connect and make it available as an *Internal TestFlight Build*. Then check the following:
-
-1. Install the current App Store version and login to sync. Upgrade to the *Internal Testflight Build*. Make sure the upgrade works.
-2. Go into settings and make sure this is the correct build
-3. Switch languages and make sure we included the locales
