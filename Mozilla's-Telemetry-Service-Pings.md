@@ -56,6 +56,10 @@ The defaultMailClient field contains the URL scheme of the mail client that the 
 
 The defaultNewTabExperience field contains the name of the view that the user wants to see on new tabs. For example History, Homepage or Blank. It is used to measure usage of this feature, to see how effective feature promotion campaigns are and to establish a baseline number for when we introduce the new Activity Stream features. Duration: There is no intent to remove this field.
 
+- tabs
+
+The number of tabs the user had open during a unique session.
+
 ### Event Ping
 
 #### Request
@@ -203,7 +207,17 @@ The event ping contains a list of events ([see event format on readthedocs.io](h
 |---------------------------------------------------------------------|----------|-----------|---------|------------------|---------------------------------------------------|
 | Whitelist site                  | action   | add | tracking-protection-whitelist     | -n/a-   | -n/a-                     |
 | Change tracking protection strength   | action   | change   | setting | profile.prefkey.trackingprotection.strength  | "basic" or "strict"                                                |
-| Open tracking protection menu   | action   | click   | tracking-protection-menu | -n/a-  | -n/a-  |                  
+| Open tracking protection menu   | action   | click   | tracking-protection-menu | -n/a-  | -n/a-  |    
+
+### Tabs
+
+| Event                                                               | category | method    | object  | value            | extras                                            |
+|---------------------------------------------------------------------|----------|-----------|---------|------------------|---------------------------------------------------|
+| When tab is closed                 | action   | close | tab     | -n/a-   | -n/a-                     |
+| Tab search clicked   | action   | press   | tab-search | -n/a-  | -n/a-                                                |
+| Click on existing tab   | action   | press   | tab | -n/a-  | -n/a-  | 
+| Tab view button is pressed | action | press | tab-toolbar | tab-view | -n/a- |
+               
 
 ## Limits
 
