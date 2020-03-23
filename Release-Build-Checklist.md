@@ -27,7 +27,7 @@
 - Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py
 ### Checking for Advisories
 - cd ../secadv
-- ./ios_advisory (version)
+- ./ios_advisories (version)
 
 ### Generate Advisory
 #### Update the private advisories repo:
