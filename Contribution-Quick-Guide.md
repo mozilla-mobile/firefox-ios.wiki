@@ -1,4 +1,3 @@
-## How to make contributions to iOS Firefox App 
 ### Repo Cloning / Building
 - Fork and clone the project from repo: https://github.com/mozilla-mobile/firefox-ios.git 
 - Use the provided build instructions in the readme of the repo to build the project. [Readme](https://github.com/mozilla-mobile/firefox-ios/blob/master/README.md)
