@@ -36,19 +36,19 @@ _Make sure that the security bugs have an updated tracking flag with the correct
 - git fetch origin
 - git reset --hard origin/master
 #### Generate the new advisory:
-- ls announce/2020  (and note the last file present there)
-- cd ../secadv
-- ./ios_advisory (version) > ../foundation-security-advisories-private/announce/2020/mfsa-<xx>.yml
+- `ls announce/2020`  (and note the last file present there)
+- `cd ../secadv`
+- `./ios_advisory (version) > ../foundation-security-advisories-private/announce/2020/mfsa-<xx>.yml`
 Hopefully there are no errors. If it has errors and you need help, contact [sec-team].
 ##### Double check the file:
-- less ../foundation-security-advisories-private/announce/2020/mfsa-<xx>.yml
+- `less ../foundation-security-advisories-private/announce/2020/mfsa-<xx>.yml`
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
-- cd ../foundation-security-advisories-private
-- ./check_advisories.py --all
+- `cd ../foundation-security-advisories-private`
+- `./check_advisories.py --all`
 ##### Add and commit the file:
-- git add announce/2020/mfsa-<xx>.yml
-- git commit -m “Advisories for iOS Release Foo”
-- git push origin
+- `git add announce/2020/mfsa-<xx>.yml`
+- `git commit -m “Advisories for iOS Release Foo”`
+- `git push origin`
 ##### Await Apple approval of App
 
 ### Publish Advisory
