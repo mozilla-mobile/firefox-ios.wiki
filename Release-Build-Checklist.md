@@ -21,7 +21,7 @@
 
 ## Security Advisories
 ### Setup
-- git clone https://github.com/mozilla/foundation-security-advisories.git
+- git clone https://github.com/mozilla/foundation-security-advisories-private.git
 - git clone https://github.com/tomrittervg/secadv.git
 - cd secadv && cp apikey-example.py apikey.py
 - Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py
@@ -31,7 +31,7 @@
 
 ### Generate Advisory
 #### Update the private advisories repo:
-- cd foundation-security-advisories
+- cd foundation-security-advisories-private
 - git fetch origin
 - git reset --hard origin/master
 #### Generate the new advisory:
