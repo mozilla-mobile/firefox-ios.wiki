@@ -31,7 +31,7 @@
 
 ### Generate Advisory
 #### Update the private advisories repo:
-- cd foundation-security-advisories-private
+- cd foundation-security-advisories
 - git fetch origin
 - git reset --hard origin/master
 #### Generate the new advisory:
