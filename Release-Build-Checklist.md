@@ -26,6 +26,7 @@
 - cd secadv && cp apikey-example.py apikey.py
 - Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py
 ### Checking for Advisories
+_Make sure that the security bugs have an updated tracking flag with the correct version number_
 - cd ../secadv
 - ./ios_advisories (version)
 
