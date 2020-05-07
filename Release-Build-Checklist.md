@@ -19,6 +19,9 @@
 - Ensure release is set to use a 7-day rollout
 - Copy translations from SUMO what's new for a given version.
 
+## JIRA PI Request
+[Example ticket](https://jira.mozilla.com/browse/PI-540)
+
 ## Security Advisories
 ### Setup
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
