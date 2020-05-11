@@ -44,3 +44,46 @@ curl --location --request POST 'https://api.leanplum.com/api?action=deleteVars' 
     ]
 }'
 ```
+
+## Funneling users who are a part of sample A/B test on Leanplum (LP)
+
+a) Adding Experiment Identifier to a session when running an AB Test
+
+    i. Find the users that are a part of the A/B test and then run a campaign on leanplum through that. 
+
+    ii. Add a parameter to all or some events with experiment name 
+
+    iii. Set the experiment name as one of the user attribute
+
+    A user attribute is any piece of data associated with a user. Each session has its own user attributes, but they get copied from one session to the next. This is in contrast to event parameters, which may take on different values per event. For this reason, you generally use user attributes for things that do not change much within the session, or with which you want the entire session associated.
+
+    Uses:
+
+    - Personalizing content (variables, messages, resources, and interfaces) to different types of users.
+    - Targeting an A/B test.
+    - Filtering reports by a particular user attribute, like only looking at data for "whales".
+    - Grouping reports (constructing a bar graph or histogram), by different attribute values. E.g. Create a histogram of average session length by number of
+    friends.
+
+    Examples:
+
+    - Gender
+    - Age
+    - Number of friends
+    - User interests
+
+Going with option iii) by adding the following as key value pair in the attributes. 
+This will show in Leanplum. 
+- **Experiment name** - Experiment Name 
+- **Experiment variant** - Experiment Variant 
+- **Experiment id** - 123456789
+
+b) Temporary Device ID that is used by LP is basically as follows:
+
+    Device ID is set as follows:
+        Default Value is - identifierForVendor
+        If it cannot get the identifier for vendor, it will then fallback to randomly generated id
+
+Note: IDFA can also be used but users have full right to disable IDFA and it'll then go back to identifierForVendor
+
+c). We can funnel the users who were a part of the A/B test and run further campaign. See subsection i) of A
