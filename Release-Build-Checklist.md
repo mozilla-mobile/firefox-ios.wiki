@@ -34,7 +34,6 @@ _Make sure that the security bugs have an updated tracking flag with the correct
 - ./ios_advisories (version)
 
 ### Generate Advisory
-#### Update the private advisories repo:
 - `cd foundation-security-advisories-private` 
 - `pip install -r requirements.txt`
 #### Generate the new advisory:
