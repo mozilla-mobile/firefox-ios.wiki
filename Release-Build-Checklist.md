@@ -43,6 +43,7 @@ _Make sure that the security bugs have an updated tracking flag with the correct
 Hopefully there are no errors. If it has errors and you need help, contact [sec-team].
 ##### Double check the file:
 - `less ../foundation-security-advisories-private/announce/2020/mfsa2020-<xx>.yml`
+- update the date in the file (labelled with 'FIXME'), or else check_advisories.py will fail
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
 - `cd ../foundation-security-advisories-private`
 - `./check_advisories.py --all`
