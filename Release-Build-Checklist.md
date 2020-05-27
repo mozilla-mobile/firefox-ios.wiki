@@ -35,9 +35,8 @@ _Make sure that the security bugs have an updated tracking flag with the correct
 
 ### Generate Advisory
 #### Update the private advisories repo:
-- cd foundation-security-advisories-private
-- git fetch origin
-- git reset --hard origin/master
+- `cd foundation-security-advisories-private` 
+- `pip install -r requirements.txt`
 #### Generate the new advisory:
 - `ls announce/2020`  (and note the last file present there)
 - `cd ../secadv`
