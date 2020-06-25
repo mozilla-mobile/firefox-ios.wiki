@@ -34,15 +34,22 @@ _Make sure that the security bugs have an updated tracking flag with the correct
 - ./ios_advisories (version)
 -- (I needed to do `/Users/garv/Library/Python/2.7/bin/pip install requests` first)
 
+#### missing advisory.txt
+- create this file following https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories
+- attach it to the bug
+- ask in #release-coordination for a CVE number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
+
 ### Generate Advisory
 - `cd foundation-security-advisories-private` 
 - `pip install -r requirements.txt`
 -- (`/Users/garv/Library/Python/2.7/bin/pip` in my case)
+
 #### Generate the new advisory:
 - `ls announce/2020`  (and note the last file present there)
 - `cd ../secadv`
 - `./ios_advisories (version) > ../foundation-security-advisories-private/announce/2020/mfsa2020-<xx>.yml`
 Hopefully there are no errors. If it has errors and you need help, contact [sec-team].
+
 ##### Double check the file:
 - `less ../foundation-security-advisories-private/announce/2020/mfsa2020-<xx>.yml`
 - update the date in the file (labelled with 'FIXME'), or else check_advisories.py will fail
