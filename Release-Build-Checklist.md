@@ -32,10 +32,12 @@
 _Make sure that the security bugs have an updated tracking flag with the correct version number_
 - cd ../secadv
 - ./ios_advisories (version)
+-- (I needed to do `/Users/garv/Library/Python/2.7/bin/pip install requests` first)
 
 ### Generate Advisory
 - `cd foundation-security-advisories-private` 
 - `pip install -r requirements.txt`
+-- (`/Users/garv/Library/Python/2.7/bin/pip` in my case)
 #### Generate the new advisory:
 - `ls announce/2020`  (and note the last file present there)
 - `cd ../secadv`
