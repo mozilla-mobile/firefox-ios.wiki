@@ -8,7 +8,7 @@ B. If its not your first time
 - cd firefox-ios folder that contains the firefox-ios app from https://github.com/mozilla-mobile/firefox-ios.git // Assuming firefox-ios repo is checked out
 - git pull origin main // gets the changes for firefox-ios repo
 - checkout https://github.com/mozilla-mobile/ios-l10n-scripts.git // if the scripts itself doesn't exist or SKIP if they are already there
-- rm -rf /firefoxios-l10n // if it exists
+- rm -rf firefoxios-l10n // if it exists
 - ios-l10n-scripts/export-locales-firefox.sh // this checks out firefoxios-l10n 
 - cd firefoxios-l10n // Once firefoxios-l10 is checked out and all strings are built
 - git config --local credential.helper "" // Clear the credentials
