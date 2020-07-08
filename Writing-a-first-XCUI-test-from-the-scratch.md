@@ -33,11 +33,11 @@ https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
 
 ## Pick the test to write
 To keep track of the work and know in which test is working each one if any, there is a backlog for the test(s) or work related to tests that can be picked to work on:
-https://mzl.la/2xMEs0X
+https://github.com/mozilla-mobile/firefox-ios/projects/2
 
 Once one is chosen, assign it to yourself. If there is a new test or test suite for a new feature or feature not covered and there is not a bug for it, open it. 
-On Bugzilla, create a new bug under Firefox for ios product and Build & Test component. 
-When the PR is ready, it has to be attached to the bug.
+On Github, create a [new issue](https://github.com/mozilla-mobile/firefox-ios/issues) if it does not exists already. 
+When the PR is ready, it should mention the issue.
 
 ## Create a new branch for the test
 As seen above the new test has a bug associated. Its number is always used for creating the branch.
@@ -51,7 +51,7 @@ And to have it updated:
 `git log`
 
 Once the latest commit is shown in the log, we can create the new branch:
-`git checkout -b "userName/Bug#####-BugsTitle"`
+`git checkout -b "Issue####-IssueTitle"`
 
 ## Write the test
 Please read the good practices for creating automated tests [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests#criteria-for-automation-best-practices) before starting.
@@ -103,7 +103,7 @@ To add the files(checking the list given by git status):
 Once the files are added it's necessary to commit the changes:
 `git commit -m "commit message"`
 
-It’s desired  to call the first commit as `"Bug ##### - Title of the bug"`
+It’s desired  to call the first commit as `"Issue ##### - Title of the issue"`
 
 Then the changes can be pushed with:
 `git push origin branchName`
@@ -112,9 +112,8 @@ Then the changes can be pushed with:
 Once the PR is pushed, it will appear on Github. Go to Code tab in the repo:
 
 It is necessary to tap on _Compare & PR_ to create it.
-Add a small description about what the PR does and tap on Open.
-Copy the link to the PR and attach it to the bug in bugzilla. 
-Then ask for review on github, bugzilla or both, depending on the project.
+Add a small description about what the PR does, add the issue it is fixing, like `Fixes #1111` then and tap on Open.
+Ask for review on github.
 Reviewer will leave comments that will have to be addressed in future commits.
 
 ## Check the PR test results on BB
@@ -180,10 +179,7 @@ Although it does not look complicated is frequent to screw things up when squash
 
 Usually there is always a solution that depends on how the things were screwed up but as a general fix the better option is to copy the changes and create a new PR.
 
-## Update the Bug
-When the PR is merged, copy the commit link it has on master, like: https://github.com/mozilla-mobile/firefox-ios/commit/082c60fc49adf1a7e387446b310b018da302b19b and paste it in the bug, with a commet, for example:
+## Update the Issue
+When the PR is merged, if it had the Fix #Issue number, the issue should be automatically closed. If not, go to it and closed it by adding the PR info that fixes it
 
-_Landed on master and link._
-
-After that close the bug as Resolved/Fixed.
 
