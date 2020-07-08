@@ -11,7 +11,7 @@ Currently, there are four schemes executed on BuddyBuild for running the tests. 
 * Fennec_Enterprise_UITests scheme for UI Testing.
 * Fennec_Enterprise_XCUITest scheme for XCUITesting. This scheme runs around 170-190 tests. It runs once for iPhone and once for iPad every day. 
 * Fennec_Enterprise_SmokeXCUITest. This scheme has a set of tests that runs daily as part of a bigger Smoketest suite where the rest of the tests can't be automated.
-* Fennec_Enterprise_XCUITests_Integration. This schema runs for every PR thanks to an environment set with Jenkins. It only runs 4 tests which involve Firefox-iOS and Desktop. The aim of this is to test that the Sync works between platforms, that's why its name.
+* Fennec_Enterprise_XCUITests_Integration. This schema runs for every PR thanks to an environment set with Jenkins. It only runs a few tests which involve Firefox-iOS and Nightly Desktop. The aim of this is to test that the Sync works between platforms, that's why its name.
 
 These schemes can be also used locally to execute tests on simulators. Fennec_Enterprise_UITests scheme has additional libraries (Namely, KIFTest and EarlGrey) which are required to run tests in UITests package.  For Fennec_Enterprise_XCUITests schemes MappaMundi library is required.
 
@@ -79,7 +79,7 @@ Using these arguments allows us to, for example, skip the intro or clear profile
 This deserves a [separate wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest).  It is strongly recommended to use FxScreenGraph when writing a XCUITest.
 
 # Status
-The UI/XCUI Test automation status is being updated here: http://bit.ly/2sxBw7Z and also there is a [bugzilla backlog](https://mzl.la/2xMEs0X).  You are welcome to take one from our to-do lists and make contributions.
+The UI/XCUI Test automation status is being updated here: https://github.com/mozilla-mobile/firefox-ios/projects/2.  You are welcome to take one from our to-do lists and make contributions.
 
 ## Criteria for Automation. Best Practices
 In order to create new tests these are good practices to follow:
@@ -95,4 +95,4 @@ In order to create new tests these are good practices to follow:
 - General cases, if tests only apply for one device has to be clearly specified
 
 # Questions
-Please send questions to npark@mozilla.com or ping :njpark in mozilla irc.
+Please send questions to irios@mozilla.com or ping :irios in mozilla slack.
