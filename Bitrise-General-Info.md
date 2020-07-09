@@ -87,15 +87,17 @@ Once the set up finished, builds are available in the dashboard. Some examples:
 - Build running the [Smoketest on real device](https://app.bitrise.io/build/c3dee94e74ddc88c)
 
 ## Current Configuration
-Currently Bitrise is configured to run the Smoketest suite on simulator for a new commit on master.
-This configuration is using PushInMasterTests Workflow.
+Currently Bitrise is configured to run the Smoketest suite on simulator for a new commit on master or new PR, commits on PRs.
+This configuration is using [PuhsInMasterSmokeTest](https://app.bitrise.io/app/6c06d3a40422d10f/workflow_editor#!/workflows?workflow_id=PushInMasterSmokeTest) Workflow.
 
-The first intention was to run tests also for every PR but there is a limitation about the availability of Certificates and Provisioning Profiles for PRs in open source projects. There are workarounds to have this working but since it would require some extra work having the checks on master is enough at the moment.
+The first intention was to run tests also for every PR but there is a limitation about the availability of Certificates and Provisioning Profiles for contributors PRs in open source projects. There are workarounds to have this working but since it would require some extra work having the checks on master and for people in the team is enough at the moment.
 
 There are more workflows defined:
 - TestingWorkflow: used to experiment how to add new steps and so
 - TestingWorkflowAllTestsScenarios: Where all the steps needed for running the different tests in the different scenarios are defined so that it is easy to go there and pick the needed ones.
 - Primary: is the workflow created by default which currently has same steps as the PushInMaster used but with less configurations in terms on environmental variables.
+- L10nBuild: build that manages the L10nScreenshotsTest workflows
+- L10nScreenshotsTest: this workflow runs the screenshots test to get the screenshots for each locale. The builds that run this workflows are triggered and managed by Taskcluster. Thanks to it the work to run the screenshots is split into different builds. Each build runs the tests for 6 locales and report them back to Taskcluster.
 
 Tests executions can be seen going to the [general dashboard](https://app.bitrise.io/app/6c06d3a40422d10f#/builds) or visiting the slack channel #firefox-ios-alerts where everytime a build finishes there is a notification with the status.
 
