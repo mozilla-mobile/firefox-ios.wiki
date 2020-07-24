@@ -13,7 +13,7 @@ The `didStartProvisionalNavigation` happens too early to be used safely, only `d
 
 Sites such as youtube.com use JS frameworks that navigate purely by XHR requests to change the document body without navigating; they create the appearance of navigating by pushing URLs to the browser history using `window.history.pushState`. 
 In WKWebView, these do not trigger any traditional navigational events:
-- JS events not called: `onload`, `locationchange`, `hashchange`, `DOMContentLoaded`, document `readystatechange`
+- JS events not called: `onload`, `hashchange`, `DOMContentLoaded`, document `readystatechange`
 - no WKWebView delegates get called
 
 Fortunately `WKWebView.url` KVO catches the change in the URL for the page. It is considered safe to update the displayed URL for navigations within an origin as spoofing attacks are not currently known to able to exploit that (see the 'same origin policy' link below). It is worth noting there is a cross-origin restriction on the `history.pushState` function also. Therefore if the webpage URL changes but the origin is unchanged, it is safe to update the displayed URL in this case. In any other case, only `didCommit` should be used.
