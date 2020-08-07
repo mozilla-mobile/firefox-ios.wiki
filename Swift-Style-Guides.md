@@ -31,4 +31,13 @@ An alternative to `completion()` calls in async functions is the use of `Deferre
 ## Error Handling
 
 Be wary of bubbling up errors. In most cases, in-place error handling is much easier to reason about, and to ensure error cases are properly considered. Sometimes the callers are the place that has the requisite knowledge to make decisions about how errors should be handled. But in many cases, functions that bubble errors are risking the callers ignoring those errors.
-Solution in many cases is to use an optional value, and in-place use Sentry logging and `assert` as-needed. The `assert` will crash on debug-only, which is often enough to catch errors, and by-default Sentry will be Beta-only. So these are no-risk to the release builds. In rare cases we might only be hitting an error case in release, which is an acceptable risk.
+Solution in many cases is to use an optional value, and in-place use Sentry logging and `assert` as-needed. 
+In the function that is the source of the error it typically looks like:
+```
+if somestrangeerror {
+ Sentry.shared.send("somestrangerror happened")
+ assert(false)
+ return nil
+}
+```
+The `assert` will crash on debug-only, which is often enough to catch errors, and by-default Sentry will be Beta-only. So these are no-risk to the release builds. In rare cases we might only be hitting an error case in release, which is an acceptable risk.
