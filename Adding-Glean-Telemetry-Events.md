@@ -44,6 +44,4 @@ Update: Add case for the event in `func gleanRecordEvent` like below
 
 Sample: https://github.com/mozilla-mobile/firefox-ios/pull/7023
 
-- Update `Docs/telemetry.md` to keep track of all the changes related to telemetry 
-
 c) Finally make PR with the apt changes mentioned in a) and b) 
