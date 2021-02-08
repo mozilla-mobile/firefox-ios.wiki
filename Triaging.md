@@ -1,4 +1,3 @@
-# Triaging
 
 To triage issues we compare **the impact vs the frequency** of the issue.
 We rank each quality from low to high and then assign the appropriate priority.
