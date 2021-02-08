@@ -3,7 +3,8 @@
 To triage issues we compare **the impact vs the frequency** of the issue.
 We rank each quality from low to high and then assign the appropriate priority.
 
-     High impact means the issue stops the user from being able to use the feature
+High impact means the issue stops the user from being able to use the feature.
+High frequency means the issue happens every time.
 
 | Priority| Impact        | Frequency |          |
 | ------- |---------------| ----------|----------|
