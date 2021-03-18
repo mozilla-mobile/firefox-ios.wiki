@@ -1,19 +1,14 @@
-## In BuddyBuild, for an ITC build:
-- Set schemes to Firefox / Firefox Beta
-- enable: build for archive
-- disable: only run tests
-- optional: disable tests
-- In `Deployments` tab, deploy the current branch to Apple
- 
 ## Git and source changes
 - Create new vXX.x branch
 - Update version number using `update_version.sh`
 - Update Client/Info.plist MozWhatsNewTopic
-- Update buddybuild_prebuild.sh uses of SENTRY_DSN_BETA_XXX (Why? We should stop this step)
 
 ## Sentry
 - Create new product, like firefox-ios-200 for v20.0
-- Grab the private DSN URL from that product, add it to BuddyBuild env for SENTRY_DSN_BETA_XXX
+- Grab the private DSN URL from that product, add it to Bitrise secrets for SENTRY_DSN
+
+## Bitrise
+- Add trigger for release branch to run workflow 'xcode12-release-and-beta-nocache' in bitrise.yml
 
 ## App Store Connect
 - Ensure release is set to use a 7-day rollout
