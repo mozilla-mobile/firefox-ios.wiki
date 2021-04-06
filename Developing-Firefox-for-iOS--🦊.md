@@ -34,7 +34,7 @@ When a release is code complete, a release branch is created from `main` and is 
 
 ## Our Development Workflow 🌊
 
-The Firefox for iOS team makes heavy use of Bitrise along with the schemes we've setup for continuous integration and deployments. 
+The Firefox for iOS team makes heavy use of [Bitrise](https://github.com/mozilla-mobile/firefox-ios/blob/main/bitrise.yml) along with the schemes we've setup for continuous integration and deployments. 
 
 1. The development team makes use of the **Fennec** scheme to run debug builds and unit tests on their local machines.
 2. When commits are pushed to Github, our Bitrise instance runs an integration using the **Fennec (Enterprise)** scheme. This scheme produces an enterprise artifact for in-house deployments along with running our unit test suite.
