@@ -6,6 +6,8 @@ This document describes how to setup a development environment for Firefox iOS t
  * A `@mozilla.com` Apple ID that has been added to Mozilla's Developer Account with the _Developer_ role and access to _Firefox iOS_.
  * An iOS device that has been registered in the Mozilla Developer Account. (TODO Is this a manual process or will _Automatic Code Signing_ actually take care of this?)
 
+If you do not have a Developer account, work with your contact to set that up.
+
 ## Steps
 
 ### 1. Install Xcode 12.4
