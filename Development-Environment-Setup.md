@@ -93,6 +93,8 @@ Enable the _Automatically Manage Signing_ option for the *Signing (Fennec)* sect
 
 If it does not - if Xcode shows an error message or anything in Red, please work with your contact to find out how to resolve it.
 
+(It is best to not try to fix this with random changes - Code Signing is very finicky and deviating from the suggested settings could make things worse. If things do not work then it is likely something needs to be changed by an admin on the Developer Portal.)
+
 ### 8. Build & Run on Device
 
 At this point you should be able to select your iOS device and run the app on it.
