@@ -84,3 +84,7 @@ Enable the _Automatically Manage Signing_ option for the *Signing (Fennec)* sect
 ![](https://i.imgur.com/vf0GxhL.png)
 
 If it does not - if Xcode shows an error message, please contact your Engineering Manager to find out how to resolve it.
+
+### 8. Build & Run on Device
+
+At this point you should be able to select your iOS device and run the app on it.
