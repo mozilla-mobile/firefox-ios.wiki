@@ -7,28 +7,22 @@ In master branch, every check in is verified with unit test suite upon merge. It
 The tests are listed in XCode under the Test navigator tab. Tests that are not enabled for the selected scheme would be greyed out.
 
 # Schemes
-Currently, there are four schemes executed on BuddyBuild for running the tests. They run on a daily basis on master and the production branch thanks to a scheduled build:
+Currently, there are four schemes executed on Bitrise for running the tests. They run on a daily basis on master and the production branch thanks to a scheduled build:
 * Fennec_Enterprise_UITests scheme for UI Testing.
 * Fennec_Enterprise_XCUITest scheme for XCUITesting. This scheme runs around 170-190 tests. It runs once for iPhone and once for iPad every day. 
 * Fennec_Enterprise_SmokeXCUITest. This scheme has a set of tests that runs daily as part of a bigger Smoketest suite where the rest of the tests can't be automated.
 * Fennec_Enterprise_XCUITests_Integration. This schema runs for every PR thanks to an environment set with Jenkins. It only runs a few tests which involve Firefox-iOS and Nightly Desktop. The aim of this is to test that the Sync works between platforms, that's why its name.
 
-These schemes can be also used locally to execute tests on simulators. Fennec_Enterprise_UITests scheme has additional libraries (Namely, KIFTest and EarlGrey) which are required to run tests in UITests package.  For Fennec_Enterprise_XCUITests schemes MappaMundi library is required.
-
-If you would like to run UITests on Buddybuild for your PR, please change your PR's scheme to Fennec_Enterprise_UITests scheme. (Click the cogwheel icon next to the title of your PR)  But be prepared to wait for next 2 hours. And same for XCUITests.
+These schemes can be also used locally to execute tests on simulators. Fennec_Enterprise_UITests scheme has a additional library (Namely, KIFTest) which is required to run tests in UITests package.  For Fennec_Enterprise_XCUITests schemes MappaMundi library is required.
 
 ## Running on Device
 Because Fennec_Enterprise_UITests scheme requires a separate license, XCode will complain if one tries to run the test on the actual device.  One workaround is to enable UITests/XCUITests in Fennec scheme, as it does not require the enterprise provisioning profile in the Client setting.  However, to run UITests, one must include additional parameters in the Test section of the scheme.
 * On 'Arguments Passed On Launch', add 'FIREFOX_CLEAR_PROFILE' and 'FIREFOX_TEST'
-* On 'Environmental Variables', add 'DYLD_INSERT_LIBRARIES' : @executable_path/EarlGrey.framework/EarlGrey
 
 # UITests
-Tests under UITests package are considered as 'grey-box' tests, where tests can inject specific configuration or values into the target app prior to testing.  It uses a mix of KIFTest and EarlGrey. 
+Tests under UITests package are considered as 'grey-box' tests, where tests can inject specific configuration or values into the target app prior to testing.  It uses KIFTest. 
 * KIFTest link: https://github.com/kif-framework/KIF
-* Earl Grey link: https://github.com/google/EarlGrey
 **If you need to modify the app's settings in order to run tests, then you'll need to write UITest**
-
-Initially, KIFTest was used, but Earl Grey was used later to cover the areas where KIF failed on timing/element detection.  
 
 One downside of UITests is that the app does not reset between tests - the same instance of Firefox iOS is used for the entire duration of the test execution. So each test has their own setup/cleanup method.  So far it appears there is no easy way to reset the app between tests, because this would make the running db to lose connection, and cause failures. Any solution to this issue will be welcomed.
 
