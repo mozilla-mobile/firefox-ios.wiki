@@ -4,7 +4,7 @@ a) Request Data Review
  
 Fill out the following form and request a data review for the event(s). The form can be attached in the same Issue / PR. Best to do it in the Issue as it can take anywhere from few hours to 2 days for the review. 
 
-Form: https://github.com/mozilla/data-review/blob/master/review.md
+Form: https://github.com/mozilla/data-review/blob/main/request.md
 
 Tag one of the following Data Stewards 
 
