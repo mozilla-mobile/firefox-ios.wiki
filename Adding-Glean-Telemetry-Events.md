@@ -49,7 +49,8 @@ c) Finally, make PR with the apt changes mentioned in a) and b)
 
 ## Renewing data
 Every 6 months, the product team will review all telemetry and answer:
-- is it still necessary to collect this data?
-- should this data be renewed for another 6 months?
+- Is it still necessary to collect this data?
+If no, remove it.
+- If yes, should this data be renewed for another 6 months?
 
 For renewal request, the following form needs to be completed: https://github.com/mozilla/data-review/blob/main/renewal_request.md
