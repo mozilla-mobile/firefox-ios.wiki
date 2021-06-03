@@ -7,9 +7,8 @@ Form: https://github.com/mozilla/data-review/blob/master/review.md
 
 Finally tag one of the following Data Steward 
 
-- Daniela (Preferred) 
+- Daniela
 - Jeff Boek 
-- Chenxia Liu 
 
 Sample: https://github.com/mozilla-mobile/firefox-ios/issues/6886
 
