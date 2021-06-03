@@ -54,3 +54,4 @@ If no, remove it.
 - If yes, should this data be renewed for another 6 months?
 
 For renewal request, the following form needs to be completed: https://github.com/mozilla/data-review/blob/main/renewal_request.md
+Sample: https://github.com/mozilla-mobile/firefox-ios/pull/8625
