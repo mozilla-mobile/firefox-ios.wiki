@@ -32,7 +32,7 @@ event_name                // Use underscore instead of a dash
     expires: "2021-07-21" // How long do we need to track this event. Ex 1yr
 ```
 
-💡  For the expiry date, try to group them by feature to make renewal easier (ex. all telemetry related to bookmarks should expire on the same date)
+💡  For the expiry date, try to group them by feature to make renewal easier (ex. all telemetry related to bookmarks should expire on the same date). If it is something that we will always need to collect, it can be a permanent collection.
 - Run the app so Glean generates `Metrics.swift` file that can be used to add gleanRecord
 - Update `TelemetryWrapper.swift`
 Add: EventCategory | EventMethod | EventObject 
