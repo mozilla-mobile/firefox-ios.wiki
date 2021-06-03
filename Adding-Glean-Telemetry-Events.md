@@ -1,13 +1,14 @@
+## New Data
 
-
-a) Request Data Review 
+a) Request Data Review
+ 
 Fill out the following form and request a data review for the event(s). The form can be attached in the same Issue / PR. Best to do it in the Issue as it can take anywhere from few hours to 2 days for the review. 
 
 Form: https://github.com/mozilla/data-review/blob/master/review.md
 
-Finally tag one of the following Data Steward 
+Tag one of the following Data Stewards 
 
-- Daniela
+- Daniela Arcese
 - Jeff Boek 
 
 Sample: https://github.com/mozilla-mobile/firefox-ios/issues/6886
@@ -27,10 +28,11 @@ event_name                // Use underscore instead of a dash
     data_reviews:         // Add link to where the review got approved
       - https://github.com/mozilla-mobile/firefox-ios/issues/6886
     notification_emails:  // Person responsible for iOS use the email below
-      - firefox-ios@mozilla.com
+      - fx-ios-data-stewards@mozilla.com
     expires: "2021-07-21" // How long do we need to track this event. Ex 1yr
 ```
 
+💡  For the expiry date, try to group them by feature to make renewal easier (ex. all telemetry related to bookmarks should expire on the same date)
 - Run the app so Glean generates `Metrics.swift` file that can be used to add gleanRecord
 - Update `TelemetryWrapper.swift`
 Add: EventCategory | EventMethod | EventObject 
@@ -43,4 +45,11 @@ Update: Add case for the event in `func gleanRecordEvent` like below
 
 Sample: https://github.com/mozilla-mobile/firefox-ios/pull/7023
 
-c) Finally make PR with the apt changes mentioned in a) and b) 
+c) Finally, make PR with the apt changes mentioned in a) and b) 
+
+## Renewing data
+Every 6 months, the product team will review all telemetry and answer:
+- is it still necessary to collect this data?
+- should this data be renewed for another 6 months?
+
+For renewal request, the following form needs to be completed: https://github.com/mozilla/data-review/blob/main/renewal_request.md
