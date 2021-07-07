@@ -1,7 +1,7 @@
 ## Git and source changes
 - Create new vXX.x branch
 - Update version number using `update_version.sh`
-- Update Client/Info.plist MozWhatsNewTopic
+- Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number
 
 ## Sentry
 - Create new product, like firefox-ios-200 for v20.0
