@@ -53,6 +53,15 @@ This will build all the dependencies - it will take a while depending on what Ma
 
 Before running on a device, run the app in the simulator. If this works you are 75% there and know that your development environment is setup correctly, except for a few extra steps needed to run on a device. Run the _Fennec_ target on any simulator.
 
+### 6. Build & Run on Device
+
+At this point you should be able to select your iOS device and run the app on it.
+
+--
+
+## Deprecated
+
+The following two steps have been deprecated, but are being kept for posterity.
 ### 6. Update the entitlements
 
 Firefox for iOS uses a special entitlement, `com.apple.developer.web-browser`, that allows it to become a default browser. Unfortunately this entitlement is not available during development. This means it needs to be removed from the [Client/Entitlements/FennecApplication.entitlements](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Entitlements/FennecApplication.entitlements) file.
@@ -94,7 +103,3 @@ Enable the _Automatically Manage Signing_ option for the *Signing (Fennec)* sect
 If it does not - if Xcode shows an error message or anything in Red, please work with your contact to find out how to resolve it.
 
 (It is best to not try to fix this with random changes - Code Signing is very finicky and deviating from the suggested settings could make things worse. If things do not work then it is likely something needs to be changed by an admin on the Developer Portal.)
-
-### 8. Build & Run on Device
-
-At this point you should be able to select your iOS device and run the app on it.
