@@ -10,9 +10,9 @@
 ## Bitrise
 - Add trigger for release branch to run workflow 'xcode12-release-and-beta-nocache' in bitrise.yml. This can be done in BitRise, but is best done directly in the bitrise.yml file
 - In `bitrise.yml`:
--- Search for `push_branch: v`. You should be in the `trigger_map` section.
--- Make sure you're editing the `xcode12-release-and-beta-nocache` workflow
--- Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
+    - Search for `push_branch: v`. You should be in the `trigger_map` section.
+    - Make sure you're editing the `xcode12-release-and-beta-nocache` workflow
+    - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
 
 ## App Store Connect
 - Ensure release is set to use a 7-day rollout
