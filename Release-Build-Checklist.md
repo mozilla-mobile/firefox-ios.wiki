@@ -1,6 +1,7 @@
 ## Git and source changes
-- Create new vXX.x branch
-- Update version number using `update_version.sh`
+- Create new vXX.x branch/update existing branch
+    - The branch naming convention... ROUX, UPDATE ME!
+- Update version number using `sh update_version.sh XX.x` on the command line
 - Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number
 
 ## Sentry
@@ -14,14 +15,17 @@
     - Make sure you're editing the `xcode12-release-and-beta-nocache` workflow
     - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
 
+## Jira PI Request
+[Example ticket](https://jira.mozilla.com/browse/PI-540)
+
 ## App Store Connect
 - Ensure release is set to use a 7-day rollout
 - Copy translations from SUMO what's new for a given version.
 
-## Jira PI Request
-[Example ticket](https://jira.mozilla.com/browse/PI-540)
 
 ## Security Advisories
+### Access
+To be able to do this, you'll need access to the repositories. As of 2021/07, message @dveditz or @tritter on slack and ask for access. You'll need to be part of either Mozilla or Mozilla-mobile group, and have your github identidy verified on [PeopleMo](https://people.mozilla.org/)
 ### Setup
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
 - git clone https://github.com/tomrittervg/secadv.git
