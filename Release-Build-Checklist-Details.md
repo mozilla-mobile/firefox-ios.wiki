@@ -5,8 +5,8 @@
 - Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number
 
 ## Sentry
-- Create new project in [Sentry](https://sentry-fm.prod.mozaws.net/mozilla/) named `firefox-ios-200` for v20.0
-- Grab the private DSN URL from that product, add it to Bitrise secrets for SENTRY_DSN
+- Create new project in [Sentry](https://sentry-fm.prod.mozaws.net/mozilla/) named `firefox-ios-xxx`. `firefox-ios-200` for v20.0, for example.
+- Grab the private DSN URL from that product (found in your newly created project > Settings > Client Keys), and add it to Bitrise secrets for SENTRY_DSN (found in the Workflow tab under Secrets)
 
 ## Bitrise
 - Add trigger for release branch to run workflow 'xcode12-release-and-beta-nocache' in bitrise.yml. This can be done in BitRise, but is best done directly in the bitrise.yml file
