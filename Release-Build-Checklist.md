@@ -4,7 +4,7 @@
 - Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number
 
 ## Sentry
-- Create new product, like firefox-ios-200 for v20.0
+- Create new project in [Sentry](https://sentry-fm.prod.mozaws.net/mozilla/) named `firefox-ios-200` for v20.0
 - Grab the private DSN URL from that product, add it to Bitrise secrets for SENTRY_DSN
 
 ## Bitrise
