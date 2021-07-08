@@ -25,7 +25,7 @@
 
 ## Security Advisories
 ### Access
-To be able to do this, you'll need access to the repositories. As of 2021/07, message @dveditz or @tritter on slack and ask for access. You'll need to be part of either Mozilla or Mozilla-mobile group, and have your github identidy verified on [PeopleMo](https://people.mozilla.org/)
+To be able to do this, you'll need access to the repositories. As of 2021/07, message @dveditz or @tritter on Slack to ask for access. You'll need to be part of either Mozilla or Mozilla-mobile GitHub org, and have your GitHub identity verified on [PeopleMo](https://people.mozilla.org/)
 ### Setup
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
 - git clone https://github.com/tomrittervg/secadv.git
