@@ -2,7 +2,7 @@
 - Create new vXX.x branch/update existing branch
     - The branch naming convention... ROUX, UPDATE ME!
 - Update version number using `sh update_version.sh XX.x` on the command line
-- Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number
+- Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number. Dot releases use the same version number as the major release.
 
 ## Sentry
 - Create new project in [Sentry](https://sentry-fm.prod.mozaws.net/mozilla/) named `firefox-ios-xxx`. (For v20.0, you would create `firefox-ios-200`, for example.)
