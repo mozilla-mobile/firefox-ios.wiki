@@ -114,6 +114,8 @@ Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", loo
         ...,
 ```
 
+#### Enrolling in experiments and testing
+
 Once you've published this gist, you should fetch the URL of the raw file. Now: run the app, go to Settings > Debug Menu > Experiments. Tap the `Edit` button, paste the URL of the raw file in the URL field, reload, and restart the app. When heading back to Experiments in Settings, you should now see your experiment show up. Tapping on it, you'll be presented with a screen with the different branches. Tapping on one of these will enroll you in them. You may then head back to the appropriate location in your app and test your changes.
 
 ### Deploying an experiment to production
