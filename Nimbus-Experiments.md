@@ -52,4 +52,59 @@ Testing of experiments should be done before merging to `main`. To test an exper
 
 #### Setting up the gist
 
+You can use [this gist as a template](https://gist.github.com/electricRGB/aed28bece64ad18027c2550c29ee1c37).
+
+Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", look for "branches", which is an array. Copy one of these branches and then paste it twice in the same array. Then update the appropriate fields as discussed in the comments of the code below:
+
+``` json
+ "branches": [
+            {
+              // The "slug" field corresponds to the branch name. Each branch has its own section.
+              "slug": "exampleExperimentControl",
+              "ratio": 50,
+              "feature": {
+                "value": {},
+                "enabled": true,
+                "featureId": "library-section-experiment"
+              }
+            },
+            {
+              "slug": "exampleExperimentVariation",
+              "ratio": 50,
+              "feature": {
+                "value": {},
+                "enabled": true,
+                "featureId": "library-section-experiment"
+              }
+            }
+          ],
+          "outcomes": [],
+          "arguments": {},
+          "probeSets": [],
+          "startDate": "2021-04-19T22:40:44.614622Z",
+          "targeting": "true",
+          "featureIds": [
+            "nimbusValidation",
+            "library-section-experiment"
+          ],
+          "application": "org.mozilla.ios.Fennec",
+          "bucketConfig": {
+            "count": 8000,
+            "start": 0,
+            "total": 10000,
+            "namespace": "nimbus-library-section-ab-test",
+            "randomizationUnit": "nimbus_id"
+          },
+          "schemaVersion": "1.4.0",
+          "userFacingName": "Nimbus - Library Section A/B Test",
+          "referenceBranch": "a1",
+          "proposedDuration": 28,
+          "isEnrollmentPaused": true,
+          "proposedEnrollment": 7,
+          "userFacingDescription": "This experiment shows either the Library or Recently Saved section.",
+          "id": "nimbus-library-section-ab-test",
+          "last_modified": 1619530368808
+        },
+```
+
 ### Deploying an experiment to production
