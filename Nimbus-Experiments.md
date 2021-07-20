@@ -8,7 +8,7 @@ Some external documentation on Nimbus features can be found [here](https://exper
 
 ### Setting up an experiment
 
-First, you must create the experiment feature ID and the experiment branches. This is done in `ExperimentConstants.swift`. Add a case in the `NimbusFeatureID` enum, and then add an enum in the `NimbusExperimentBranch` enum to identify your experiment and it's related branches, etc.
+First, you must create the experiment feature ID and the experiment branches. This is done in `ExperimentConstants.swift`. Add a case in the `NimbusFeatureID` enum, and then add an enum in the `NimbusExperimentBranch` enum to identify your experiment and its related branches, etc.
 
 ``` swift
 enum NimbusFeatureID {
@@ -28,7 +28,7 @@ enum NimbusExperimentBranch {
 The next step is for the class wherein the experiment takes place to adopt the `UserResearch` protocol. This gives access to the `experiments` variable, which returns `Experiments.shared` in a mockable way. Following this, the class must conform to the protocol by implementing the `setupExperiment()` function. Here, you'll define your experiment values, whether it's through branches, variables, etc. It's recommended to have a variable to which to store these settings; this variable will be temporary, and will be removed at the same time as the experiment is, once it is over. Here is an example:
 
 ``` swift
-class ACoolView {
+class ACoolView: UIViewController, UserResearch {
     ...
     // In this example, our branches return a `true`/`false` value based on the branch.
     var nimbusExperiment: Bool = false
@@ -55,13 +55,14 @@ Testing of experiments should be done before merging to `main`. To test an exper
 
 You can use [this gist as a template](https://gist.github.com/electricRGB/aed28bece64ad18027c2550c29ee1c37).
 
-Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", look for "branches", which is an array. Copy one of these branches and then paste it twice in the same array. Then update the appropriate fields as discussed in the comments of the code below:
+Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", look for "branches", which is an array. Copy one of these branches and then paste it in the same "branches" array for as many branches that your experiment needs. Then update the appropriate fields as discussed in the comments of the code below:
 
 ```
  "branches": [
             {
               // The "slug" field corresponds to the branch name. Each branch has its own section
-              // in the "branches" array that you must update
+              // in the "branches" array that you must update. This is the same as what you've
+              // defined in the `NimbusExperimentBranche` enum
               "slug": "exampleExperimentControl",
               // The "ratio" field corresponds to what percentage of total participants should be
               // put in this branch of the experiment. This may be 50/50, 90/10, 33/33/34, etc.,
@@ -116,7 +117,7 @@ Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", loo
 
 #### Enrolling in experiments and testing
 
-Once you've published this gist, you should fetch the URL of the raw file. Now: run the app, go to Settings > Debug Menu > Experiments. Tap the `Edit` button, paste the URL of the raw file in the URL field, reload, and restart the app. When heading back to Experiments in Settings, you should now see your experiment show up. Tapping on it, you'll be presented with a screen with the different branches. Tapping on one of these will enroll you in them. You may then head back to the appropriate location in your app and test your changes.
+Once you've published this gist, you should copy the URL of the raw file. Now: run the app, go to Settings > Debug Menu > Experiments. Tap the `Edit` button, paste the URL of the raw file in the URL field, reload, and restart the app. When heading back to Experiments in Settings, you should now see your experiment show up. Tapping on it, you'll be presented with a screen with the different branches. Tapping on one of these will enroll you in them. You may then head back to the appropriate location in your app and test your changes.
 
 ### Deploying an experiment to production
 
