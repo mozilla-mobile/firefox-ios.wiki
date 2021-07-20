@@ -42,6 +42,7 @@ class ACoolView {
             }
         }
     }
+}
 ```
 
 That's it! Then proceed to use your `nimbusExperiment` variable to control the flow of what needs to be achieved.
@@ -59,15 +60,19 @@ Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", loo
 ```
  "branches": [
             {
-              // The "slug" field corresponds to the branch name. Each branch has its own section in the "branches" array
+              // The "slug" field corresponds to the branch name. Each branch has its own section
+              // in the "branches" array that you must update
               "slug": "exampleExperimentControl",
-              // The "ratio" field corresponds to what percentage of total participants should be put in this branch of the experiment. This may be 50/50, 90/10, 33/33/34, etc., but should add up to 100 across all the branches
+              // The "ratio" field corresponds to what percentage of total participants should be
+              // put in this branch of the experiment. This may be 50/50, 90/10, 33/33/34, etc.,
+              // but should add up to 100 across all the branches
               "ratio": 50,
               // For a discussion of features, see the Nimbus documentation linked at the top of this page.
               "feature": {
                 "value": {},
                 "enabled": true,
-                // The "featureID" field corresponds to the `NimbusFeatureID` created before. This is how Nimbus know which branch is associated with which feature.
+                // The "featureID" field corresponds to the `NimbusFeatureID` created before. This
+                // is how Nimbus know which branch is associated with which feature.
                 "featureId": "example-experiment"
               }
             },
@@ -85,7 +90,8 @@ Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", loo
           ...,
           "featureIds": [
             "nimbusValidation",
-            // Add the `NimbusFeatureID` to the "featureIds" field. This will let nimbus know that this is a feature to include.
+            // Add the `NimbusFeatureID` to the "featureIds" field. This will let nimbus know that
+            // this is a feature to include.
             "library-section-experiment"
           ],
           ...,
@@ -95,18 +101,20 @@ Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", loo
             ...,
           },
           ...,
-          // This updates the text that shows up in the Experiments section in settings for the name and the description
+          // This updates the text that shows up in the Experiments section in settings for the
+          // name and the description that will show up in the Debug Menu
           "userFacingName": "Nimbus - Library Section A/B Test",
           ...,
           "userFacingDescription": "This experiment shows either the Library or Recently Saved section.",
-          // Update the "id" and "buckedConfig/namespace" with an appropriate name for the manual test. These should match but don't need to be declared elsewhere.
+          // Update the "id" and "buckedConfig/namespace" with an appropriate name for the manual
+          // test. These should match but don't need to be declared elsewhere.
           "id": "nimbus-library-section-ab-test",
           ...,
         },
         ...,
 ```
 
-Once you've published this gist, you should fetch the URL of the raw file. Run the app, go to Settings > Debug Menu > Experiments. Tap the `Edit` button, past the URL of the raw file in the URL field, reload, and restart the app. When heading back to Experiments in Settings, you should now see your experiment show up. Tapping on it, you'll be presented with a screen with the different branches. Tapping on one of these will enroll you in them. You may then head back to the app and test your changes.
+Once you've published this gist, you should fetch the URL of the raw file. Now: run the app, go to Settings > Debug Menu > Experiments. Tap the `Edit` button, paste the URL of the raw file in the URL field, reload, and restart the app. When heading back to Experiments in Settings, you should now see your experiment show up. Tapping on it, you'll be presented with a screen with the different branches. Tapping on one of these will enroll you in them. You may then head back to the appropriate location in your app and test your changes.
 
 ### Deploying an experiment to production
 
