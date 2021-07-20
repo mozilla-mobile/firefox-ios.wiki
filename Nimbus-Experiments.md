@@ -56,7 +56,7 @@ You can use [this gist as a template](https://gist.github.com/electricRGB/aed28b
 
 Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", look for "branches", which is an array. Copy one of these branches and then paste it twice in the same array. Then update the appropriate fields as discussed in the comments of the code below:
 
-``` json
+```
  "branches": [
             {
               // The "slug" field corresponds to the branch name. Each branch has its own section.
