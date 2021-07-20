@@ -1,8 +1,8 @@
-# What is this?
+## What is this?
 
 Nimbus is Mozilla's platform for experimentation. This can take the form of A/B tests, different layouts, etc. While Nimbus can act as a feature flag, it is not a feature flag system. Any experiment should be temporary, and, once results are in, the code should be updated to remove the experiment and hard-code what is desired.
 
-# How to use it
+## How to use it
 
 Some documentation on features can be found [here](https://experimenter.info/feature-variables-and-me/). However, setting things up in code is fairly simple.
 
