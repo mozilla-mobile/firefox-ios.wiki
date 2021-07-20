@@ -59,52 +59,55 @@ Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", loo
 ```
  "branches": [
             {
-              // The "slug" field corresponds to the branch name. Each branch has its own section.
+              // The "slug" field corresponds to the branch name. Each branch has its own section in the "branches" array
               "slug": "exampleExperimentControl",
+              // The "ratio" field corresponds to what percentage of total participants should be put in this branch of the experiment. This may be 50/50, 90/10, 33/33/34, etc., but should add up to 100 across all the branches
               "ratio": 50,
+              // For a discussion of features, see the Nimbus documentation linked at the top of this page.
               "feature": {
                 "value": {},
                 "enabled": true,
-                "featureId": "library-section-experiment"
+                // The "featureID" field corresponds to the `NimbusFeatureID` created before. This is how Nimbus know which branch is associated with which feature.
+                "featureId": "example-experiment"
               }
             },
             {
+              // This is the variation branch of our example
               "slug": "exampleExperimentVariation",
               "ratio": 50,
               "feature": {
                 "value": {},
                 "enabled": true,
-                "featureId": "library-section-experiment"
+                "featureId": "example-experiment"
               }
             }
           ],
-          "outcomes": [],
-          "arguments": {},
-          "probeSets": [],
-          "startDate": "2021-04-19T22:40:44.614622Z",
-          "targeting": "true",
+          ...,
           "featureIds": [
             "nimbusValidation",
+            // Add the `NimbusFeatureID` to the "featureIds" field. This will let nimbus know that this is a feature to include.
             "library-section-experiment"
           ],
-          "application": "org.mozilla.ios.Fennec",
+          ...,
           "bucketConfig": {
-            "count": 8000,
-            "start": 0,
-            "total": 10000,
+            ...,
             "namespace": "nimbus-library-section-ab-test",
-            "randomizationUnit": "nimbus_id"
+            ...,
           },
-          "schemaVersion": "1.4.0",
+          ...,
+          // This updates the text that shows up in the Experiments section in settings for the name and the description
           "userFacingName": "Nimbus - Library Section A/B Test",
-          "referenceBranch": "a1",
-          "proposedDuration": 28,
-          "isEnrollmentPaused": true,
-          "proposedEnrollment": 7,
+          ...,
           "userFacingDescription": "This experiment shows either the Library or Recently Saved section.",
+          // Update the "id" and "buckedConfig/namespace" with an appropriate name for the manual test. These should match but don't need to be declared elsewhere.
           "id": "nimbus-library-section-ab-test",
-          "last_modified": 1619530368808
+          ...,
         },
+        ...,
 ```
 
+Once you've published this gist, you should fetch the URL of the raw file. Run the app, go to Settings > Debug Menu > Experiments. Tap the `Edit` button, past the URL of the raw file in the URL field, reload, and restart the app. When heading back to Experiments in Settings, you should now see your experiment show up. Tapping on it, you'll be presented with a screen with the different branches. Tapping on one of these will enroll you in them. You may then head back to the app and test your changes.
+
 ### Deploying an experiment to production
+
+To be continued...
