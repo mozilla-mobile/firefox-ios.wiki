@@ -1,14 +1,14 @@
 ## What is this?
 
-Nimbus is Mozilla's platform for experimentation. This can take the form of A/B tests, different layouts, etc. While Nimbus can act as a feature flag, it is not a feature flag system. Any experiment should be temporary, and, once results are in, the code should be updated to remove the experiment and hard-code what is desired.
+Nimbus is Mozilla's platform for experimentation. This can take the form of A/B tests, different layouts, etc. While Nimbus can act as a feature flag, it is not meant to be a feature flag system, and is in fact a robust experimentation platform. (For feature flags, please see the `FeatureFlagsManager.swift` class.) Any experiment should be temporary, and, once results are in, the application code should be updated to remove the experiment and hard-code what is desired.
 
 ## How to use it
 
-Some documentation on features can be found [here](https://experimenter.info/feature-variables-and-me/). However, setting things up in code is fairly simple.
+Some external documentation on Nimbus features can be found [here](https://experimenter.info/feature-variables-and-me/). However, setting things up in code is fairly simple.
 
 ### Setting up an experiment
 
-First, you must create the experiment feature ID and the experiment branches. This is done in `ExperimentConstants.swift`. Add a case in the `NimbusFeatureID` enum, and then add an enum in the `NimbusExperimentBranch` to identify your experiment and it's related branches, etc.
+First, you must create the experiment feature ID and the experiment branches. This is done in `ExperimentConstants.swift`. Add a case in the `NimbusFeatureID` enum, and then add an enum in the `NimbusExperimentBranch` enum to identify your experiment and it's related branches, etc.
 
 ``` swift
 enum NimbusFeatureID {
@@ -44,7 +44,12 @@ class ACoolView {
     }
 ```
 
+That's it! Then proceed to use your `nimbusExperiment` variable to control the flow of what needs to be achieved.
+
 ### Testing an experiment
 
+Testing of experiments should be done before merging to `main`. To test an experiment you need to set up a gist with the correct information, tell Nimbus where to get its information from, and then enroll in the test from the app.
+
+#### Setting up the gist
 
 ### Deploying an experiment to production
