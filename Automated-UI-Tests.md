@@ -2,7 +2,7 @@
 This wiki is to describe the state of test automation in Firefox for iOS.
 
 # Current Status
-In master branch, every check in is verified with unit test suite upon merge. It is also enabled by default on Buddybuild when a build is triggered via a PR request.  However, UI/XCUI tests are scheduled to execute on master branch, and on release branches, once per day due to its size.  It takes about 2 hours to complete on buddybuild.
+In main branch, every check in is verified with unit test suite upon merge. It is also enabled by default on Bitrise when a build is triggered via a PR request.  However, UI/XCUI tests are scheduled to execute on main branch, and on release branches, once per day due to its size.  It takes about 1 hour to complete on Bitrise.
 
 The tests are listed in XCode under the Test navigator tab. Tests that are not enabled for the selected scheme would be greyed out.
 
