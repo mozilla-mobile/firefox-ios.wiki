@@ -1,6 +1,6 @@
 # Overview
 
-Generally, we support the past two iOS versions. Now, with iOS 15 on the horizon, we have some exciting technical items ahead of us. When we move our minimum deployment target to iOS 13, we have the opportunity to make many much needed changes such as:
+Generally, we support the past two iOS versions. Now, with iOS 15 on the horizon, we have some exciting technical items ahead of us. When we move our minimum deployment target to iOS 13, we have the opportunity to make much needed changes such as:
 
 - Reworking our dark mode implementation
 - Take advantage of new UIKit APIs
