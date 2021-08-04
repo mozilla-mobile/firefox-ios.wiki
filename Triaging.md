@@ -14,4 +14,4 @@ High frequency means the issue happens every time.
 |         | low           | medium    |
 | p3      | low           | low       | _both low_   |
 
-![](https://i.imgur.com/2DakdDr.png)
+![](https://i.imgur.com/nlARbQl.png)
