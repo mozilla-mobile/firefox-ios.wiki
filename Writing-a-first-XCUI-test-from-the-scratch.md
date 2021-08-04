@@ -41,12 +41,12 @@ When the PR is ready, it should mention the issue.
 
 ## Create a new branch for the test
 As seen above the new test has a bug associated. Its number is always used for creating the branch.
-But, before creating the branch is a good practice to be sure you are in master and that it is updated.
+But, before creating the branch is a good practice to be sure you are in main and that it is updated.
 `git branch` will show you where you are.
 
 And to have it updated:
 
-`git pull origin master`
+`git pull origin main`
 
 `git log`
 
