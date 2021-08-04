@@ -9,4 +9,4 @@
  - How to register to access chatroom (Sign in with one of the sign in options): [Mozilla Riot IM](https://chat.mozilla.org/#/login)
  - Firefox iOS chat room: [Fx-iOS](https://chat.mozilla.org/#/room/#fx-ios:mozilla.org) #fx-ios:mozilla.org
 ### Submitting Pull Request 
- - Once contributor is ready to send the patch / fix / feature. They can then create a pull request from their branch towards the master Firefox iOS branch for review
+ - Once contributor is ready to send the patch / fix / feature. They can then create a pull request from their branch towards the main Firefox iOS branch for review
