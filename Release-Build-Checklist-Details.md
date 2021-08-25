@@ -1,6 +1,27 @@
+# Overview
+This checklist will help you complete both [soft freeze](https://github.com/mozilla-mobile/firefox-ios/issues/8947) and [hard freeze](https://mozilla-hub.atlassian.net/browse/FXIOS-3028) items. The gap between the two is typically one week. 
+
+The first half of this document focuses on Soft Freeze tasks. The deliverables from soft freeze are:
+- PI request is filed, informing QA team a build will be available very soon (same day)
+- A beta build is pushed to TestFlight
+
+## Prerequisites 
+### Access
+To be able to perform all tasks from here, you'll need to have permissions for Bitrise, Sentry, and also have a certain level of access to the repo (you should be able to push a branch to the official repo). To get the necessary permissions:
+- Bitrise: Talk to your QA lead or your manager. 
+- Sentry: Create a ticket on [this board](https://mozilla-hub.atlassian.net/secure/RapidBoard.jspa?rapidView=316&projectKey=SVCSE). 
+
+### Tickets, Cherry Picks & L10n
+A soft freeze means you'll be taking a snapshot of the current `main`, and preparing a release candidate from it. By this point, you're ideally at a place where all tickets of your fix version have been QA verified/closed. However, there could be times where you have items that are still pending QA, or still in development. 
+- For any items in dev that are marked for your release, you'll need to cherry pick that commit directly into your release candidate after it's QA verified. 
+- For tickets in QA, follow up with your QA team and get a timeline of completion. 
+
+Both the above won't prevent you from completing the soft freeze checklist. Just make sure to cherry pick the necessary commits and follow up on when a new beta becomes available. 
+
 ## Git and source changes
-- Create new vXX.x branch/update existing branch
-    - The branch naming convention... ROUX, UPDATE ME!
+On the day of Soft Freeze, create a new branch based on the most up to date `main`.
+- Create new vXX.x branch/update existing branch.
+    - The branch naming convention for release candidates is `v37.0.1`, if you are pushing a v37.0.1 release. 
 - Update version number using `sh update_version.sh XX.x` on the command line
 - Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number. Dot releases use the same version number as the major release.
 
