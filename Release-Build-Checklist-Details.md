@@ -9,6 +9,7 @@
 - Grab the private DSN URL from that product (found in your newly created project > Settings > Client Keys), and use it to update BitRise secrets for SENTRY_DSN (found in the Workflow tab under Secrets)
 
 ## Bitrise
+Do the following in both `main` and the version branch to be released. 
 - Add trigger for release branch to run workflow 'xcode12-release-and-beta-nocache' in bitrise.yml. This can be done in BitRise, but is best done directly in the bitrise.yml file
 - In `bitrise.yml`:
     - Search for `push_branch: v`. You should be in the `trigger_map` section.
