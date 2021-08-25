@@ -5,6 +5,10 @@ The first half of this document focuses on Soft Freeze tasks. The deliverables f
 - PI request is filed, informing QA team a build will be available very soon (same day)
 - A beta build is pushed to TestFlight
 
+The deliverables from hard freeze are:
+- Tagging a release and publishing on Github
+- Submitting to Apple for review, ensuring a 7 day rollout. 
+
 ## Prerequisites 
 ### Access
 To be able to perform all tasks from here, you'll need to have permissions for Bitrise, Sentry, and also have a certain level of access to the repo (you should be able to push a branch to the official repo). To get the necessary permissions:
@@ -25,14 +29,15 @@ On the day of Soft Freeze, create a new branch based on the most up to date `mai
 - Update version number using `sh update_version.sh XX.x` on the command line
 - Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number. Dot releases use the same version number as the major release.
 
+Push the branch to the official repo. 
+
 ## Sentry
 - Create new project in [Sentry](https://sentry-fm.prod.mozaws.net/mozilla/) named `firefox-ios-xxx`. (For v20.0, you would create `firefox-ios-200`, for example.)
 - Grab the private DSN URL from that product (found in your newly created project > Settings > Client Keys), and use it to update BitRise secrets for SENTRY_DSN (found in the Workflow tab under Secrets)
 
 ## Bitrise
-Do the following in both `main` and the version branch to be released. 
-- Add trigger for release branch to run workflow 'xcode12-release-and-beta-nocache' in bitrise.yml. This can be done in BitRise, but is best done directly in the bitrise.yml file
-- In `bitrise.yml`:
+Do the following in `main`, then cherry pick that commit into the version branch. 
+- Add trigger for release branch to run workflow 'xcode12-release-and-beta-nocache' in bitrise.yml. This can be done in BitRise, but is best done directly in the bitrise.yml file. In `bitrise.yml`:
     - Search for `push_branch: v`. You should be in the `trigger_map` section.
     - Make sure you're editing the `xcode12-release-and-beta-nocache` workflow
     - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
