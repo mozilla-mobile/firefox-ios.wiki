@@ -46,12 +46,6 @@ Do the following in `main`, then cherry pick that commit into the version branch
 ## Jira PI Request
 [Example ticket](https://jira.mozilla.com/browse/PI-540)
 
-# Hard Freeze Tasks
-## App Store Connect
-- Ensure release is set to use a 7-day rollout
-- Copy translations from SUMO what's new for a given version.
-
-
 ## Security Advisories
 ### Access
 To be able to do this, you'll need access to the repositories. As of 2021/07, message @dveditz or @tritter on Slack to ask for access. You'll need to be part of either Mozilla or Mozilla-mobile GitHub org, and have your GitHub identity verified on [PeopleMo](https://people.mozilla.org/)
@@ -99,3 +93,7 @@ When Apple has approved the app, and you are ready to release it to users, go to
 Link to your specific commit in foundation-security-advisories-private and ask for the advisory to be made public. 
 Tag @tritter @dveditz for visibility
 
+# Hard Freeze Tasks
+## App Store Connect
+- Ensure release is set to use a 7-day rollout
+- Copy translations from SUMO what's new for a given version.
