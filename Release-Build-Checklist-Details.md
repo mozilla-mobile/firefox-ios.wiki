@@ -15,6 +15,7 @@ To be able to perform all tasks from here, you'll need to have permissions for B
 - Bitrise: Talk to your QA lead or your manager. 
 - Sentry: Create a ticket on [this board](https://mozilla-hub.atlassian.net/secure/RapidBoard.jspa?rapidView=316&projectKey=SVCSE). 
 
+# Soft Freeze Tasks
 ### Tickets, Cherry Picks & L10n
 A soft freeze means you'll be taking a snapshot of the current `main`, and preparing a release candidate from it. By this point, you're ideally at a place where all tickets of your fix version have been QA verified/closed. However, there could be times where you have items that are still pending QA, or still in development. 
 - For any items in dev that are marked for your release, you'll need to cherry pick that commit directly into your release candidate after it's QA verified. 
@@ -45,6 +46,7 @@ Do the following in `main`, then cherry pick that commit into the version branch
 ## Jira PI Request
 [Example ticket](https://jira.mozilla.com/browse/PI-540)
 
+# Hard Freeze Tasks
 ## App Store Connect
 - Ensure release is set to use a 7-day rollout
 - Copy translations from SUMO what's new for a given version.
