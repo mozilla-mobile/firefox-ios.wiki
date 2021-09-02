@@ -7,7 +7,7 @@ The first half of this document focuses on Soft Freeze tasks. The deliverables f
 
 The deliverables from hard freeze are:
 - Tagging a release and publishing on Github
-- Submitting to Apple for review, ensuring a 7 day rollout. 
+- Submitting to Apple for review, ensuring a 7 day rollout. Make sure it's a manual release!
 
 ## Prerequisites 
 ### Access
