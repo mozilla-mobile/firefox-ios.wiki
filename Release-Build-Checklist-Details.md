@@ -3,7 +3,7 @@ This checklist will help you complete both [soft freeze](https://github.com/mozi
 
 The first half of this document focuses on Soft Freeze tasks. The deliverables from soft freeze are:
 - PI request is filed, informing QA team a build will be available very soon (same day)
-- A beta build is pushed to TestFlight. Check for this!
+- A beta build is pushed to TestFlight (via Bitrise). Check for this!
 
 The deliverables from hard freeze are:
 - Tagging a release and publishing on Github
