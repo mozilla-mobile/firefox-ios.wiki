@@ -94,6 +94,11 @@ Link to your specific commit in foundation-security-advisories-private and ask f
 Tag @tritter @dveditz for visibility
 
 # Hard Freeze Tasks
+## QA & Release Blockers
+As QA regression tests, they'll be opening Github issues. It's good to keep an eye there instead of waiting for issues to be communicated in the PI request. Watch for new issues and ask Product which could be release blockers. 
+
+Any fixes are first merged to main, then cherry picked into the release candidate. 
+
 ## App Store Connect
 - Ensure release is set to use a 7-day rollout
 - Copy translations from SUMO what's new for a given version.
