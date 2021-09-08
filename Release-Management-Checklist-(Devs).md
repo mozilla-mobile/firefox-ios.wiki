@@ -100,7 +100,7 @@ As QA regression tests, they'll be opening Github issues. It's good to keep an e
 
 After all's completed, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed. 
 
-If fixes are required - first merge to main, then cherry pick into the release candidate.
+If fixes are required - first merge to main, then cherry pick into the release candidate and follow it through from Bitrise to TestFlight. Communicate to QA that another build is ready in the PI request. 
 
 ## App Store Connect
 - Ensure release is set to use a 7-day rollout
