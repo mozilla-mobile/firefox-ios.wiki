@@ -14,6 +14,7 @@ The deliverables from hard freeze are:
 To be able to perform all tasks from here, you'll need to have permissions for Bitrise, Sentry, and also have a certain level of access to the repo (you should be able to push a branch to the official repo). To get the necessary permissions:
 - Bitrise: Talk to your QA lead or your manager. 
 - Sentry: Create a ticket on [this board](https://mozilla-hub.atlassian.net/secure/RapidBoard.jspa?rapidView=316&projectKey=SVCSE). 
+- Email: (Although not necessarily an access issue) You need to make sure you're added to the right DLs; specifically Firefox-ios-dev@mozilla.com. 
 
 # Soft Freeze Tasks
 ### Tickets, Cherry Picks & L10n
@@ -97,8 +98,10 @@ Tag @tritter @dveditz for visibility
 ## QA & Release Blockers
 As QA regression tests, they'll be opening Github issues. It's good to keep an eye there instead of waiting for issues to be communicated in the PI request. Watch for new issues and ask Product which could be release blockers. 
 
-Any fixes are first merged to main, then cherry picked into the release candidate. 
+After all's completed, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed. 
+
+If fixes are required - first merge to main, then cherry pick into the release candidate.
 
 ## App Store Connect
 - Ensure release is set to use a 7-day rollout
-- Copy translations from SUMO what's new for a given version.
+- Copy translations from SUMO what's new for a given version, into the Release Description.
