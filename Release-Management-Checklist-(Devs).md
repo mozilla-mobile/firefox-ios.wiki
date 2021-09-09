@@ -15,6 +15,7 @@ To be able to perform all tasks from here, you'll need to have permissions for B
 - Bitrise: Talk to your QA lead or your manager. 
 - Sentry: Create a ticket on [this board](https://mozilla-hub.atlassian.net/secure/RapidBoard.jspa?rapidView=316&projectKey=SVCSE). 
 - Email: (Although not necessarily an access issue) You need to make sure you're added to the right DLs; specifically Firefox-ios-dev@mozilla.com. 
+- CD Process's Provisioning Profile: We expect our current provisioning profile to expire around Aug 2021. Make sure this is renewed beforehand!
 
 # Soft Freeze Tasks
 ### Tickets, Cherry Picks & L10n
