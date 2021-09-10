@@ -11,19 +11,32 @@ This following are the requirements for running the localization process.
 A note on this process. If you run `sh ./bootstrap.sh --importLocales` this will bootstrap the repo and _also_ download the localization tools and repo in the `firefox-ios` folder and you don't have to do it manually.
 
 ## Process
-Now that you have everything you need, here are the steps you need to take for localization
+Now that you have everything you need, here are the steps you need to take for localization. 
 
 * Always pull the latest `firefoxios-l10n master` branch. This ensures that you have the latest strings from translators before you do an export and prevents discrepancies when we're exporting.
-* Open LocalizationTools project and click `Edit scheme` and select `Run`
+* Open `LocalizationTools` project. If you have an error, you might need to adjust the `swift-tools-version`, located in `Package.swift`. Either upgrade or downgrade it depending on your `swift-tools-version`. As of Sep 2021, `5.4` will work fine. 
+
+Now, click `Edit scheme` and select `Run`.
 * Add arguments to the scheme to configure what you're doing
-> * `--project-path <project-path>` Sets the project path. This should point to wherever your `Client.xcodeproj` is
-> * `--l10n-project-path <l10n-project-path>` Sets the path of the 
+> * `--project-path <project-path>` Sets the project path to `firefox-ios`. This should point to wherever your `Client.xcodeproj` is, and specify the project file in the path as well.
+> * `--l10n-project-path <l10n-project-path>` Sets the path to the `firefoxios-l10n` repo.
 > * `--export/import` Depending on whether you want to run an export/import task
 > * `--version` show the version
 > * `--help` show help information
 
+## Imports
+_Note: Even if your goal is to export, you still need to import first._
+
+After setting the arguments above, let it run. Importing will take up to 10 minutes, and you'll see lots of errors & warnings in the console. You can ignore these - it won't affect your import process. 
+
+After it completes, you'll see a list of files modified in your `firefox-ios` repo. If your goal was to import newly available/translated strings, you can commit the necessary files and create a PR on `firefox-ios`. 
+
+## Exports
+_Note: Imports need to happen before you do an export! Follow the process above and come back here after. _
+
 * First run `--import` and then run `--export`
-* Commit each locale on a separate branch on your fork. You can use this bash script (for now)
+  * Importing will result in changes in `firefox-ios`. Exporting will result in changes in `firefoxios-l10n`. 
+* Each locale modification will need a separate commit. You can use this bash script (for now)
 ```#! /usr/bin/env bash
 
 locale_list=$(find . -mindepth 1 -maxdepth 1 -type d  \( ! -iname ".*" \) | sed 's|^\./||g' | sort)
@@ -40,4 +53,4 @@ done
 * Once we are notified that the strings have been translated, we'll have to do another import on a branch off of `main` in the `firefox-ios` repo
 * Make a PR and double check that everything shows up correctly
 
-You have now achieved expert level status on String Localization. Rejoice.
+You have now achieved expert level status on String Localization. Rejoice. Celebrate! Do a victory dance!!!
