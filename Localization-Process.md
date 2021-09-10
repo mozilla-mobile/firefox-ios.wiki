@@ -28,7 +28,7 @@ do
 done
 ```
 
-* Push
+* Push your branch
 * Make a PR to the [FireFoxiOS-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n)
 * Once the PR has been approved, merge
 * Once we are notified that the strings have been translated, we'll have to do another import on a branch off of `main` in the `firefox-ios` repo
