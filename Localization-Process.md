@@ -2,7 +2,7 @@
 The following document gives a step by step guide to how to localize strings. This process might have quirks and lots of warnings. It is a work in progress - both this document and the process itself.
 
 ## Requirements
-These repos are what's important
+This lists the requirements for running the localization process.
 * [firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n)
 * [LocalizationTools](https://github.com/mozilla-mobile/LocalizationTools)
 * [Firefox iOS](https://github.com/mozilla-mobile/firefox-ios)
@@ -30,4 +30,7 @@ done```
 * Push
 * Make a PR to the [FireFoxiOS-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n)
 * Once the PR has been approved, merge
-* Once we are notified that the strings have been translated, we'll have to do another import
+* Once we are notified that the strings have been translated, we'll have to do another import on a branch off of `main` in the `firefox-ios` repo
+* Make a PR and double check that everything shows up correctly
+
+You have now achieved expert level status on String Localization. Rejoice.
