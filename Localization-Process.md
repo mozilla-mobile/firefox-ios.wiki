@@ -3,9 +3,9 @@ The following document gives a step by step guide to how to localize strings. Th
 
 ## Requirements
 These repos are what's important
-[firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n)
-[LocalizationTools](https://github.com/mozilla-mobile/LocalizationTools)
-[Firefox iOS](https://github.com/mozilla-mobile/firefox-ios)
+* [firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n)
+* [LocalizationTools](https://github.com/mozilla-mobile/LocalizationTools)
+* [Firefox iOS](https://github.com/mozilla-mobile/firefox-ios)
 * You'll need to create a fork of the `firefoxios-l10n` repo.
 
 ## Process
