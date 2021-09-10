@@ -25,7 +25,8 @@ for locale in ${locale_list};
 do
     git add ${locale}/${l10n_file}
     git commit -m "${locale}: Update ${l10n_file}"
-done```
+done
+```
 
 * Push
 * Make a PR to the [FireFoxiOS-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n)
