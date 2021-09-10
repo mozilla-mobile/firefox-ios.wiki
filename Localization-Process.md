@@ -16,11 +16,11 @@ Now that you have everything you need, here are the steps you need to take for l
 * Always pull the latest `firefoxios-l10n master` branch. This ensures that you have the latest strings from translators before you do an export and prevents discrepancies when we're exporting.
 * Open LocalizationTools project and click `Edit scheme` and select `Run`
 * Add arguments to the scheme to configure what you're doing
-`--project-path <project-path>` Sets the project path. This should point to wherever your `Client.xcodeproj` is
-`--l10n-project-path <l10n-project-path>` Sets the path of the 
-`--export/import` Depending on whether you want to run an export/import task
-`--version` show the version
-`--help` show help information
+> * `--project-path <project-path>` Sets the project path. This should point to wherever your `Client.xcodeproj` is
+> * `--l10n-project-path <l10n-project-path>` Sets the path of the 
+> * `--export/import` Depending on whether you want to run an export/import task
+> * `--version` show the version
+> * `--help` show help information
 
 * First run `--import` and then run `--export`
 * Commit each locale on a separate branch on your fork
