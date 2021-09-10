@@ -23,7 +23,7 @@ Now that you have everything you need, here are the steps you need to take for l
 > * `--help` show help information
 
 * First run `--import` and then run `--export`
-* Commit each locale on a separate branch on your fork
+* Commit each locale on a separate branch on your fork. You can use this bash script (for now)
 ```#! /usr/bin/env bash
 
 locale_list=$(find . -mindepth 1 -maxdepth 1 -type d  \( ! -iname ".*" \) | sed 's|^\./||g' | sort)
