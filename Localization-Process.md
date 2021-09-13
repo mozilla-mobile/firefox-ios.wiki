@@ -1,22 +1,22 @@
 # Overview
-The following document gives a step by step guide to how to localize strings. This process might have quirks and lots of warnings. It is a work in progress - both this document and the process itself.
+The following document gives a step by step guide for the string localization process. This process has a lot of quirks: it is a work in progress - both this document and the process itself.
 
 ## Requirements
-This following are the requirements for running the localization process.
-* [firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n)
+This following repos are the required to run the localization process.
+* [firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n) - you'll need both the repo as well as your own fork of this repo
 * [LocalizationTools](https://github.com/mozilla-mobile/LocalizationTools)
 * [Firefox iOS](https://github.com/mozilla-mobile/firefox-ios)
-* You'll need to create a fork of the `firefoxios-l10n` repo.
 
-A note on this process. If you run `sh ./bootstrap.sh --importLocales` this will bootstrap the repo and _also_ download the localization tools and repo in the `firefox-ios` folder and you don't have to do it manually.
+A note on this process. If you run `sh ./bootstrap.sh --importLocales` this will bootstrap the main Firefox-iOS repo and _also_ download the localization tools and l10n repo in the `firefox-ios` folder and you don't have to do it manually.
+
+You can also do this manually, of course. Either way, note the location of the l10n repo as you will need it later.
 
 ## Process
 Now that you have everything you need, here are the steps you need to take for localization. 
 
-* Always pull the latest `firefoxios-l10n master` branch. This ensures that you have the latest strings from translators before you do an export and prevents discrepancies when we're exporting.
-* Open `LocalizationTools` project. If you have an error, you might need to adjust the `swift-tools-version`, located in `Package.swift`. Either upgrade or downgrade it depending on your `swift-tools-version`. As of Sep 2021, `5.4` will work fine. 
-
-Now, click `Edit scheme` and select `Run`.
+* When you begin the process *always pull the latest `firefoxios-l10n master` branch*. This ensures that you have the latest strings from translators before you do an export and prevents discrepancies when we're exporting.
+* Open the `LocalizationTools` project. If you have an error, you might need to adjust the `swift-tools-version`, located in `Package.swift`. Either upgrade or downgrade it depending on your `swift-tools-version`. As of Sep 2021, `5.4` will work fine. 
+* Now, click `Edit scheme` and select the `Run` scheme.
 * Add arguments to the scheme to configure what you're doing
 > * `--project-path <project-path>` Sets the project path to `firefox-ios`. This should point to wherever your `Client.xcodeproj` is, and specify the project file in the path as well.
 > * `--l10n-project-path <l10n-project-path>` Sets the path to the `firefoxios-l10n` repo.
