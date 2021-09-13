@@ -32,7 +32,7 @@ After setting the arguments above, let it run with the `--import` argument. Impo
 After the process is complete, you'll see a list of files modified in your `firefox-ios` repo. If your goal was to import newly available/translated strings, you can commit the necessary files and create a PR on `firefox-ios`. 
 
 ## Exports
-_Note: Imports need to happen before you do an export! Follow the process above and come back here after. _
+_Note: Imports need to happen before you do an export! Follow the process above and come back here after._
 
 * Here, we'll switch to the `--export` argument
   * Importing will result in changes in `firefox-ios`. Exporting will result in changes in `firefoxios-l10n`. 
