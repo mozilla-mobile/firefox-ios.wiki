@@ -25,19 +25,20 @@ Now that you have everything you need, here are the steps you need to take for l
 > * `--help` show help information
 
 ## Imports
-_Note: Even if your goal is to export, you still need to import first._
+_Note: Even if your goal is to export, you still need to import first. This insure that string translation fixes for existing strings are present during the export._
 
-After setting the arguments above, let it run. Importing will take up to 10 minutes, and you'll see lots of errors & warnings in the console. You can ignore these - it won't affect your import process. 
+After setting the arguments above, let it run with the `--import` argument. Importing will take a while. Be aware that you'll see lots of errors & warnings in the console. You can ignore these - it won't affect your import process. 
 
-After it completes, you'll see a list of files modified in your `firefox-ios` repo. If your goal was to import newly available/translated strings, you can commit the necessary files and create a PR on `firefox-ios`. 
+After the process is complete, you'll see a list of files modified in your `firefox-ios` repo. If your goal was to import newly available/translated strings, you can commit the necessary files and create a PR on `firefox-ios`. 
 
 ## Exports
 _Note: Imports need to happen before you do an export! Follow the process above and come back here after. _
 
-* First run `--import` and then run `--export`
+* Here, we'll switch to the `--export` argument
   * Importing will result in changes in `firefox-ios`. Exporting will result in changes in `firefoxios-l10n`. 
 * Each locale modification will need a separate commit. You can use this bash script (for now)
-```#! /usr/bin/env bash
+```bash
+#! /usr/bin/env bash
 
 locale_list=$(find . -mindepth 1 -maxdepth 1 -type d  \( ! -iname ".*" \) | sed 's|^\./||g' | sort)
 for locale in ${locale_list};
@@ -47,8 +48,8 @@ do
 done
 ```
 
-* Push your branch
-* Make a PR to the [FireFoxiOS-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n)
+* Push your branch to your fork
+* Make a PR to [FireFoxiOS-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n) `master`
 * Once the PR has been approved, merge
 * Once we are notified that the strings have been translated, we'll have to do another import on a branch off of `main` in the `firefox-ios` repo
 * Make a PR and double check that everything shows up correctly
