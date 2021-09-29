@@ -25,7 +25,7 @@ Now that you have everything you need, here are the steps you need to take for l
 > * `--help` show help information
 
 ## Imports
-_Note: Even if your goal is to export, you still need to import first. This insure that string translation fixes for existing strings are present during the export._
+_Note: Even if your goal is to export, you still need to import first. This ensure that string translation fixes for existing strings are present during the export._
 
 After setting the arguments above, let it run with the `--import` argument. Importing will take a while. Be aware that you'll see lots of errors & warnings in the console. You can ignore these - it won't affect your import process. 
 
