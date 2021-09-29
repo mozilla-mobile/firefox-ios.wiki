@@ -11,7 +11,21 @@ A note on this process. If you run `sh ./bootstrap.sh --importLocales` this will
 
 You can also do this manually, of course. Either way, note the location of the l10n repo as you will need it later.
 
-## Process
+## Process Overview
+1. Pull `firefoxios-l10n` so `master` is up to date
+2. Create separate branch off `main` in `firefox-ios`
+3. Import strings
+4. Make a PR to `main` and merge when approved
+5. Create a new branch from `main` and add new strings
+6. Export
+7. Make a PR to `master` in `firefox-l10n` from your fork
+8. Admin will merge
+9. Wait for translations to come in and be notified
+10. Pull `master` from `firefoxios-l10n'
+11. In your string branch on the `firefox-ios` repo, do an import
+12. Make a PR to `main`
+
+## Setup
 Now that you have everything you need, here are the steps you need to take for localization. 
 
 * When you begin the process *always pull the latest `firefoxios-l10n master` branch*. This ensures that you have the latest strings from translators before you do an export and prevents discrepancies when we're exporting.
