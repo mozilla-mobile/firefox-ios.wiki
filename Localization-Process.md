@@ -47,7 +47,7 @@ After the process is complete, you'll see a list of files modified in your `fire
 
 ## Exports
 _Note: Imports need to happen before you do an export! Follow the process above and come back here after._
-
+* Be sure that new string comments are understandable to localizers. Make sure comments are descriptive and don't rely on knowing the context of the new string. 
 * Here, we'll switch to the `--export` argument
   * Importing will result in changes in `firefox-ios`. Exporting will result in changes in `firefoxios-l10n`. 
 * Each locale modification will need a separate commit. You can use this bash script (for now)
@@ -69,3 +69,13 @@ done
 * Make a PR and double check that everything shows up correctly
 
 You have now achieved expert level status on String Localization. Rejoice. Celebrate! Do a victory dance!!!
+
+## Addressing Comments
+Ahh, you're back. I expected you. L10N team gave you some edits and you're wondering what's the best way to fix and push? The gist is that you have to redo the export process and force push. Here are steps:
+- Find the last commit on `master` before all your commits were added. 
+- To delete commits up to that commit, run `git reset --hard <commit-hash>`.
+- With your fixes now ready, run the export and the bash script again.
+- Force push to your branch.  
+
+
+Notify the L10N team about updates!
