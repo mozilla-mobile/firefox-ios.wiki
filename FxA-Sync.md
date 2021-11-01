@@ -1,6 +1,4 @@
 From https://github.com/mozilla-mobile/firefox-ios/blame/main/Docs/sync.md
-# Firefox Sync Through The Lens Of Jaded Developers
-## Or, Let's Use A State Machine For Our Own Sakes
 
 (These docs are approximately one sentence per line to make changes more civilized in version control.)
 
