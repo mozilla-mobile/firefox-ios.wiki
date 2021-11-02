@@ -44,6 +44,7 @@ Do the following in `main`, then cherry pick that commit into the version branch
     - Search for `push_branch: v`. You should be in the `trigger_map` section.
     - Make sure you're editing the `Deploy_Prod_Beta` workflow
     - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
+    - Update the `BITRISE_RELEASE_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to testflight
 
 ## Jira PI Request
 [Example ticket](https://jira.mozilla.com/browse/PI-540)
