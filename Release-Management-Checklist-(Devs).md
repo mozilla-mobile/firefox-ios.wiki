@@ -30,7 +30,12 @@ On the day of Soft Freeze, create a new branch based on the most up to date `mai
 - Create new vXX.x branch/update existing branch.
     - The branch naming convention for release candidates is `v37.0.1`, if you are pushing a v37.0.1 release. 
 - Update version number using `sh update_version.sh XX.x` on the command line
-- Update Client/Info.plist MozWhatsNewTopic - the last two digits in the `whats-new-ios-xx` string will be the version number. Dot releases use the same version number as the major release.
+- Update Whats New Section
+
+    - What’s new section has been updated and it points to the build number that corresponds to BITRISE_RELEASE_VERSION in the Bitrise.yml file hence there is no need to manually update it in info.plist. 
+    - If for some reason you don't need a dot version in whats new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS
+    - Look at ([link 1](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)) and ([link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)) for more information related to whats new changes.
+
 
 Push the branch to the official repo. 
 
