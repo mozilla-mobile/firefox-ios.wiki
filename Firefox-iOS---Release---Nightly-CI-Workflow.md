@@ -1,5 +1,3 @@
-# Firefox iOS Workflows
-
 This document is meant as an information guide for delivering Firefox iOS nightly betas and release workflow.
 
 ## Nightly Flow
