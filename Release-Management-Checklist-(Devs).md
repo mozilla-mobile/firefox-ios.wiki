@@ -40,9 +40,9 @@ Push the branch to the official repo.
 
 ## Bitrise
 Do the following in `main`, then cherry pick that commit into the version branch. 
-- Add trigger for release branch to run workflow 'xcode13-release-and-beta-nocache' in bitrise.yml. This can be done in BitRise, but is best done directly in the bitrise.yml file. In `bitrise.yml`:
+- Add trigger for release branch to run workflow 'Deploy_Prod_Beta' in bitrise.yml. This can be done in Bitrise, but is best done directly in the bitrise.yml file. In `bitrise.yml`:
     - Search for `push_branch: v`. You should be in the `trigger_map` section.
-    - Make sure you're editing the `xcode13-release-and-beta-nocache` workflow
+    - Make sure you're editing the `Deploy_Prod_Beta` workflow
     - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
 
 ## Jira PI Request
