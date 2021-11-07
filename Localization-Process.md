@@ -3,9 +3,9 @@ The following document gives a step by step guide for the string localization pr
 
 ## Requirements
 This following repos are the required to run the localization process.
-* [firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n) - you'll need both the repo as well as your own fork of this repo
-* [LocalizationTools](https://github.com/mozilla-mobile/LocalizationTools)
-* [Firefox iOS](https://github.com/mozilla-mobile/firefox-ios)
+* [firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n) - [Github Link](https://github.com/mozilla-l10n/firefoxios-l10n.git) - you'll need both the repo as well as your own fork of this repo
+* [LocalizationTools](https://github.com/mozilla-mobile/LocalizationTools) - [Github Link](https://github.com/mozilla-mobile/LocalizationTools.git)
+* [Firefox iOS](https://github.com/mozilla-mobile/firefox-ios) - [Github Link](https://github.com/mozilla-mobile/firefox-ios.git)
 
 A note on this process. If you run `sh ./bootstrap.sh --importLocales` this will bootstrap the main Firefox-iOS repo and _also_ download the localization tools and l10n repo in the `firefox-ios` folder and you don't have to do it manually.
 
