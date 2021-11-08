@@ -14,7 +14,7 @@
 ## An Overview of AS
 Here's the flow of things.
 
-AS has mamy components that are all written in Rust. Bindings/wrappers are generated (with Uniffi) or manually written for Kotilin and Swift afterwards. And finally (currently), our product consumes AS via a Carthage binary. 
+AS has many components that are all written in Rust. Bindings/wrappers are generated (with Uniffi) or manually written for Kotilin and Swift afterwards. And finally (currently), our product consumes AS via a Carthage binary. 
 
 Respective repositories consume those APIs through those wrappers to implement a given feature in the product. 
 
