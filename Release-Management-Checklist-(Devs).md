@@ -33,6 +33,7 @@ Do the following in `main`, then cherry pick that commit into the version branch
     - Make sure you're editing the `Deploy_Prod_Beta` workflow
     - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
     - Update the `BITRISE_RELEASE_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to testflight
+    - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight
 
 ## Git and source changes
 On the day of Soft Freeze, create a new branch based on the most up to date `main`.
