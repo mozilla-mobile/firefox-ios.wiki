@@ -25,6 +25,15 @@ A soft freeze means you'll be taking a snapshot of the current `main`, and prepa
 
 Both the above won't prevent you from completing the soft freeze checklist. Just make sure to cherry pick the necessary commits and follow up on when a new beta becomes available. Typically, with each cherry pick onto the release candidate, a new build will be pushed to TestFlight by Bitrise. 
 
+
+## Bitrise
+Do the following in `main`, then cherry pick that commit into the version branch. 
+- Add trigger for release branch to run workflow 'Deploy_Prod_Beta' in bitrise.yml. This can be done in Bitrise, but is best done directly in the bitrise.yml file. In `bitrise.yml`:
+    - Search for `push_branch: v`. You should be in the `trigger_map` section.
+    - Make sure you're editing the `Deploy_Prod_Beta` workflow
+    - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
+    - Update the `BITRISE_RELEASE_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to testflight
+
 ## Git and source changes
 On the day of Soft Freeze, create a new branch based on the most up to date `main`.
 - Create new vXX.x branch/update existing branch.
@@ -42,14 +51,6 @@ Push the branch to the official repo.
 ## Sentry
 - Create new project in [Sentry](https://sentry-fm.prod.mozaws.net/mozilla/) named `firefox-ios-xxx`. (For v20.0, you would create `firefox-ios-200`, for example.)
 - Grab the private DSN URL from that product (found in your newly created project > Settings > Client Keys), and use it to update BitRise secrets for SENTRY_DSN (found in the Workflow tab under Secrets)
-
-## Bitrise
-Do the following in `main`, then cherry pick that commit into the version branch. 
-- Add trigger for release branch to run workflow 'Deploy_Prod_Beta' in bitrise.yml. This can be done in Bitrise, but is best done directly in the bitrise.yml file. In `bitrise.yml`:
-    - Search for `push_branch: v`. You should be in the `trigger_map` section.
-    - Make sure you're editing the `Deploy_Prod_Beta` workflow
-    - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
-    - Update the `BITRISE_RELEASE_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to testflight
 
 ## Jira PI Request
 [Example ticket](https://jira.mozilla.com/browse/PI-540)
