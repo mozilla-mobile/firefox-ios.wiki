@@ -45,6 +45,14 @@ After setting the arguments above, let it run with the `--import` argument. Impo
 
 After the process is complete, you'll see a list of files modified in your `firefox-ios` repo. If your goal was to import newly available/translated strings, you can commit the necessary files and create a PR on `firefox-ios`. 
 
+### Import runs, but there are no changes on the `firefox-ios` repo
+One reason this may be happening is because of how Xcode is named on your system. If you have multiple versions of Xcode, you may have named them `Xcode 13.0`, `Xcode 12.4` etc. In the logs, look for:
+```Command line invocation:
+    /Applications/Xcode 13.0.app/Contents/Developer/usr/bin/xcodebuild -importLocalizations -project ...```
+
+The Xcode part of the command line invocation, in this example, should be `/Applications/Xcode\ 13.0.app/...` but it seems that it doesn't get called correctly. You must rename your Xcode, in this situation, to not have a space - `Xcode13.0` in this example. This should fix the problem and allow you to import successfully.
+
+
 ## Exports
 _Note: Imports need to happen before you do an export! Follow the process above and come back here after._
 * Be sure that new string comments are understandable to localizers. Make sure comments are descriptive and don't rely on knowing the context of the new string. 
