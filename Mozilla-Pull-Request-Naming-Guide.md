@@ -21,7 +21,9 @@ Refactor | A code change that is just refactoring.
 Document | Refactor of documentation, e.g. help files.
 Localize | Localization related changes
 
-Following the keyword is the issue number - this is the GitHub issue the ticket addresses.
+### Issue Number
+
+Following the keyword is the issue number - this is the GitHub issue the ticket addresses. It is formatted as: `#XXXX` where XXXX is the ticket number. This will allow GitHub to automatically link to the issue, making it easier to find information.
 
 ### Version Number
 
