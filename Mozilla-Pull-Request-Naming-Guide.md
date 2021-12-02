@@ -3,6 +3,7 @@
 The name of a PR is important, because it will eventually become the commit that shows up in `main`. Here are the guidelines for how to name a PR.
 
 Anatomy of a PR name: 
+
 `Keyword` `#issue-number` `[version-number]` `Short summary`
 
 ### Keyword
