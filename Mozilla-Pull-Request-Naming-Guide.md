@@ -24,7 +24,13 @@ Following the keyword is the issue number - this is the GitHub issue the ticket 
 
 ### Version Number
 
-After the issue number, we list the version number.
+After the issue number, we list the version number. Generally, the version number will always be included, and will refer to the version in which the commit will ship.
+
+The only time where this version number may be omitted is in the case where a feature is added to `main` but is not shipping in a known version. However, this should generally be a rare case.
+
+### Short Summary
+
+This is a short summary of what your commit is doing.
 
 ## Merging the PR
 
