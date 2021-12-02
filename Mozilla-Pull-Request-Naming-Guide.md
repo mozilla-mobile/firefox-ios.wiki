@@ -27,7 +27,7 @@ Following the keyword is the issue number - this is the GitHub issue the ticket 
 
 ### Version Number
 
-After the issue number, we list the version number. Generally, the version number will always be included, and will refer to the version in which the commit will ship.
+After the issue number, we list the version number. Generally, the version number will always be included, and will refer to the version in which the commit will ship for users.
 
 The only time where this version number may be omitted is in the case where a feature is added to `main` but is not shipping in a known version. However, this should generally be a rare case.
 
