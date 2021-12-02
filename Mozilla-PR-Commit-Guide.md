@@ -2,7 +2,12 @@
 
 The name of a PR is important, because it will eventually become the commit that shows up in `main`. Here are the guidelines for how to name a PR.
 
-Anatomy of a PR: `Keyword` `#issue-number` `[version-number]` `Short summary`
+Anatomy of a PR name: 
+`Keyword` `#issue-number` `[version-number]` `Short summary`
+
+### Keyword
+
+The keyword should be the first thing in the name, to let everyone know what kind of change the PR is. Here is a table of the standard keywords, and what they mean:
 
 Key Word | Meaning
 --- | --
@@ -13,6 +18,13 @@ Bump | Increase the version of something e.g. dependency.
 Make | Change the build process, or tooling, or infra.
 Refactor | A code change that is just refactoring.
 Document | Refactor of documentation, e.g. help files.
+Localize | Localization related changes
+
+Following the keyword is the issue number - this is the GitHub issue the ticket addresses.
+
+### Version Number
+
+After the issue number, we list the version number.
 
 ## Merging the PR
 
