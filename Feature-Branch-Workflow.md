@@ -13,9 +13,30 @@ Generally, the decision to create a feature branch will be left to individual co
 >
 > We define an incomplete feature as a chunk of code that introduces impactful work that doesn't function. A great example of this is UI without logic. UI without business logic should not be merged into `main`, **especially** if it appears for users.
 
-## “feature” PR process
-make sure your working branch is rebased (not merged) with main. Rebase is important here because we want to preserve commit history
-Spin a feature branch off main - this is now your new main branch (for this example, we’ll call it feature
-Make a smaller PR from workingBranch to feature ; this is what gets reviewed. There will probably be multiple PR’s here.
-PR names don’t need to follow PR naming guideline - they should be descriptive, however, of what they’re adding to the feature
-When ticket for feature is complete, then we make a PR of feature against main
+## Feature Branch Process
+
+> For this example, we will use `working` for the branch in which your code changes exist, `feature` as the feature branch, and `main` as Mozilla Firefox iOSs `main` branch.
+
+Feature branch spinoff process:
+- If you're starting work on a ticket and know that it requires a feature branch
+    - create a `feature` branch off `main`, and then make a `working` branch off `feature`
+- If you already have a `working` branch and realize it should be a feature branch
+    - make sure your `working` branch up to date with `main` either through a rebase or a merge. This is to prevent conflicts down the line
+    - create a `feature` branch off `main`
+
+In either case, both `feature` and `working` branches should be pushed to your fork.
+
+## Feature Based Pull Requests
+
+`working` PRs
+- All `working` branches that are ready for review should make a PR against `feature`
+- Request the appropriate reviewers
+- Once a PR is approved, you may merge it and continue working
+
+`feature` PRs
+- Once all work on a `feature` branch is complete and ready for `main`, make a PR for `feature` from your fork to `main`
+- PR's name should follow [PR Naming Guide](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
+- PR's description should include an explanation of the feature
+- Only tag reviewers that have already reviewed the PRs of that branch
+    - They will automatically approve the PR as it's assumed that everything in the feature branch will have already been reviewed
+- Once BR and other tests pass, you may merge the branch
