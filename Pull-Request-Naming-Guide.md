@@ -25,6 +25,8 @@ Localize | String and localization only related changes.
 
 Following the keyword is the issue number - this is the GitHub issue the ticket addresses. It is formatted as: `#XXXX` where XXXX is the ticket number. This will allow GitHub to automatically link to the issue, making it easier to find information.
 
+> **NB** There are cases where JIRA tickets don't exist in GitHub (`Story` tickets specifically). In this case, the ticket is to be formatted `iXXXX` with `i` as a prefix instead of `#`
+
 ### Version Number
 
 After the issue number, we list the version number. Generally, the version number will always be included, and will refer to the version in which the commit will ship - whether enabled for users or not. This will allow easy identification of when/in what version something may have been introduced.
