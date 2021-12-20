@@ -2,7 +2,7 @@ All the l10n screenshots are generated through *Xcode UI Tests*. (`XCTestCase` s
 
 The tests are under *Client > Snapshot > L10nSnapshotTests* in the project navigator. There is a `L10nBaseSnapshotTests` that has some shared test methods and then the tests are split up between `L10nIntroSnapshotTests`, `L10nPermissionStringsSnapshotTests` and `L10nSnapshotTests`.
 
-## Running the tests
+## Running the tests locally
 
 There are two ways to run the tests. You can run them from the command line, which is done for automation, or you can run them in Xcode. The latter is the easiest for working on the tests since you can use recording and the debugger.
 
@@ -41,7 +41,7 @@ The script is pretty silent. If it fails then you can look at `l10n-screenshots/
 
 If you want real-time feedback then just remove the log redirection temporarily from the `l10n-screenshots.sh` script so that it always displays what it is doing.
 
-### Running from Xcode
+### Running from Xcode locally
 
 Running tests from Xcode is as simple as changing the current scheme to *L10n Snapshot Tests* and selecting an iPhone simulator. Then hit the little diamond next to a test and it will build and run in the selected simulator.
 
@@ -63,3 +63,21 @@ open ~/Library/Caches/tools.fastlane/screenshots -a preview
 ```
 
 You can also go into the *Report Navigator* and see the screenshots that Xcode made as part of your test run.
+
+## Running the tests on CI
+Thanks a solution that was developed integrating Taskcluster with Bitrise. L10n tests run on CI and the screenshots for all locales are taken and stored automatically. 
+
+The only manual part is to trigger the hook so that the tests start, but once that happens the rest is all automated. 
+As a quick summary, the Taskcluster trigger generates a firefox-iOS build and runs the test in a locale to check the status. If the build works, then it splits the locales (~95) in groups of 6 per job and schedules the different jobs needed so that they run on Bitrise. Each Bitrsie job just run the l10n tests without building and sends the artifacts, with the locales in zip files to Taskcluster where they are stored.
+
+The trigger to get the latest screenshots is still manual since it happens on a demand way after talking with the l10n team and looking for the best time to get the release screenshot. If that specific time could set and known in advance in the future, that step could be automated too, but so far the communication is great and the screenshots are generated on time for each release. 
+
+This is the [static link](https://firefox-ci-tc.services.mozilla.com/tasks/index/mobile.v2.firefox-ios.l10n-screenshots.latest/) that is updated with the latest release's screenshots
+
+For more info contact Mobile Test Engineering team, slack : #mobile-testeng
+
+
+
+
+
+
