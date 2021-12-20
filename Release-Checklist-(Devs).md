@@ -44,7 +44,12 @@ On the day of Soft Freeze, create a new branch based on the most up to date `mai
 
     - What’s new section has been updated and it points to the build number that corresponds to BITRISE_RELEASE_VERSION in the Bitrise.yml file hence there is no need to manually update it in info.plist. 
     - If for some reason you don't need a dot version in whats new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS
-    - Look at ([link 1](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)) and ([link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)) for more information related to whats new changes.
+
+ // By default we don't want to add dot version to what's new section. Set this to true if you'd like to add dot version for whats new article in AppInfo.swift.
+
+`let shouldAddDotVersion = false`
+
+- Look at ([link 1](https://github.com/mozilla-mobile/firefox-ios/pull/9674)) and ([link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)) for more information related to whats new changes.
 
 
 Push the branch to the official repo. 
