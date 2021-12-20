@@ -16,7 +16,7 @@ Add | Create a capability e.g. feature, test, dependency.
 Remove | Remove a capability e.g. feature, test, dependency.
 Bugfix | Fix an issue e.g. bug, typo, accident, misstatement.
 Bump | Increase the version of something e.g. dependency.
-Make | Change *only* to the build process, tooling, or infra.
+Build | Change *only* to the build process, tooling, or infra.
 Refactor | A code change that is *just* refactoring.
 Document | A change to documentation *only*.
 Localize | String and localization only related changes.
