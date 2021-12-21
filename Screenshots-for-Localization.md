@@ -74,7 +74,7 @@ The trigger to get the latest screenshots is still manual since it happens on a 
 
 This is the [static link](https://firefox-ci-tc.services.mozilla.com/tasks/index/mobile.v2.firefox-ios.l10n-screenshots.latest/) that is updated with the latest release's screenshots
 
-For more info contact Mobile Test Engineering team, slack : #mobile-testeng
+For more info contact [Mobile Test Engineering team](https://mana.mozilla.org/wiki/display/MTE/Mobile+Test+Engineering), slack : [#mobile-testeng](https://mozilla.slack.com/archives/C02KDDS9QM9)
 
 
 
