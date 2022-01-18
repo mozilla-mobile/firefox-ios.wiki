@@ -6,9 +6,11 @@ Fill out the following form and request a data review for the event(s). The form
 
 Form: https://github.com/mozilla/data-review/blob/main/request.md
 
-Tag one of the following Data Stewards 
+Tag one of the following mobile Data Stewards 
 
-- Daniela Arcese
+- Daniela Arcese (iOS)
+- Roger Yang (Android)
+- Elise Richards (Android)
 
 ❗ Any changes to the Adjust implementation must also go through a data review
 
