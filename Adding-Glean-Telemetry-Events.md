@@ -9,7 +9,8 @@ Form: https://github.com/mozilla/data-review/blob/main/request.md
 Tag one of the following Data Stewards 
 
 - Daniela Arcese
-- Jeff Boek 
+
+❗ Any changes to the Adjust implementation must also go through a data review
 
 Sample: https://github.com/mozilla-mobile/firefox-ios/issues/6886
 
