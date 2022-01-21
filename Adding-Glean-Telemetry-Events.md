@@ -59,3 +59,9 @@ If no, remove it.
 For renewal request, the following form needs to be completed: https://github.com/mozilla/data-review/blob/main/renewal_request.md
 
 Sample: https://github.com/mozilla-mobile/firefox-ios/pull/8625
+
+## Relevant Links 
+For engineers, these are some past PRs that you can reference:
+
+- Pull to Refresh [w/ Telemetry](https://github.com/mozilla-mobile/firefox-ios/pull/9136)
+- Adding [Telemetry for navigational items](https://github.com/mozilla-mobile/firefox-ios/pull/9785).
