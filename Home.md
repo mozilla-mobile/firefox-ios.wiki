@@ -12,6 +12,10 @@ Welcome to the Firefox-iOS Wiki! We have documents on several different topics. 
 ## Testing
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
 
+## Crash Reporting
+Every other week, we review our crash logs in our general iOS Engineering meetings. This is usually done through Organizer at the moment. Aside from that, we have Sentry. 
+- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry) 
+
 ## Build & Release Pipeline
 - [Bitrise overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-General-Info)
 
