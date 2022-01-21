@@ -1,5 +1,5 @@
 # Intro
-[Application Services](https://github.com/mozilla/application-services) (AS, or sometimes A~S) is a dependency that many Mozilla products rely on, including ours. AS allows us to integrate with Firefox Accounts, Sync, Experimentation, etc. The aim of this document is to:
+[Application Services](https://github.com/mozilla/application-services) (AS, or sometimes A~S) is a dependency (in reality, it provides a set of multiple components that may ship separately soon) that many Mozilla products rely on, including ours. AS allows us to integrate with Firefox Accounts, Sync, Experimentation, etc. The aim of this document is to:
 - provide the team with an overview of it 
 - how we integrate it (currently Carthage, but SPM soon)
 - what's available to leverage, and what we do to begin adoption and use of them
