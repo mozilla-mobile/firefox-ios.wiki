@@ -9,5 +9,11 @@ Welcome to the Firefox-iOS Wiki! We have documents on several different topics. 
 ## Product Features Explained
 - [Search Engines on Fx-iOS] --> Incoming Wiki
 
+## Testing
+- [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
+
+## Build & Release Pipeline
+- [Bitrise overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-General-Info)
+
 ## Archived Documents
 - [Activity Stream Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Activity-Stream-Telemetry)
