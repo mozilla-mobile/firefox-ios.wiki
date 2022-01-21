@@ -45,7 +45,7 @@ Engine codes are generated and assigned to each search engine, and hardly ever c
 
 If you had to support a new search engine, you can expect a XML to be provided to you. 
 
-[Android does it similarly](https://github.com/mozilla-mobile/android-components/tree/main/components/feature/search/src/main/java/mozilla/components/feature/search) to us, but [Desktop has a different approach](https://searchfox.org/mozilla-central/source/browser/components/search/extensions](https://searchfox.org/mozilla-central/source/browser/components/search/extensions)). The important things to note from desktop are the `search_form`  and `search_url` fields. These URLs should match with what you see in the XMLs. 
+[Android does it similarly](https://github.com/mozilla-mobile/android-components/tree/main/components/feature/search/src/main/java/mozilla/components/feature/search) to us, but [Desktop has a different approach](https://searchfox.org/mozilla-central/source/browser/components/search/extensions). The important things to note from desktop are the `search_form`  and `search_url` fields. These URLs should match with what you see in the XMLs. 
 
 ## Engineering Handoff
 To add, remove or reorder search engines, the developer would likely be interacting only with the engine XMLs and `list.json`. If you had to add engines, you'll likely need to add the XML to our repo, and edit `list.json` to add that engine code for the associated locale, in the order product expects. To remove engines, you'll do the opposite. 
