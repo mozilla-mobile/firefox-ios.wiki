@@ -1,3 +1,7 @@
+## NOTE
+We are currently evaluating Sentry-Cloud for iOS. 
+___________
+
 > **If there is anything in this document that is not clear, is incorrect, or that requires more detail, please file a request through a [Github](https://github.com/mozilla-mobile/firefox-ios/issues) or [Bugzilla](https://bugzilla.mozilla.org/enter_bug.cgi?product=Firefox+for+iOS&component=General).**
 
 Firefox for iOS uses [Sentry](https://sentry.io) for crash and exception reporting. This kind of reporting gives Mozilla invaluable insight as to why Firefox for iOS crashes or incorrectly behaves. It is one of the key methods we use to improve the product in terms of stability.
