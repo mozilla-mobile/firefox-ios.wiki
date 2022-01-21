@@ -13,7 +13,7 @@ Welcome to the Firefox-iOS Wiki! We have documents on several different topics. 
 - [How we Handle Localization](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process) including importing and exporting strings. 
 
 ## Product Features Explained
-- [Search Engines on Fx-iOS] --> Incoming Wiki
+- [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
 
 ## Testing
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
