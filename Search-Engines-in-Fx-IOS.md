@@ -14,7 +14,7 @@ Search engine compliance for a given locale dictates your preset default search 
 
 ## After Compliance
 A compliant search engine won't always be given as an option for a locale on Firefox-iOS. 
-If ann engine is requested enough, then it's worth the effort in providing it as an option for users in their respective locales. 
+If an engine is requested enough, then it's worth the effort in providing it as an option for users in their respective locales. 
 
 After that's determined, it can be handed off to engineers.
 
