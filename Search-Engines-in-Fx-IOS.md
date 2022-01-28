@@ -5,7 +5,7 @@ In short, an engine needs to be compliant and requested enough before it can be 
 
 ## Compliance
 When you begin typing a search query in the URLBar, you'll notice a couple things:
-- Your default search engine is already set, unless you've change it previously in settings.
+- Your default search engine is already set, unless you've changed it previously in settings.
 - There might be a handful of search engines below. Tapping one will perform a search of your query with that engine.
 
 Those engine choices were made for you according to what engines are "compliant" in your locale. 
