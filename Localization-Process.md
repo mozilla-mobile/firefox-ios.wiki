@@ -82,9 +82,9 @@ You have now achieved expert level status on String Localization. Rejoice. Celeb
 
 ## Addressing Comments
 Ahh, you're back. I expected you. L10N team gave you some edits and you're wondering what's the best way to fix and push? The gist is that you have to redo the export process and force push. Here are steps:
-- Find the last commit on `master` before all your commits were added. 
+- Find the last commit on `master` before all your commits were added on the L10n repo.
 - To delete commits up to that commit, run `git reset --hard <commit-hash>`.
-- With your fixes now ready, run the export and the bash script again.
+- With your fixes now ready (made in the Firefox-iOS repo), run the export and the bash script again.
 - Force push to your branch.  
 
 
