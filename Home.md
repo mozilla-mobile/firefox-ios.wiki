@@ -15,6 +15,7 @@ Welcome to the Firefox-iOS Wiki! We have documents on several different topics. 
 
 ## Product Features Explained
 - [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
+- [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
 ## Testing
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
