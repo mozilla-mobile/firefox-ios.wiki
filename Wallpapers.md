@@ -1,0 +1,1 @@
+This page gonna teach you bout dem wallpapers
