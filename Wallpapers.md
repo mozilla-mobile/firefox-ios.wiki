@@ -16,6 +16,6 @@ Most of the work that
 - `WallpaperManager` - The main interface for dealing with wallpaper data. Responsible for delegating storage, maintenance of selected wallpapers, and verification of resources.
 - `WallpaperDataManager` - Responsible for managing the available wallpapers objects, given locale/date/resource availability, for collections.
 - `WallpaperResourceManager` - Pesponsible for managing resources for various wallpapers
-- `WallpaperFilePathProtocol` - Allows you to get a file path to a specified key under the `wallpapers` folder of the application`s documents directory. Path is: `.../wallpapers/key-as-folder/key-as-file`
+- `WallpaperFilePathProtocol` - Allows you to get a file path to a specified key under the `wallpapers` folder of the application's documents directory. Path is: `.../wallpapers/key-as-folder/key-as-file`
 - `WallpaperStorageUtility` - Responsible for storing, retrieving, and deleting images to the documents directory.
 - `WallpaperNetworkUtility` - Responsible for fetching images over the network, if the application doesn't already have those resources, given a specified url
