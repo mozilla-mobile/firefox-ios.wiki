@@ -10,11 +10,11 @@ Most of the work that's required in code is handled through the `WallpaperManage
 
 ## Adding new wallpapers
 
-There are two types of wallpapers, as outlined in the `WallpaperResourceType` enum: `bundled` and `downloaded` and they are, respectively, bundled with the application or downloaded. By default, all FireFox wallpapers 
+There are two types of wallpapers, as outlined in the `WallpaperResourceType` enum: `bundled` and `downloaded` and they are, respectively, bundled with the application or downloaded. By default, all FireFox wallpapers will be shipped with the application, and all other wallpapers types will be part of special collections that may either be bundled or downloaded.
 
 ### Collections
 
-Wallpapers belong to collections, whether they are default firefox wallpapers or belong to a special collection. To create a new collection, it must be defined in the appropriate place in the `WallpaperDataManager`. If adding a default firefox wallpaper, this can be added in the `firefoxDefaultCollection()`; if adding a special collection, this should be added in the `allSpecialCollections()` function.
+Wallpapers belong to collections, whether they are default firefox wallpapers or a special collection. To create a new collection, it must be defined in the appropriate place in the `WallpaperDataManager`. If adding a default firefox wallpaper, this can be added in the `firefoxDefaultCollection()`; if adding a special collection, this should be added in the `allSpecialCollections()` function.
  
 Here is what the code looks like for adding an example special limited time (available from Jan 1, 2022 until April 30, 2022) & locale (only available in the US) collection in the `allSpecialCollections()` function of the `WallpaperDataManager`:
 
