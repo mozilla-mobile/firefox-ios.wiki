@@ -8,6 +8,22 @@ Most of the work that
 
 ### Adding new wallpapers
 
+Wallpapers belong to collections, whether they are default firefox wallpapers or belong to special collections. To create a new collection, it must be defined in the appropriate place in the `WallpaperDataManager`. If adding a default firefox wallpaper, this can be added
+
+Here is what the code looks like for adding an example special limited collection:
+
+``` swift
+let exampleShipDate = Calendar.current.date(from: DateComponents(year: 2022, month: 5, day:1))
+let exampleExpiryDate = Calendar.current.date(from: DateComponents(year: 2022, month: 5, day:1))
+let exampleCollection = WallpaperCollection(wallpaperFileNames: ["trRed",
+                                                                 "trGroup"],
+                                            ofType: .themed(type: .projectHouse),
+                                            shippingOn: exampleShipDate,
+                                            expiringOn: exampleHouseDate,
+                                            limitedToLocales: ["en_US", "es_US"])
+        
+specialCollections.append(projectHouse)
+```
 
 # Components
 
