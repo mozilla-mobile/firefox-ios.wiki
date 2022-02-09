@@ -4,6 +4,8 @@ The wallpaper feature allows users to set a FireFox provided wallpaper as their 
 
 At the time of this writing, the user cannot upload their own wallpapers.
 
+On `AppDidBecomeActiveNotification`, BVC calls `verifyResources` with checks the integrity of resources for downloadable wallpapers, downloads missing resources, and deletes expired wallpaper resources.
+
 ## Main Interface
 
 Most of the work that's required in code is handled through the `WallpaperManager`'s public interfaces.
