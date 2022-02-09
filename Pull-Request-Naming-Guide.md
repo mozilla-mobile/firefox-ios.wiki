@@ -28,7 +28,7 @@ Revert | Reverting a previous commit.
 
 Following the keyword is the issue number - this is the GitHub issue the ticket addresses. It is formatted as: `#XXXX` where XXXX is the ticket number. This will allow GitHub to automatically link to the issue, making it easier to find information.
 
-> **NB** There are cases where JIRA tickets don't exist in GitHub (`Story` tickets specifically). In this case, the ticket is to be formatted `iXXXX` with `i` as a prefix instead of `#`
+> **Note** There are cases where JIRA tickets don't exist in GitHub (`Story` tickets specifically). In this case, the ticket is to be formatted as `fxXXXX` with `fx` as a prefix instead of `#`
 
 ### Version Number
 
