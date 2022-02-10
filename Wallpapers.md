@@ -17,7 +17,18 @@ If any of these feature are not specified on a collection, then it's assumed tha
 
 ## Main Interface
 
-Most of the work that's required in code is handled through the `WallpaperManager`'s public interfaces.
+Most of the work that's required in code is handled through the `WallpaperManager`'s public interfaces. These are:
+
+* `numberOfWallpapers` - the count of the currently available wallpapers
+* `currentWallpaperImage` - the image for the currently user selected wallpaper (these are saved separately to account for the fact that, some limited time wallpapers may not be available after the user selects them)
+* `currentWallpaper` - the wallpaper object that the user has currently selected
+* `currentlySelectedWallpaperIndex` - calculates the index of the currently selected wallpapers for wallpaper settings purposes
+* `switchWallpaperFromLogoEnabled` - gets & sets whether or not the user can toggle wallpapers from the homepage button
+* `updateSelectedWallpaperIndex` - updates the currently selected wallpaper to one the user has chosen
+* `cycleWallpaper` - cycles through the wallpapers, respecting order. If there are 3 wallpapers, and the current one is 1, the cycle is 2 - 0 - 1 repeating
+* `getImageAt` - retrieves an image for a specific index. This is not the user's selected wallpaper, but the image for the index requested.
+* `getAccessibilityHintForWallpaper` - retrieves the accessibility label for the particular wallpaper
+* `runResourceVerification` - verifies the resource integrity of `.downloaded` type wallpapers
 
 ## Adding new wallpapers
 
