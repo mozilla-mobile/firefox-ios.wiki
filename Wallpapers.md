@@ -6,6 +6,15 @@ At the time of this writing, the user cannot upload their own wallpapers.
 
 On `AppDidBecomeActiveNotification`, BVC calls `verifyResources` with checks the integrity of resources for downloadable wallpapers, downloads missing resources, and deletes expired wallpaper resources.
 
+## Features of the wallpaper... feature
+
+* `shipDate` - Wallpapers can be part of the application, but can have a ship date. In other words, they will not show up to users until that date
+* `expiryDate` - Wallpapers that are shown to users can have a date that they expire on, and will no longer be available to users afterwards.
+* `locales` - Wallpapers can be limited to certain locales. If no locale is specified, it's shown for all locales.
+
+If any of these feature are not specified on a collection, then it's assumed that the respective check for that feature will return `true`. For example, if there is no ship date and no expiry date, the system will assume that it should show the wallpaper for any locales that are specified.
+
+
 ## Main Interface
 
 Most of the work that's required in code is handled through the `WallpaperManager`'s public interfaces.
