@@ -15,15 +15,19 @@ Many Apple UI elements have some default behaviour for reading accessibility. Fo
 
 #### `accessibilityTrait`
 
-Many standard Apple UI elements have specific traits enabled on them. For example, a `UIButton` will read "Description of button, *button*`. That "button" is added by the `UIAccessibilityTrait.button` that a `UIButton` has. If you wish to set specific traits on an element, you would do this using the `.accessibilityTrait` call on that object, and then either pass in a singular
+Many standard Apple UI elements have specific traits enabled on them. For example, a `UIButton` will read "Description of button, *button*`. That "button" is added by the `UIAccessibilityTrait.button` that a `UIButton` has. If you wish to set specific traits on an element, you would do this using the `.accessibilityTrait` call on that object, and then either pass in a singular trait or a collection of traits. These traits should be reflective of the element.
 
-### VoiceOver UIImage Recognition
+#### `accessibilityHint`
+
+These are less used but are a useful to give additional... hint... as to what the element does. For example, a switch might read "Toggle logo, switch, on". By setting the `accessibilityHint` to something like, "Toggles the logo on the homepage cycling wallpapers", VoiceOver will read this additional phrase after the first phrase, giving more context to the UI element.
+
+#### VoiceOver UIImage Recognition
 
 One awesome feature of iOS is that it has image recognition. So after it reads your `accessibilityLabel` content, it will follow with a description of the image. This may be useful in many aspects of web browsing, but, if you're trying to control how your UI is represented by VoiceOver, you may want to disable this. This is done using the `.accessibilityTraits = .none` on the `UIImageView` itself.
 
-## Things to be aware of 
+## Additional Information
 
 #### `accessibilityIdentifier`
 
-This is a confusingly named trait of any UI object. This is an identifier used for UI tests, generally, and is not part of user facing accessibility features for iOS. UI should be built in a testable way, so `accessibilityIdentifier`s should be added to required objects. An
+This is a confusingly named trait of any UI object and is an identifier used for UI tests, generally. It is not part of user facing accessibility features for iOS. UI should be built in a testable way, so `accessibilityIdentifier`s should be added to required objects. An
 easy way or organizing reusable identifiers can be found in our `AccessibilityIdentifiers` struct.
