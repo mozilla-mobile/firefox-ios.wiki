@@ -39,9 +39,9 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 
 ### Crash Reporting
 
-Every other week, we review our crash logs in our general iOS Engineering meetings. This is usually done through Organizer at the moment. Aside from that, we have Sentry. 
+Part of our team rituals is to review our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry
 
-- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry) 
+- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry) (document is outdated as we are moving to Sentry Cloud)
 
 ## Archived or Outdated Documents
 - [Activity Stream Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Activity-Stream-Telemetry)
