@@ -1,6 +1,12 @@
 # Overview
 
-Welcome to the Firefox-iOS Wiki! We have documents on several different topics. Over time, we'll outline sections and list relevant documents within. 
+:wave: Welcome to the Firefox iOS Wiki! 
+
+Here you'll find documentation on a variety of topics pertaining to development for Firefox iOS. 
+
+We are constantly striving to improve our documentation, but, like all development teams, have to balance that with getting stuff done. So some documentation you find here may be out of date. We try to mark what's out of date as so using the 📆❓ emoji, but, do check the date on a document to see how recently it's been updated, as that **may** indicate the status of the document. 
+
+Also, if something is not listed, feel free to request it by opening an issue and tagging it using the `eng:documentation` label. But please be aware that this may not get completed in a timely manner.
 
 ## General
 
@@ -9,7 +15,7 @@ Here you'll find general topics about Firefox iOS. This is for documentation tha
 - [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
 - [Beginning Development](https://github.com/mozilla-mobile/firefox-ios/wiki/Developing-Firefox-for-iOS--🦊). M1 & Intel differences still need to be documented.
 - [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
-- [Firefox iOS: Dear External Contributors](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide)) --> Needs an update.
+- [Firefox iOS: Dear External Contributors](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide)) 📆❓
 
 ## Development Process
 
@@ -32,7 +38,7 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
 ### Localization
-- [How we Handle Localization](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process) including importing and exporting strings. 
+- [How to Use the Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
 
 ### Testing
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
