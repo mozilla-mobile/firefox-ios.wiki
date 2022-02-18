@@ -3,20 +3,25 @@
 Welcome to the Firefox-iOS Wiki! We have documents on several different topics. Over time, we'll outline sections and list relevant documents within. Sometimes, it might make sense for a document to exist in multiple sections. 
 
 ## For Engineers
-- [Adding Glean Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
 - [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
 - [Beginning Development](https://github.com/mozilla-mobile/firefox-ios/wiki/Developing-Firefox-for-iOS--🦊). M1 & Intel differences still need to be documented.
 - [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
 - [Firefox iOS: Dear External Contributors](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide)) --> Needs an update.
+
+## Engineering Topics
+- [Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
+
+## Development Process
 - [Feature Branch Workflow](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Branch-Workflow)
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
 
 ## Localization
 - [How we Handle Localization](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process) including importing and exporting strings. 
 
-## Product Features
+## Features: How They Work
 - [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
 - [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
+- [Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
 ## Testing
