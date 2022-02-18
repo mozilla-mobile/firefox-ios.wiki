@@ -14,7 +14,8 @@ Welcome to the Firefox-iOS Wiki! We have documents on several different topics. 
 ## Localization
 - [How we Handle Localization](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process) including importing and exporting strings. 
 
-## Product Features Explained
+## Product Features
+- [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
 - [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
