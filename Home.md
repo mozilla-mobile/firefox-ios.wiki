@@ -47,9 +47,9 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 
 Part of our team rituals is to review our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry
 
-- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry) (document is outdated as we are moving to Sentry Cloud)
+- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry) 📆❓
 
-## Archived or Outdated Documents
+## Archived Documents
 - [Activity Stream Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Activity-Stream-Telemetry)
-- [Dev Environment Setup PRE SPM](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-Environment-Setup)
+- [Dev Environment Setup **PRE SPM**](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-Environment-Setup)
 - [Developing with Carthage](https://github.com/mozilla-mobile/firefox-ios/wiki/Developing-with-local-Carthage-dependency)
