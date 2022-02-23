@@ -32,13 +32,19 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 
 ## Engineering Topics
 
-### Feature Discussion
+### Feature Overviews
+
+Here you'll find articles discussing how some of our features work. This documentation is best thought of as an informative mental map of the feature, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
+
 - [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
 - [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
 - [Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
-### Protocols
+### Protocol Overviews
+
+As our application matures, we are moving towards standardizing how some code is written. Part of this is using protocols for certain common actions. These are the general protocols you should be aware of.
+
 - [Notifiable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotifableProtocol)
 - [NotificationThemable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotificationThemable)
 
@@ -50,7 +56,7 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 
 ### Crash Reporting
 
-Part of our team rituals is to review our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry
+Part of our team rituals is the reviewing of our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry for crash reporting.
 
 - [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry) 📆❓
 
