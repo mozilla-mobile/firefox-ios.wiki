@@ -32,9 +32,11 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 
 ## Engineering Topics
 
+Here you'll find articles discussing various engineering related topics.
+
 ### Feature Overviews
 
-Here you'll find articles discussing how some of our features work. This documentation is best thought of as an informative mental map of the feature, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
+The documentation found here is best thought of as an informative mental map of the feature discussed, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
 
 - [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
 - [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
