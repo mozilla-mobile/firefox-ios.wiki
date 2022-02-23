@@ -49,6 +49,7 @@ As our application matures, we are moving towards standardizing how some code is
 
 - [Notifiable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotifableProtocol)
 - [NotificationThemable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotificationThemable)
+- [ReusableCell](https://github.com/mozilla-mobile/firefox-ios/wiki/ReusableCell)
 
 ### Localization
 - [How to Use the Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
