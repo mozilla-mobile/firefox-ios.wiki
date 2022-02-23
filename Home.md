@@ -16,6 +16,7 @@ Here you'll find general topics about Firefox iOS. This is for documentation tha
 - [Beginning Development](https://github.com/mozilla-mobile/firefox-ios/wiki/Developing-Firefox-for-iOS--🦊). M1 & Intel differences still need to be documented.
 - [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
 - [Firefox iOS: Dear External Contributors](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide)) 📆❓
+- [`Strings`, `AccessibilityIdentifiers`, `ImageIdentitiers`](https://github.com/mozilla-mobile/firefox-ios/wiki/%60Strings%60,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60)
 
 ## Development Process
 
@@ -36,6 +37,10 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 - [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
 - [Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
+
+### Protocols
+- [Notifiable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotifableProtocol)
+- [NotificationThemable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotificationThemable)
 
 ### Localization
 - [How to Use the Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
