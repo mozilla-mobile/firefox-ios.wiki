@@ -64,6 +64,7 @@ _Note: Imports need to happen before you do an export! Follow the process above 
 ```bash
 #! /usr/bin/env bash
 
+l10n_file="firefox-ios.xliff"
 locale_list=$(find . -mindepth 1 -maxdepth 1 -type d  \( ! -iname ".*" \) | sed 's|^\./||g' | sort)
 for locale in ${locale_list};
 do
@@ -73,7 +74,7 @@ done
 ```
 
 * Push your branch to your fork
-* Make a PR to [FireFoxiOS-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n) `master`
+* Make a PR to [firefoxios-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n) `master`
 * Once the PR has been approved, merge
 * Once we are notified that the strings have been translated, we'll have to do another import on a branch off of `main` in the `firefox-ios` repo
 * Make a PR and double check that everything shows up correctly
