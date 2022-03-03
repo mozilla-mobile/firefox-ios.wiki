@@ -38,5 +38,5 @@ One awesome feature of iOS is that it has image recognition. So after it reads y
 This is a confusingly named trait of any UI object and is an identifier used for UI tests, generally. It is not part of user facing accessibility features for iOS. UI should be built in a testable way, so `accessibilityIdentifier`s should be added to required objects. An
 easy way or organizing reusable identifiers can be found in our `AccessibilityIdentifiers` struct.
 
-### Grouping
+### Grouping Elements
 Custom UI elements often needs to be grouped together so the user can quickly know the content of a cell without having to navigate all elements inside that element. A good example could be the Pocket cells. There's an image, a title and a description. As a user, it's much m ore preferable to have the whole cell selectable with Voice Over, and having the title + description read back to back than having to swipe two times to have the title, then the description being read out loud. In that case, the labels in that cells needs their accessibilityElement turned off, and the parent cell needs it's accessibilityElement turned on, and it's accessibility label can be set as the combined text of the title and the description. 
