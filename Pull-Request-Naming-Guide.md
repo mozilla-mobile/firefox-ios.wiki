@@ -21,7 +21,6 @@ Build | Change *only* to the build process, tooling, or infra.
 Document | A change to documentation *only*.
 Localize | String and localization only related changes.
 Revert | Reverting a previous commit.
-Test | Only relates to UI tests or unit tests.
 
 > Discussion: Why the standard GitHib `Fixes`/`Fix` keyword is not used? Simply put, these two keywords close tickets. However, we want to prevent tickets from being closed - rather, those tickets should follow our process and be moved to QA. As such, we use `Bugfix` instead.
 
