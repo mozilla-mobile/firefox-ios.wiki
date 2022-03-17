@@ -13,7 +13,7 @@ The deliverables from hard freeze are:
 ### Access
 To be able to perform all tasks from here, you'll need to have permissions for Bitrise, Sentry, and also have a certain level of access to the repo (you should be able to push a branch to the official repo). To get the necessary permissions:
 - Bitrise: Talk to your QA lead or your manager. 
-- Sentry: Create a ticket on [this board](https://mozilla-hub.atlassian.net/secure/RapidBoard.jspa?rapidView=316&projectKey=SVCSE). 
+- Sentry Cloud: Talk to your QA lead or your manager.
 - Email: (Although not necessarily an access issue) You need to make sure you're added to the right DLs; specifically Firefox-ios-dev@mozilla.com. 
 - Provisioning Profile: Bitrise's upload to TestFlight depends on a valid distribution profile. We expect our current provisioning profile to expire around Aug 2022. Make sure this is renewed beforehand!
 
@@ -54,21 +54,19 @@ On the day of Soft Freeze, create a new branch based on the most up to date `mai
 
 Push the branch to the official repo. 
 
-## Sentry
-- Create new project in [Sentry](https://sentry-fm.prod.mozaws.net/mozilla/) named `firefox-ios-xxx`. (For v20.0, you would create `firefox-ios-200`, for example.)
-- Grab the private DSN URL from that product (found in your newly created project > Settings > Client Keys), and use it to update BitRise secrets for SENTRY_DSN (found in the Workflow tab under Secrets)
-
 ## Jira PI Request
 [Example ticket](https://jira.mozilla.com/browse/PI-540)
 
 ## Security Advisories
 ### Access
 To be able to do this, you'll need access to the repositories. As of 2021/07, message @dveditz or @tritter on Slack to ask for access. You'll need to be part of either Mozilla or Mozilla-mobile GitHub org, and have your GitHub identity verified on [PeopleMo](https://people.mozilla.org/)
+
 ### Setup
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
 - git clone https://github.com/tomrittervg/secadv.git
 - cd secadv && cp apikey-example.py apikey.py
 - Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py
+
 ### Checking for Advisories
 _Make sure that the security bugs have an updated tracking flag with the correct version number_
 - cd ../secadv
@@ -97,10 +95,12 @@ Hopefully there are no errors. If it has errors and you need help, contact [sec-
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
 - `cd ../foundation-security-advisories-private`
 - `./check_advisories.py --all`
+
 ##### Add and commit the file:
 - `git add announce/2020/mfsa-<xx>.yml`
 - `git commit -m “Advisories for iOS Release Foo”`
 - `git push origin`
+
 ##### Await Apple approval of App
 
 ### Publish Advisory
