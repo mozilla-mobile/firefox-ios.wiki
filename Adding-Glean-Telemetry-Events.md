@@ -26,7 +26,7 @@ event_name                // Use underscore instead of a dash
     type: counter         // String, counter, boolean, labeled_counter
     description: |        // Add appropriate description 
       This place is reserved for description of the event
-    bugs:                 // Add link to the issue Ex. github
+    bugs:                 // Add link to the issue. Link the Github issue is it has one. Otherwise fallback to the JIRA issue.
       - https://github.com/mozilla-mobile/firefox-ios/issues/6886
     data_reviews:         // Add link to where the review got approved
       - https://github.com/mozilla-mobile/firefox-ios/issues/6886
