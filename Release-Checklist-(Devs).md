@@ -41,7 +41,7 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
     - Here are previous changes regarding release workflow [link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)
 7. Push the release branch to mozilla's remote.
 
-## Optional Soft freeze tasks
+### Optional on Soft freeze day steps
 The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
 1. Ensure string export was completed for L10N (if needed). 
 2. Create a PI request: [Example ticket](https://jira.mozilla.com/browse/PI-540)
