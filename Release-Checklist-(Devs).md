@@ -34,6 +34,7 @@ Do the following in `main`, then cherry pick that commit into the version branch
     - Update the branch name to the new release branch name (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1)
     - Update the `BITRISE_RELEASE_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to testflight
     - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight
+- Example of such a PR [https://github.com/mozilla-mobile/firefox-ios/pull/9849/files](here).
 
 ## Git and source changes
 On the day of Soft Freeze, create a new branch based on the most up to date `main`.
