@@ -30,8 +30,8 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 Do the following in `main`, then cherry pick that commit into the version branch. 
 - Add trigger for release branch to run workflow 'Deploy_Prod_Beta' in bitrise.yml. This can be done in Bitrise, but is best done directly in the bitrise.yml file. In `bitrise.yml`:
     - Search for `push_branch: v`. You should be in the `trigger_map` section.
-    - Make sure you're editing the `Deploy_Prod_Beta` workflow
-    - Update the branch name to the new release branch name (ie. `v35.x` for version 35.0)
+    - Make sure you're editing the `SPM_Deploy_Prod_Beta` workflow
+    - Update the branch name to the new release branch name (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1)
     - Update the `BITRISE_RELEASE_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to testflight
     - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight
 
