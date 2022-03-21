@@ -40,9 +40,13 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
     - If for some reason you don't need a dot version in whats new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS. Look at [link](https://github.com/mozilla-mobile/firefox-ios/pull/9674) for more details.
     - Here are previous changes regarding release workflow [link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)
 7. Push the release branch to mozilla's remote.
-8. Create a PI request: [Example ticket](https://jira.mozilla.com/browse/PI-540)
-9. Update Security Advisories if needed (see Security Advisories section).
-10. Send beta build to external testers if needed.
+
+## Optional Soft freeze tasks
+The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
+1. Ensure string export was completed for L10N (if needed). 
+2. Create a PI request: [Example ticket](https://jira.mozilla.com/browse/PI-540)
+3. Update Security Advisories if needed (see Security Advisories section).
+4. Send beta build to external beta testers.
 
 ## Security Advisories
 ### Access
