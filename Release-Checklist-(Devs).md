@@ -29,10 +29,10 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 1. Create version branch with the new release branch name (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1)
 2. Push version branch to Mozilla's remote
 3. Create a PR on the `main` branch to bump Bitrise version:
-  - Update push branch version for the `SPM_Deploy_Prod_Beta` workflow in the trigger_map section (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1).
-  - Update the `BITRISE_RELEASE_VERSION` version in `bitrise.yml` file to match the version you would like to push to testflight.
-  - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight.
-  - TLDR: Example of such a PR [here](https://github.com/mozilla-mobile/firefox-ios/pull/9849/files).
+    - Update push branch version for the `SPM_Deploy_Prod_Beta` workflow in the trigger_map section (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1).
+    - Update the `BITRISE_RELEASE_VERSION` version in `bitrise.yml` file to match the version you would like to push to testflight.
+    - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight.
+    - TLDR: Example of such a PR [here](https://github.com/mozilla-mobile/firefox-ios/pull/9849/files).
 4. Cherry pick bump version PR once merged in `main` onto the new release branch.
 5. On the release branch, update version number using `sh update_version.sh firstArgument secondArgument` on the command line. The first argument is the current version and the second argument is the new version. This will update the required .plist files onto the release branch. The plist changes should not be on `main`.
 6. Check if update Whats New Section needs to be done.
