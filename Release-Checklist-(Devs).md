@@ -44,7 +44,9 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 ### Optional on Soft freeze day steps
 The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
 1. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#process-overview) was completed for L10N (if needed). 
-2. Create a PI request: [Example ticket](https://mozilla-hub.atlassian.net/browse/QA-1439) [Dot release example ticket](https://mozilla-hub.atlassian.net/browse/QA-1429)
+2. Create a PI request: 
+    - [Example ticket](https://mozilla-hub.atlassian.net/browse/QA-1439)
+    - [Dot release Example ticket](https://mozilla-hub.atlassian.net/browse/QA-1429)
 3. Update Security Advisories if needed (see Security Advisories section).
 4. Send beta build to external beta testers.
 
