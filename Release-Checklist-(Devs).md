@@ -73,7 +73,7 @@ Running security advisories script requires a python script. This is done easily
 - Each time you wanna run the security advisories you'll have to activate the virtual environment first
 
 ### Checking for Advisories
-_Make sure that the security bugs have an updated tracking flag with the correct version number_
+- Make sure that the security bugs have an updated tracking flag with the correct version number
 - Navigate to the root of the secadv project
 - Activate your virtual environment with `source secadv-env/bin/activate`
 - Run the python script `./ios_advisories [version]`
