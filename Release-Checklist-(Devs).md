@@ -107,7 +107,7 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 - `./check_advisories.py --all`
 
 ##### Add and commit the file:
-- `git add announce/2020/mfsa-<xx>.yml`
+- `git add announce/2022/mfsa-<xx>.yml`
 - `git commit -m “Advisories for iOS Release Foo”`
 - `git push origin`
 
