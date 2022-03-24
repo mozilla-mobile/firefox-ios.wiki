@@ -70,7 +70,7 @@ To be able to do a security advisories, you'll need specific accesses and roles.
 - cd secadv && cp apikey-example.py apikey.py
 - Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py by keeping the leading and trailing ".
 
-### Python virtual environment
+#### Python virtual environment
 Running security advisories script requires a python script. This is done easily by installing requirements in a virtual environment. There's more than one way to do this, but here's one:
 - Install virtual environment with `pip3 install virtualenv`
 - Navigate to the root of the secadv project
