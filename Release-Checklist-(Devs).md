@@ -80,7 +80,7 @@ Running security advisories script requires a python script. This is done easily
 - Each time you wanna run the security advisories you'll have to activate the virtual environment first
 
 ### Checking for Advisories
-- Make sure that the security bugs have an updated tracking flag with the correct version number. If it doesn't, check this with the Triage Owner to make sure it has one.
+- Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
 - Navigate to the root of the secadv project
 - Activate your virtual environment with `source secadv-env/bin/activate`
 - Run the python script `./ios_advisories.py [version]` 
