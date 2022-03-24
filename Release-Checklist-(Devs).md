@@ -83,9 +83,9 @@ Running security advisories script requires a python script. This is done easily
 - Make sure that the security bugs have an updated tracking flag with the correct version number. If it doesn't, check this with the Triage Owner to make sure it has one.
 - Navigate to the root of the secadv project
 - Activate your virtual environment with `source secadv-env/bin/activate`
-- Run the python script `./ios_advisories [version]` 
-    - Example for v99.0 `./ios_advisories 99`
-    - Example for v99.1 `./ios_advisories 99.1`
+- Run the python script `./ios_advisories.py [version]` 
+    - Example for v99.0 `./ios_advisories.py 99`
+    - Example for v99.1 `./ios_advisories.py 99.1`
 
 #### Missing advisory.txt
 - Create this file following the [documentation](https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories)
@@ -100,7 +100,7 @@ Running security advisories script requires a python script. This is done easily
 #### Generate the new advisory:
 - Find the latest .yml file present in the announcement folder `ls announce/2022`
 - Navigate to the root of the secadv project and activate the virtual environment
-- Run the security advisories script with the following command: `./ios_advisories [version] > ../foundation-security-advisories-private/announce/2022/mfsa2022-<xx>.yml`. This will output the python results inside the yml file.
+- Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2022/mfsa2022-<xx>.yml`. This will output the python results inside the yml file.
 
 Hopefully there are no errors. If it has errors and you need help, contact the [sec-team].
 
