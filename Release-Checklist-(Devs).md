@@ -51,6 +51,8 @@ The following tasks don't necessarily have to be done on soft freeze day, but ne
 4. Send beta build to external beta testers.
 
 ## Security Advisories
+This section documents the process to create security advisories for Firefox for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/).
+
 ### Access and roles
 To be able to do a security advisories, you'll need specific accesses and roles. 
 - You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your Github Profile.
@@ -73,30 +75,33 @@ Running security advisories script requires a python script. This is done easily
 - Each time you wanna run the security advisories you'll have to activate the virtual environment first
 
 ### Checking for Advisories
-- Make sure that the security bugs have an updated tracking flag with the correct version number
+- Make sure that the security bugs have an updated tracking flag with the correct version number. If it doesn't, check this with the Triage Owner to make sure it has one.
 - Navigate to the root of the secadv project
 - Activate your virtual environment with `source secadv-env/bin/activate`
-- Run the python script `./ios_advisories [version]`
+- Run the python script `./ios_advisories [version]` 
+    - Example for v99.0 `./ios_advisories 99`
+    - Example for v99.1 `./ios_advisories 99.1`
 
-#### missing advisory.txt
-- create this file following https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories
-- attach it to the bug
-- ask in #release-coordination for a CVE number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
+#### Missing advisory.txt
+- Create this file following the [documentation](https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories)
+- Attach it to the bug
+- Ask in #release-coordination for a CVE (Common Vulnerabilities and Exposures) number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
 
 ### Generate Advisory
-- `cd foundation-security-advisories-private` 
-- `pip install -r requirements.txt`
--- (`/Users/garv/Library/Python/2.7/bin/pip` in my case)
+- Navigate to the root of the foundation-security-advisories-private project
+- Create virtual environment for this repository as it was done for secadv project
+- Install project requirements with `pip install -r requirements.txt`
 
 #### Generate the new advisory:
-- `ls announce/2020`  (and note the last file present there)
-- `cd ../secadv`
-- `./ios_advisories (version) > ../foundation-security-advisories-private/announce/2020/mfsa2020-<xx>.yml`
-Hopefully there are no errors. If it has errors and you need help, contact [sec-team].
+- Find the latest .yml file present in the announcement folder `ls announce/2022`
+- Navigate to the root of the secadv project and activate the virtual environment
+- Run the security advisories script with the following command: `./ios_advisories [version] > ../foundation-security-advisories-private/announce/2022/mfsa2022-<xx>.yml`. This will output the python results inside the yml file.
+
+Hopefully there are no errors. If it has errors and you need help, contact the [sec-team].
 
 ##### Double check the file:
-- `less ../foundation-security-advisories-private/announce/2020/mfsa2020-<xx>.yml`
-- update the date in the file (labelled with 'FIXME'), or else check_advisories.py will fail
+- `less ../foundation-security-advisories-private/announce/2022/mfsa2022-<xx>.yml`
+- Update the date in the file (labeled with 'FIXME'), or else check_advisories.py will fail
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
 - `cd ../foundation-security-advisories-private`
 - `./check_advisories.py --all`
