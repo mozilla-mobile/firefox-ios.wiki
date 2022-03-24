@@ -51,20 +51,32 @@ The following tasks don't necessarily have to be done on soft freeze day, but ne
 4. Send beta build to external beta testers.
 
 ## Security Advisories
-### Access
-To be able to do this, you'll need access to the repositories. As of 2021/07, message @dveditz or @tritter on Slack to ask for access. You'll need to be part of either Mozilla or Mozilla-mobile GitHub org, and have your GitHub identity verified on [PeopleMo](https://people.mozilla.org/)
+### Access and roles
+To be able to do a security advisories, you'll need specific accesses and roles. 
+- You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your Github Profile.
+- Add your GitHub identity verified on [PeopleMo](https://people.mozilla.org/). You can add your GitHub identity directly on your PeopleMo profile page.
+- As of 2022/03, message @dveditz or @tritter on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
 
 ### Setup
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
 - git clone https://github.com/tomrittervg/secadv.git
 - cd secadv && cp apikey-example.py apikey.py
-- Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py
+- Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py by keeping the leading and trailing ".
+
+### Python virtual environment
+Running security advisories script requires a python script. This is done easily by installing requirements in a virtual environment. There's more than one way to do this, but here's one:
+- Install virtual environment with `pip3 install virtualenv`
+- Navigate to the root of the secadv project
+- Create virtual environment with `virtualenv -p python3 secadv-env`
+- Activate the virtual environment with `source secadv-env/bin/activate`
+- Install project requirements with `pip install requests`
+- Each time you wanna run the security advisories you'll have to activate the virtual environment first
 
 ### Checking for Advisories
 _Make sure that the security bugs have an updated tracking flag with the correct version number_
-- cd ../secadv
-- ./ios_advisories (version)
--- (I needed to do `/Users/garv/Library/Python/2.7/bin/pip install requests` first)
+- Navigate to the root of the secadv project
+- Activate your virtual environment with `source secadv-env/bin/activate`
+- Run the python script `./ios_advisories [version]`
 
 #### missing advisory.txt
 - create this file following https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories
