@@ -133,6 +133,7 @@ Hard freeze is composed of the following steps.
 5. Copy translations from SUMO what's new for a given version, into the Release Description.
 6. Submit build to Apple
 7. Release with 7-day rollout
+
 The engineering team is responsible of taking care of point 1 and 2.
 
 ### Fix Release Blockers raised by the QA team
