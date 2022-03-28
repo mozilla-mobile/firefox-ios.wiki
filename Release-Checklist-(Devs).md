@@ -124,13 +124,29 @@ Link to your specific commit in foundation-security-advisories-private and ask f
 Tag @tritter @dveditz for visibility
 
 # Hard Freeze Tasks
-## QA & Release Blockers
-As QA regression tests, they'll be opening Github issues. It's good to keep an eye there instead of waiting for issues to be communicated in the PI request. Watch for new issues and ask Product which could be release blockers. 
+## Overview
+Hard freeze is composed of the following steps.
+1. Fix Release Blockers raised by the QA team
+2. Create tag for release in Github
+3. Release Notes updated
+4. Get App Store screenshots and all locales if necessary. 
+5. Copy translations from SUMO what's new for a given version, into the Release Description.
+6. Submit build to Apple
+7. Release with 7-day rollout
+The engineering team is responsible of taking care of point 1 and 2.
 
-After all's completed, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed. 
+### Fix Release Blockers raised by the QA team
+As QA regression tests, they'll open Github issues. It's good to keep an eye there instead of waiting for issues to be communicated in the PI request. Watch for new issues and ask Product which could be release blockers. 
 
-If fixes are required - first merge to main, then cherry pick into the release candidate and follow it through from Bitrise to TestFlight. Communicate to QA that another build is ready in the PI request. 
+After QA is done testing, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed. 
 
-## App Store Connect
-- Ensure release is set to use a 7-day rollout
-- Copy translations from SUMO what's new for a given version, into the Release Description.
+If fixes are required - first merge to main, then cherry pick into the release candidate and follow it through from Bitrise to TestFlight. Communicate to QA that another build is ready in the PI request. Do this until QA states that the build is green and ready to go.
+
+### Create tag for release in Github
+Once the release is ready to go, we need to create a the release tag in Github. This can be done by navigating to the [release page](https://github.com/mozilla-mobile/firefox-ios/releases) and selecting the `draft a new release` button. We then specify the following:
+- Branch of the release
+- Build number
+- Difference with previous release version
+- List of contributions.
+    - This list is currently build manually. We tag external contributors and which commit they have contributed. 
+Here is an [example](https://github.com/mozilla-mobile/firefox-ios/releases/tag/v97.0) and another [example](https://github.com/mozilla-mobile/firefox-ios/releases/tag/v98.1) for a dot release.
