@@ -147,7 +147,7 @@ If fixes are required - first merge to main, then cherry pick into the release c
 Once the release is ready to go, we need to create a the release tag in Github. This can be done by navigating to the [release page](https://github.com/mozilla-mobile/firefox-ios/releases) and selecting the `draft a new release` button. We then specify the following:
 - Branch of the release
 - Build number
-- Difference with previous release version
+- Difference with previous release version. For version 98.0 to 99.0 the comparison link should be the following `https://github.com/mozilla-mobile/firefox-ios/compare/v98.0...v99.0`
 - List of who contributed to enable this release
     - This list is currently build manually. We tag external contributors and which commit they have contributed. 
     - Following command can be used to help build this list: `git shortlog olderVersionHash..newestVersionHash -e > contributors.txt`
