@@ -147,7 +147,8 @@ Once the release is ready to go, we need to create a the release tag in Github. 
 - Branch of the release
 - Build number
 - Difference with previous release version
-- List of contributions.
+- List of who contributed to enable this release
     - This list is currently build manually. We tag external contributors and which commit they have contributed. 
+    - Following command can be used to help build this list: `git shortlog olderVersionHash..newestVersionHash -e > contributors.txt`
 
 Here is an [example](https://github.com/mozilla-mobile/firefox-ios/releases/tag/v97.0) and another [example](https://github.com/mozilla-mobile/firefox-ios/releases/tag/v98.1) for a dot release.
