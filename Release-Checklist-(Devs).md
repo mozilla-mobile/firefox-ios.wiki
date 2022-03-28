@@ -149,4 +149,5 @@ Once the release is ready to go, we need to create a the release tag in Github. 
 - Difference with previous release version
 - List of contributions.
     - This list is currently build manually. We tag external contributors and which commit they have contributed. 
+
 Here is an [example](https://github.com/mozilla-mobile/firefox-ios/releases/tag/v97.0) and another [example](https://github.com/mozilla-mobile/firefox-ios/releases/tag/v98.1) for a dot release.
