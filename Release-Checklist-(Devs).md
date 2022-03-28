@@ -128,7 +128,7 @@ Tag @tritter @dveditz for visibility
 Hard freeze is composed of the following steps.
 1. Fix Release Blockers raised by the QA team
 2. Create tag for release in Github
-3. Release Notes updated
+3. Release Notes updated in the App Store
 4. Get App Store screenshots and all locales if necessary. 
 5. Copy translations from SUMO what's new for a given version, into the Release Description.
 6. Submit build to Apple
