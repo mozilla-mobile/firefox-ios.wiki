@@ -125,16 +125,16 @@ Tag @tritter @dveditz for visibility
 
 # Hard Freeze Tasks
 ## Overview
-Hard freeze is composed of the following steps.
+Hard freeze is composed of the following steps. The engineering team is responsible of taking care of point 1 and 2.
 1. Fix Release Blockers raised by the QA team
+    - Uplift fixes on the release branch
+    - Update PI request to inform QA of new build
 2. Create tag for release in Github
 3. Release Notes updated in the App Store
 4. Get App Store screenshots and all locales if necessary. 
 5. Copy translations from SUMO what's new for a given version, into the Release Description.
 6. Submit build to Apple
 7. Release with 7-day rollout
-
-The engineering team is responsible of taking care of point 1 and 2.
 
 ### Fix Release Blockers raised by the QA team
 As QA regression tests, they'll open Github issues. It's good to keep an eye there instead of waiting for issues to be communicated in the PI request. Watch for new issues and ask Product which could be release blockers. 
