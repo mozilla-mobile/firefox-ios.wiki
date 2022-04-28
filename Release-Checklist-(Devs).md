@@ -129,7 +129,7 @@ Hard freeze is composed of the following steps. The engineering team is responsi
 1. Fix Release Blockers raised by the QA team
     - Uplift fixes on the release branch
     - Update PI request to inform QA of new build
-2. Create tag for release in Github
+2. Create tag for release in Github. See [section](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-%28Devs%29/_edit#create-tag-for-release-in-github).
 3. Release Notes updated in the App Store
 4. Get App Store screenshots and all locales if necessary. 
 5. Copy translations from SUMO what's new for a given version, into the Release Description.
