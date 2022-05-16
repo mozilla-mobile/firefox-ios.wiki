@@ -27,14 +27,14 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 
 ### Soft freeze steps
 1. Create version branch with the new release branch name (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1)
-2. Push version branch to Mozilla's remote
+2. Push version branch to Mozilla's remote.
 3. Create a PR on the `main` branch to bump Bitrise version:
     - Update push branch version for the `SPM_Deploy_Prod_Beta` workflow in the trigger_map section (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1).
     - Update the `BITRISE_RELEASE_VERSION` version in `bitrise.yml` file to match the version you would like to push to testflight.
     - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight.
     - TLDR: Example of such a PR [here](https://github.com/mozilla-mobile/firefox-ios/pull/9849/files).
 4. Cherry pick bump version PR once merged in `main` onto the new release branch.
-5. On the release branch, update version number using `sh update_version.sh firstArgument secondArgument` on the command line. The first argument is the current version and the second argument is the new version (Example: `sh update_version.sh 98.1 99.0`). This will update the required .plist files onto the release branch. The plist changes should not be on `main`. 
+5. On the release branch, update version number using `sh update_version.sh firstArgument secondArgument` on the command line. The first argument is the current version and the second argument is the new version (Example: `sh update_version.sh 98.1 99.0`). This will update the required .plist files onto the release branch. The plist changes should also be on `main`. 
 6. Check if update Whats New Section needs to be done.
     - Normally, the What’s new section will be automatically updated since it points to the build number that corresponds to BITRISE_RELEASE_VERSION in the Bitrise.yml file. Hence there is no need to manually update it in info.plist. 
     - If for some reason you don't need a dot version in whats new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS. Look at [link](https://github.com/mozilla-mobile/firefox-ios/pull/9674) for more details.
