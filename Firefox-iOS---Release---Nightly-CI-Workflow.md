@@ -24,7 +24,7 @@ Release branches are cut from `main` when we enter soft code freeze mode.
 ### Steps:
 - Make a release branch (vXX.x) 
 
-- Update the release version number in the release branch using `sh update_version.sh XX.x YY.y` command where XX.x is older version and YY.y is newer version. This will update both plist and Bitrise.yml
+- Update the release version number in the release branch and main using `sh update_version.sh XX.x YY.y` command where XX.x is older version and YY.y is newer version. This will update both plist and Bitrise.yml
 
 - Update `BITRISE_RELEASE_VERSION` in the `Bitrise.yml` file ([link](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-61d1ee831cb1df242161a7d23171914a1d5d628c7659b52db957d80a9394bd68R1144)) to match the release version along with the trigger_map to match the corresponding release branch
 
