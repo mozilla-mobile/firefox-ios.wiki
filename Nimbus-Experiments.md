@@ -55,6 +55,7 @@ Testing of experiments should be done before merging to `main`. To test an exper
 
 You can use either use [this gist as a template](https://gist.github.com/electricRGB/aed28bece64ad18027c2550c29ee1c37) or take the JSON recipe from the [experiment website](https://experimenter.services.mozilla.com). If you use the recipe from the website, you just need to add the "data" root node to get the expected format (see template for reference).
 
+##### Modifying the template
 Under the iOS slug, where the "appId" is listed as "org.mozilla.ios.Fennec", look for "branches", which is an array. Copy one of these branches and then paste it in the same "branches" array for as many branches that your experiment needs. Then update the appropriate fields as discussed in the comments of the code below:
 
 ```
