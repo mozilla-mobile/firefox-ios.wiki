@@ -108,7 +108,7 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 
 ##### Double check the file:
 - `less ../foundation-security-advisories-private/announce/2022/mfsa2022-<xx>.yml`
-- Update the date in the file (labeled with 'FIXME'), or else check_advisories.py will fail
+- Update the date in the file (labeled with 'FIXME'), or else check_advisories.py will fail. This date needs to be the date of the release.  If you don't have the date you can put a placeholder until you have it. When you have the final date you can merge this.
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
 - `cd ../foundation-security-advisories-private`
 - `./check_advisories.py --all`
