@@ -56,7 +56,7 @@ The following tasks don't necessarily have to be done on soft freeze day, but ne
 This section documents the process to create security advisories for Firefox for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/).
 
 The general process, omitting getting access and first time setup is to:
-- Check for advisories for current release version. This is where is make sure the bugzilla ticket has the required information and tagged properly.
+- Check for advisories for current release version. This is where we make sure the bugzilla ticket has the required information and tagged properly.
 - Generate advisories to be sent on the security advisories repository. 
 - Publish advisories once the release was done.
 
