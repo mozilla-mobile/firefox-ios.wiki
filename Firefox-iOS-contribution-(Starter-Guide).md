@@ -1,8 +1,6 @@
 # Repo Cloning / Building
 - Fork and clone the project from repo: https://github.com/mozilla-mobile/firefox-ios.git 
-- Use the provided build instructions in the readme of the repo to build the project. [Readme](https://github.com/mozilla-mobile/firefox-ios/blob/master/README.md)
-Building Firefox for iOS
-========================
+- Use the provided build instructions in the [Readme](https://github.com/mozilla-mobile/firefox-ios/blob/master/README.md) of the repo to build the project. 
 
 ## Prerequisites 
 *as of June 3, 2022*:
