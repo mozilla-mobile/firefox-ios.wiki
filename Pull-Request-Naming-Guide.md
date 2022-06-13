@@ -4,9 +4,9 @@ The name of a PR is important, because it will eventually become the commit that
 
 Anatomy of a PR name: 
 
-`Keyword` `fx{issue-number}` `[version-number]` `Short summary`
+`Keyword` `FXIOS-{issue-number}` `[version-number]` `Short summary`
 
-For example `Add fx9000 [v101] New Nimbus manager added`
+For example `Add FXIOS-9000 [v101] New Nimbus manager added`
 
 ### Keyword
 
@@ -28,7 +28,7 @@ Revert | Reverting a previous commit.
 
 ### Issue Number
 
-Following the keyword is the issue number - this is the issue the ticket addresses. It is formatted as: `fxXXXX` where XXXX is the ticket number from JIRA. Note: we should use the format prefix `fx`. We use the JIRA number as a standard because JIRA is the source of truth. While contributors might use the GitHub number for issue, when we merge their tickets, we should still enter the appropriate JIRA ticket ID.
+Following the keyword is the issue number - this is the issue the ticket addresses. It is formatted as: `FXIOS-XXXX` where XXXX is the ticket number from JIRA. Note: we should use the format prefix `FXIOS-`. We use the JIRA number as a standard because JIRA is the source of truth. While contributors might use the GitHub number for issue, when we merge their tickets, we should still enter the appropriate JIRA ticket ID.
 
 ### Version Number
 
