@@ -28,7 +28,7 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 ### Soft freeze steps
 1. Create version branch with the new release branch name (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1)
 2. Push version branch to Mozilla's remote.
-3. Create a PR on the `main` branch to bump Bitrise version:
+3. Create a PR on the `main` branch to bump Bitrise version and info.plist:
     - Update `push_branch` version for the `SPM_Deploy_Prod_Beta` workflow in the trigger_map section (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1).
     - Update the `BITRISE_RELEASE_VERSION` version in `bitrise.yml` file to match the version you would like to push to testflight.
     - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight.
