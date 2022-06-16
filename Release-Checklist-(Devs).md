@@ -64,7 +64,7 @@ The general process, omitting getting access and first time setup is to:
 To be able to do a security advisories, you'll need specific accesses and roles. 
 - You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your Github Profile.
 - Add your GitHub identity verified on [PeopleMo](https://people.mozilla.org/). You can add your GitHub identity directly on your PeopleMo profile page.
-- As of 2022/03, message @dveditz or @tritter on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
+- As of 2022/03, message @tritter on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
 
 ### Setup
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
