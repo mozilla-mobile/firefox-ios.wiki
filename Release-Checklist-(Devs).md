@@ -43,7 +43,7 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 
 ### Optional on Soft freeze day steps
 The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
-1. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#process-overview) was completed for L10N (if needed). 
+1. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#process-overview) was completed for L10N (if needed). Now we have github actions that automatically do the import for us so normally there is nothing here to do. [Example PR](https://github.com/mozilla-mobile/firefox-ios/pull/11036).
 2. Create a PI request (Product integrity request): 
     - Make sure PI request has due date
     - Make sure PI request has regression notes (check with the team as to what QA needs to be careful for for this release
