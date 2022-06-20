@@ -14,7 +14,7 @@ Many Apple UI elements have some default behaviour for reading accessibility. Fo
 
 #### `accessibilityTrait`
 
-Many standard Apple UI elements have specific traits enabled on them. For example, a `UIButton` will read "Description of button, *button*`. That "button" is added by the `UIAccessibilityTrait.button` that a `UIButton` has. If you wish to set specific traits on an element, you would do this using the `.accessibilityTrait` call on that object, and then either pass in a singular trait or a collection of traits. These traits should be reflective of the element.
+Many standard Apple UI elements have specific traits enabled on them. For example, a `UIButton` will read "Description of button, *button*. That "button" is added by the `UIAccessibilityTrait.button` that a `UIButton` has. If you wish to set specific traits on an element, you would do this using the `.accessibilityTrait` call on that object, and then either pass in a singular trait or a collection of traits. These traits should be reflective of the element.
 
 Always review traits that are read on Voice Over elements. For example:
 - If there's a click gesture listener on a image, that image should probably have the .button trait.
