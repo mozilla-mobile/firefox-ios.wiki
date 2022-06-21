@@ -16,7 +16,7 @@ Here you'll find general topics about Firefox iOS. This is for documentation tha
 - [Beginning Development](https://github.com/mozilla-mobile/firefox-ios/wiki/Developing-Firefox-for-iOS--🦊). M1 & Intel differences still need to be documented.
 - [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
 - [Firefox iOS: Dear External Contributors](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide)) 📆❓
-- [`Strings`, `AccessibilityIdentifiers`, `ImageIdentitiers`](https://github.com/mozilla-mobile/firefox-ios/wiki/%60Strings%60,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60)
+- [Strings, `AccessibilityIdentifiers`, `ImageIdentitiers`](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60)
 
 ## Development Process
 
