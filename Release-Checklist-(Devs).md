@@ -34,12 +34,11 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
     - update version number using `sh update_version.sh firstArgument secondArgument` on the command line. The first argument is the current version and the second argument is the new version (Example: `sh update_version.sh 98.1 99.0`). 
     - TLDR: Example of such a PR [here](https://github.com/mozilla-mobile/firefox-ios/pull/11165/files).
 3. Cherry pick bump version PR once merged in `main` onto the new release branch.
-4. Push version branch to Mozilla's remote.
-5. Check if update Whats New Section needs to be done.
+4. Check if update Whats New Section needs to be done.
     - Normally, the What’s new section will be automatically updated since it points to the build number that corresponds to BITRISE_RELEASE_VERSION in the Bitrise.yml file. Hence there is no need to manually update it in info.plist. 
     - If for some reason you don't need a dot version in whats new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS. Look at [link](https://github.com/mozilla-mobile/firefox-ios/pull/9674) for more details.
     - Here are previous changes regarding release workflow [link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)
-6. Push the release branch to mozilla's remote.
+5. Push version branch to Mozilla's remote.
 
 ### Optional on Soft freeze day steps
 The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
