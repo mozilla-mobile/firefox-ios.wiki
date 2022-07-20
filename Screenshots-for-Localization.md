@@ -70,6 +70,8 @@ Thanks a solution that was developed integrating Taskcluster with Bitrise. L10n 
 The only manual part is to trigger the hook so that the tests start, but once that happens the rest is all automated. 
 As a quick summary, the Taskcluster trigger generates a firefox-iOS build and runs the test in a locale to check the status. If the build works, then it splits the locales (~95) in groups of 6 per job and schedules the different jobs needed so that they run on Bitrise. Each Bitrsie job just run the l10n tests without building and sends the artifacts, with the locales in zip files to Taskcluster where they are stored.
 
+![L10n Diagram](https://user-images.githubusercontent.com/1897507/179949332-128792fc-ad58-45a7-9ce6-1dd16f437639.jpg)
+
 The trigger to get the latest screenshots is still manual since it happens on a demand way after talking with the l10n team and looking for the best time to get the release screenshot. If that specific time could set and known in advance in the future, that step could be automated too, but so far the communication is great and the screenshots are generated on time for each release. 
 
 This is the [static link](https://firefox-ci-tc.services.mozilla.com/tasks/index/mobile.v2.firefox-ios.l10n-screenshots.latest/) that is updated with the latest release's screenshots
