@@ -49,6 +49,9 @@ Currently these tests are running daily on Jenkins. They run on latest main and 
 The Jenkins job is set up in a Mac Stadium instance.
 
 
+![Sync Int Tests diagram All](https://user-images.githubusercontent.com/1897507/179952321-bfbcb824-5f85-4ddc-b7fd-045bddc7e346.png)
+
+
 # Notifying Test Results
 There is a slack notification on #firefox-ios-alerts with all the information related to each test run. In that notification there is a link to the Jenkins job in Mac Stadium and also a public link to the html report with all the logs.
 
