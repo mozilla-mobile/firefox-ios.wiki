@@ -3,6 +3,7 @@ This checklist will help you complete both [soft freeze](https://github.com/mozi
 
 The first half of this document focuses on Soft Freeze tasks. The deliverables from soft freeze are:
 - PI request is filed, informing QA team a build will be available very soon (same day)
+    - Specific information needs to be included in the PI request, please see relevant section for more information on this.
 - A beta build is pushed to TestFlight (via Bitrise). Check for this!
 
 The deliverables from hard freeze are:
@@ -44,9 +45,10 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
 1. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#process-overview) was completed for L10N (if needed). Now we have github actions that automatically do the import for us so normally there is nothing here to do. [Example PR](https://github.com/mozilla-mobile/firefox-ios/pull/11036).
 2. Create a PI request (Product integrity request): 
-    - Make sure PI request has due date
-    - Make sure PI request has regression notes (check with the team as to what QA needs to be careful for for this release
+    - Make sure PI request has due date, and release date
+    - Make sure PI request has regression notes (check with the team as to what QA needs to be careful for this release)
     - Make sure PI request has all tickets listed as to what is needed for this particular release (the tickets that weren't QA yet at least)
+    - Make sure PI request has the build number to test
     - [Example ticket](https://mozilla-hub.atlassian.net/browse/QA-1439)
 3. Update Security Advisories if needed (see Security Advisories section).
 4. Send beta build to external beta testers.
@@ -130,7 +132,7 @@ Tag @tritter @dveditz for visibility
 Hard freeze is composed of the following steps. The engineering team is responsible of taking care of point 1 and 2.
 1. Fix Release Blockers raised by the QA team
     - Uplift fixes on the release branch
-    - Update PI request to inform QA of new build
+    - Update PI request to inform QA of new build. Include the bugfixes tasks and build number in the PI request.
 2. Create tag for release in Github. See [section](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs)/#create-tag-for-release-in-github) `Create tag for release in Github`.
 3. Release Notes updated in the App Store
 4. Get App Store screenshots and all locales if necessary. 
@@ -143,7 +145,7 @@ As QA regression tests, they'll open Github issues. It's good to keep an eye the
 
 After QA is done testing, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed. 
 
-If fixes are required - first merge to main, then cherry pick into the release candidate and follow it through from Bitrise to TestFlight. Communicate to QA that another build is ready in the PI request. Do this until QA states that the build is green and ready to go.
+If fixes are required - first merge to main, then cherry pick into the release candidate and follow it through from Bitrise to TestFlight. Communicate to QA that another build is ready in the PI request. Include the bugfixes tasks and build number in the PI request. Do this until QA states that the build is green and ready to go.
 
 ### Create tag for release in Github
 Once the release is ready to go, we need to create a the release tag in Github. This can be done by navigating to the [release page](https://github.com/mozilla-mobile/firefox-ios/releases) and selecting the `draft a new release` button. We then specify the following:
