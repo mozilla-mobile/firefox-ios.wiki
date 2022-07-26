@@ -3,7 +3,7 @@ This checklist will help you complete both [soft freeze](https://github.com/mozi
 
 The first half of this document focuses on Soft Freeze tasks. The deliverables from soft freeze are:
 - PI request is filed, informing QA team a build will be available very soon (same day)
-    - Specific information needs to be included in the PI request, please see relevant section for more information on this.
+    - Specific information needs to be included in the PI request, please see [PI request detail section](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs)#optional-on-soft-freeze-day-steps) for more information on this.
 - A beta build is pushed to TestFlight (via Bitrise). Check for this!
 
 The deliverables from hard freeze are:
@@ -22,7 +22,7 @@ To be able to perform all tasks from here, you'll need to have permissions for B
 ### Tickets, Cherry Picks & L10n
 A soft freeze means you'll be taking a snapshot of the current `main`, and preparing a release candidate from it. By this point, you're ideally at a place where all tickets of your fix version have been QA verified/closed. However, there could be times where you have items that are still pending QA, or still in development. 
 - For any items in dev that are marked for your release, you'll need to cherry pick that commit directly into your release candidate. QA will verify it soon after. 
-- For tickets in QA, follow up with your QA team and get a timeline of completion. You can let QA know what items are pending by commenting in the PI request. 
+- For tickets in QA, follow up with your QA team and get a timeline of completion. You can let QA know what items are pending by commenting in the PI request. Please see [PI request detail section](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs)#optional-on-soft-freeze-day-steps) for more information about this.
 
 Both the above won't prevent you from completing the soft freeze checklist. Just make sure to cherry pick the necessary commits and follow up on when a new beta becomes available. Typically, with each cherry pick onto the release candidate, a new build will be pushed to TestFlight by Bitrise. 
 
