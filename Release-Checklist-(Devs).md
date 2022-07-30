@@ -40,6 +40,7 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
     - If for some reason you don't need a dot version in whats new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS. Look at [link](https://github.com/mozilla-mobile/firefox-ios/pull/9674) for more details.
     - Here are previous changes regarding release workflow [link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)
 5. Push version branch to Mozilla's remote.
+6. Notify the team to aim new PRs at the updated fix version. Send that communication out in a channel with Engineering, QA, Product & Design.
 
 ### Optional on Soft freeze day steps
 The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
