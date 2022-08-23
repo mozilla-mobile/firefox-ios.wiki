@@ -32,8 +32,8 @@ Now that you have everything you need, here are the steps you need to take for l
 * Open the `LocalizationTools` project. If you have an error, you might need to adjust the `swift-tools-version`, located in `Package.swift`. Either upgrade or downgrade it depending on your `swift-tools-version`. As of Sep 2021, `5.4` will work fine. 
 * Now, click `Edit scheme` and select the `Run` scheme.
 * Add arguments to the scheme to configure what you're doing
-> * `--project-path <project-path>` Sets the project path to `firefox-ios`. This should point to wherever your `Client.xcodeproj` is, and specify the project file in the path as well.
-> * `--l10n-project-path <l10n-project-path>` Sets the path to the `firefoxios-l10n` repo.
+> * `--project-path "project-path"` Sets the project path to `firefox-ios`. This should point to wherever your `Client.xcodeproj` is, and specify the project file in the path as well. You should write the full path to the `Client.xcodeproj`, which can be found using `pwd` command in a terminal.
+> * `--l10n-project-path "l10n-project-path"` Sets the path to the `firefoxios-l10n` repo. You should write the full path to the `firefoxios-l10n` repo, which can be found using `pwd` command in a terminal.
 > * `--export/import` Depending on whether you want to run an export/import task
 > * `--version` show the version
 > * `--help` show help information
