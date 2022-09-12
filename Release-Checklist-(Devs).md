@@ -59,12 +59,12 @@ See security advisories [page](https://github.com/mozilla-mobile/firefox-ios/wik
 
 # Hard Freeze Tasks
 ## Overview
-Hard freeze is composed of the following steps. The engineering team is responsible of taking care of point 1 and 2.
+Hard freeze is composed of the following steps. The engineering team is responsible of taking care of point 1, 2 and 3.
 1. Fix Release Blockers raised by the QA team
     - Uplift fixes on the release branch
     - Update PI request to inform QA of new build. Include the bugfixes tasks and build number in the PI request.
-2. Create tag for release in Github. See [section](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs)/#create-tag-for-release-in-github) `Create tag for release in Github`.
-3. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#process-overview) was completed for L10N. Through Github actions, we can trigger an import to the release branch.
+2. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process) was completed and a new build was created. Import needs to be triggered through Github actions by pointing to the release branch. This ensure safe import of strings, so no strings that is still used gets removed on that version.
+3. Create tag for release in Github. See [section](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs)/#create-tag-for-release-in-github) `Create tag for release in Github`.
 4. Release Notes updated in the App Store
 5. Get App Store screenshots and all locales if necessary. 
 6. Copy translations from SUMO what's new for a given version, into the Release Description.
