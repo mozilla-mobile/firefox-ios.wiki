@@ -44,16 +44,15 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 
 ### Optional on Soft freeze day steps
 The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
-1. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#process-overview) was completed for L10N (if needed). Now we have github actions that automatically do the import for us so normally there is nothing here to do. [Example PR](https://github.com/mozilla-mobile/firefox-ios/pull/11036).
-2. Create a PI request (Product integrity request): 
+1. Create a PI request (Product integrity request): 
     - Make sure PI request has due date (can be found in the iOS team calendar)
     - Make sure PI request has soft freeze/hard freeze/release date (can be found in the iOS team calendar)
     - Make sure PI request has regression notes (check with your other teammates and PO as to what QA needs to be careful for this release)
     - Make sure PI request has all tickets listed as to what is needed for this particular release (the tickets that weren't QA yet at least)
     - Make sure PI request has the build number to test
     - [Example ticket](https://mozilla-hub.atlassian.net/browse/QA-1439)
-3. Update Security Advisories if needed (see Security Advisories section).
-4. Send beta build to external beta testers.
+2. Update Security Advisories if needed (see Security Advisories section).
+3. Send beta build to external beta testers.
 
 ## Security Advisories
 See security advisories [page](https://github.com/mozilla-mobile/firefox-ios/wiki/Security-Advisories).
@@ -65,11 +64,12 @@ Hard freeze is composed of the following steps. The engineering team is responsi
     - Uplift fixes on the release branch
     - Update PI request to inform QA of new build. Include the bugfixes tasks and build number in the PI request.
 2. Create tag for release in Github. See [section](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs)/#create-tag-for-release-in-github) `Create tag for release in Github`.
-3. Release Notes updated in the App Store
-4. Get App Store screenshots and all locales if necessary. 
-5. Copy translations from SUMO what's new for a given version, into the Release Description.
-6. Submit build to Apple
-7. Release with 7-day rollout
+3. Ensure [string import](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#process-overview) was completed for L10N. Through Github actions, we can trigger an import to the release branch.
+4. Release Notes updated in the App Store
+5. Get App Store screenshots and all locales if necessary. 
+6. Copy translations from SUMO what's new for a given version, into the Release Description.
+7. Submit build to Apple
+8. Release with 7-day rollout
 
 ### Fix Release Blockers raised by the QA team
 As QA regression tests, they'll open Github issues. It's good to keep an eye there instead of waiting for issues to be communicated in the PI request. Watch for new issues and ask Product which could be release blockers. 
