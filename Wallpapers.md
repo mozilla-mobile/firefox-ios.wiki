@@ -4,85 +4,155 @@ The wallpaper feature allows users to set a FireFox provided wallpaper as their 
 
 At the time of this writing, the user cannot upload their own wallpapers.
 
-On `AppDidBecomeActiveNotification`, BVC calls `verifyResources` with checks the integrity of resources for downloadable wallpapers, downloads missing resources, and deletes expired wallpaper resources.
-
 ## Features of the wallpaper... feature
 
-* `shipDate` - Wallpapers can be part of the application, but can have a ship date. In other words, they will not show up to users until that date
-* `expiryDate` - Wallpapers that are shown to users can have a date that they expire on, and will no longer be available to users afterwards.
-* `locales` - Wallpapers can be limited to certain locales. If no locale is specified, it's shown for all locales.
-
-If any of these feature are not specified on a collection, then it's assumed that the respective check for that feature will return `true`. For example, if there is no ship date and no expiry date, the system will assume that it should show the wallpaper for any locales that are specified.
-
+* Wallpaper information is not hardcoded through the use of metadata (delivered as JSON from the backend)
+* Firefox only downloads thumbnails, to avoid downloading multiple large wallpaper files
+* When a user is browsing wallpapers, the app only downloads requested wallpapers. Furthermore, upon leaving the settings screen, the app removes any large, unused wallpaper assets to save disk space.
+* User may have an expried wallpaper set as their current wallpaper, but, upon selecting another one, they will lose their currently set one.
 
 ## Main Interface
 
 Most of the work that's required in code is handled through the `WallpaperManager`'s public interfaces. These are:
 
-* `numberOfWallpapers` - the count of the currently available wallpapers
-* `currentWallpaperImage` - the image for the currently user selected wallpaper (these are saved separately to account for the fact that, some limited time wallpapers may not be available after the user selects them)
-* `currentWallpaper` - the wallpaper object that the user has currently selected
-* `currentlySelectedWallpaperIndex` - calculates the index of the currently selected wallpapers for wallpaper settings purposes
-* `switchWallpaperFromLogoEnabled` - gets & sets whether or not the user can toggle wallpapers from the homepage button
-* `updateSelectedWallpaperIndex` - updates the currently selected wallpaper to one the user has chosen
-* `cycleWallpaper` - cycles through the wallpapers, respecting order. If there are 3 wallpapers, and the current one is 1, the cycle is 2 - 0 - 1 repeating
-* `getImageAt` - retrieves an image for a specific index. This is not the user's selected wallpaper, but the image for the index requested.
-* `getAccessibilityHintForWallpaper` - retrieves the accessibility label for the particular wallpaper
-* `runResourceVerification` - verifies the resource integrity of `.downloaded` type wallpapers
+```swift
+ protocol WallpaperManagerInterface {
+    var currentWallpaper: Wallpaper { get }
+    var availableCollections: [WallpaperCollection] { get }
+    var canOnboardingBeShown: Bool { get }
+    var canSettingsBeShown: Bool { get }
+
+    func setCurrentWallpaper(to wallpaper: Wallpaper, completion: @escaping (Result<Void, Error>) -> Void)
+    func fetchAssetsFor(_ wallpaper: Wallpaper, completion: @escaping (Result<Void, Error>) -> Void)
+    func removeUnusedAssets()
+    func checkForUpdates()
+    func migrateLegacyAssets()
+}
+```
+
+* `currentWallpaper` - the currently set wallpaper; default value is the default wallpaper (`.type == .defaultWallpaper`)
+* `availableCollections` - this returns an array of available wallpaper collections, based on date & locale. Each collection returned *may be* different from the metadata if the thumbnails for each wallpaper in the collection have not been downloaded. In other words, if the collection has three wallpapers, and only two thumbnails have downloaded, that collection will only have two wallpaper elements.
+* `canOnboardingBeShown` - a boolean check to show whether or not the onboarding for wallpapers may be shown. This may be false given a few code documented circumstances.
+* `canSettingsBeShown` - a boolean check for whether or not the wallpaper section can be shown in the settings section. This can be false given that not enough thumbnails have downloaded.
+* `setCurrentWallpaper` - this function tries to set the passed in wallpaper as the current wallpaper. This information is saved in UserDefaults.
+* `fetchAssetsFor` - if the user selects a wallpaper for which assets don't exist on the disk, this will fetch them from the server. These images are saved in the ApplicationSupport directory under a special wallpaper folder.
+* `removeUnusedAssets` - this function should be called when unused assets should be removed (such as when leaving the settings screen). It removes all assets (large images & thumbnails) that are no longer used.
+* `checkForUpdates` - This function will check to see if there's new metadata on the server, as well as attempt to download any missing thumbnail images. Note: while this may be called numerous times, the metadata check only happens once per day.
+* `migrateLegacyAssets` - This migrates legacy wallpaper assets & currently set wallpapers, to the new system.
 
 ## Adding new wallpapers
 
-There are two types of wallpapers, as outlined in the `WallpaperResourceType` enum: `bundled` and `downloaded` and they are, respectively, bundled with the application or downloaded. By default, all FireFox wallpapers will be shipped with the application, and all other wallpapers types will be part of special collections that may either be bundled or downloaded.
+Adding new wallpapers is done in two ways: first, they must be added to either a new or an existing collection in the metadata, and the assets must be uploaded to the marketing server in the appropriate folders.
 
-### Collections
+### Wallpaper Metadata
 
-Wallpapers belong to collections, whether they are default firefox wallpapers or a special collection. To create a new collection, it must be defined in the appropriate place in the `WallpaperDataManager`. If adding a default firefox wallpaper, this can be added in the `firefoxDefaultCollection()`; if adding a special collection, this should be added in the `allSpecialCollections()` function.
- 
-Here is what the code looks like for adding an example special limited time (available from Jan 1, 2022 until April 30, 2022) & locale (only available in the US) collection in the `allSpecialCollections()` function of the `WallpaperDataManager`:
+Hello and welcome to the world of wallpaper metadata configuration. This
+document outlines exactly what the metadata JSON should look like, what each object
+inside it is, its type, what's optional and what's required. By following these
+guidelines, you can ensure a successfull deployment of new wallpapers on the
+mobile platforms.
 
-``` swift
-let exampleShipDate = Calendar.current.date(from: DateComponents(year: 2022, month: 1, day:1))
-let exampleExpiryDate = Calendar.current.date(from: DateComponents(year: 2022, month: 5, day:1))
-let exampleLocales = ["en_US"]
-let exampleCollection = WallpaperCollection(wallpaperFileNames: ["exampleWallpaperName",
-                                                                 "secondExampleWallpaperName"],
-                                            ofType: .themed(type: .exampleProjectType),
-                                            shippingOn: exampleShipDate,
-                                            expiringOn: exampleHouseDate,
-                                            limitedToLocales: exampleLocales)
-        
-specialCollections.append(projectHouse)
+#### Important Reminders
+
+##### Versioning
+
+Current version: `v1`
+
+The wallpaper system uses a simple versioning system wherein the current version is contained in the respective version folder in the `metadata` folder (`v1`, `v2`, etc.) Please update the `wallpapers.json` file in the correct version folder.
+
+##### Regarding Optional Fields
+
+If a field is marked as optional, and you don't wissh to pass in a value, you must pass in `null` as the value. What a `null` value means for each particula field is covered in detail below.
+
+##### Regarding Date Fields
+
+All date fields require a string date to be in the form: "YYYY-MM-DD".
+
+#### Metadata Object Definition
+
+##### Main Metadata Object
+
+The metadata object is made up of two main properties:
+
+| Identifier          | Required | Type   | Definition                                                                                                                                                                                               |
+|:--------------------|----------|--------|:---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "last-updated-date" | yes      | String | This date indicates the last time that the metadata object was updated. This is used by the applications to find out whether on not something is updated and new data must be downloaded. This must be written in "YYYY-MM-DD" format. |
+| "collections"       | yes      | Array  | This is the array containing all the shipped collections. This must exist; if this is empty, no wallpapers will show up.                                                                                 |
+
+##### Collections Object
+
+The collections object is an array of collections. At the very least, one
+collection must be present, which is the default "classicFirefox" collection. If
+this array is not populated, then no wallpaper options will be shown to the user
+when inspecting the wallpaper settings screen (or the wallpaper onboarding experience)
+
+
+| Name                 | Required | Type       | Description                                                                                                                                                                                                                                            |
+|:---------------------|:---------|:-----------|:-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "id"                 | yes      | String     | A string serving as a unique identifier for the collection.                                                                                                                                                                                            |
+| "learn-more-url"     | no       | String     | The url that the collection is associated with. This is the URL that the user wil be taken to when they tap the "Learn More" button in the UI. A `null` value means that the "Learn More" button will not be dispalyed in the wallpaper settings page. |
+| "available-locales"  | no       | Array      | An array of string locale IDs where the collection is available. These take the form of standard locale formats (eg. "en-US", or "pt-BR"). A `null` value in this field indicates that the collection is available for all locales.                    |
+| "availability-range" | no       | Dictionary | A dictionary outlining the availability range. See below for more information.                                                                                                                                                                         |
+| "wallpapers"         | yes      | Array      | An array of wallpaper objects. For more information, see below.                                                                                                                                                                                        |
+| "heading"            | no       | String     | A custom title for a special wallpaper collection. A `null` value means that the default heading will be used.                                                                                                                                         |
+| "description"        | no       | String     | A custom description for a special wallpaper collection. A `null` value means that the default heading will be used                                                                                                                                    |
+| "heading"            | no       | String     | A custom title for a special wallpaper collection. A `null` value means that the default heading will be used.                                                                                                                                         |
+| "description"        | no | String               | A custom description for a special wallpaper collection. A `null` value means that the default description will be used.         |
+
+###### "availability-range"
+
+| Name    | Required | Type   | Description                                                                                                                                                                                                                                                                                                 |
+|:--------|:---------|:-------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "start" | no       | String | The date on which the wallpaper collection is available. Data for the collection may be downloaded before, but the user will not see the collection before the given date. A `null` value means the collection is available immediately upon downloading the metadata. This must take the form "YYYY-MM-DD" |
+| "end"   | no       | String | A date after which the collection is no longer available. A `null` value means the collection is available forever (or until removed from the metadata object). This must take the form "YYYY-MM-DD"                                                                                                        |
+
+##### Wallpaper
+
+| Name              | Required | Type   | Description                                                                                                                                                                                                                   |
+|:------------------|:---------|:-------|:------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| "id"              | yes      | String | A unique identifier to serve as the name of the wallpaper. This must be the same as the filenames in the assets folders. Failure to name the files or the identifier the same will result in a failure to download the files. |
+| "text-color"      | yes      | String | A string represetation of a hex code for a color (ex "ADD8E6"). This colour will be used on the homepage for accessibility puposes.                                                                                           |
+| "card-color"      | no       | String | A string represenattion of a hex code for a color (ex "ADD8E6"). This color will be used on the hmpeage if no blurring is possible on the various homepage elements.                                                          |
+| "logo-text-color" | no       | String | A string represenattion of a hex code for a color (ex "ADD8E6"). This color will be used on the homepage's text logo.                                                                                                                                                                                                                              |
+
+
+## Example JSON
+
 ```
-
-### Bundled Resources
-
-All bundled wallpapers must include, as part of the image asset, four files with the following naming schema and characteristics:
-
-1. `example` - the portrait iPhone wallpaper (no suffix)
-2. `example_ls` - the landscape iPhone wallpaper (`_ls` suffix)
-3. `example_pad` - the portrait iPad wallpaper (`_pad` suffix)
-4. `example_pad_ls` - the landscape iPad wallpaper (`_pad_ls` suffix)
-
-# Components of Wallpaper Feature
-
-- `Wallpaper`
-    - Base wallpaper class that has information such as wallpaper name, type, locale availability, and ship/expiration dates
-    - Does not include images as the requirement for the feature was to be able to store images separately
-- `WallpaperCollections`
-    - A collection of wallpapers defining the wallpaper names, type, locale availability, and ship/expration dates
-    - When creating wallpapers, collections are the main interface used, rather than individual wallpapers
-- `WallpaperManager` 
-    - Responsible for delegating storage, maintenance of selected wallpapers, and verification of resources
-- `WallpaperDataManager` 
-    - Responsible for managing the available wallpapers objects, given locale/date/resource availability, for collections
-- `WallpaperResourceManager` 
-    - Responsible for managing resources for available wallpapers
-    - Removes wallpapers saved to disk based on expiry date/local restrictions
-- `WallpaperFilePathProtocol`
-    - Allows you to get a file path to a specified key under the `wallpapers` folder of the application's documents directory
-    - Path is: `.../wallpapers/key-as-folder/key-as-file`
-- `WallpaperStorageUtility`
-    - Responsible for storing, retrieving, and deleting images to the documents directory.
-- `WallpaperNetworkUtility`
-    - Responsible for fetching images over the network, if the application doesn't already have those resources, given a specified url
-    - At the time of this writing, the user cannot change the URL
+{
+    "last-updated-date": "2022-01-01",
+    "collections": [
+        {
+            "id": "classic-firefox",
+            "learn-more-url": null,
+            "available-locales": null,
+            "availability-range": null,
+            "wallpapers": [
+                {
+                    "id": "wallpaperName",
+                    "text-color": "0xADD8E6",
+                }
+            ],
+            "heading": null,
+            "description": null,
+        },
+        {
+            "id": "autumnSunsets",
+            "learn-more-url": "https://www.mozilla.com",
+            "available-locales": ["en-US", "es-US", "en-CA", "fr-CA"],
+            "availability-range": {
+                "start": "2022-06-27",
+                "end": "2022-09-30"
+            },
+            "wallpapers": [
+                {
+                    "id": "another-wallpaper-name",
+                    "text-color": "0xADD8E6",
+                }
+            ],
+            "heading": "Autumn - A Story in Orange",
+            "description": "The best sunsets you'll find in the autumn.",
+        }
+    ]
+}
+```
