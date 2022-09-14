@@ -66,4 +66,3 @@ Part of our team rituals is the reviewing of our crash logs in our weekly iOS en
 ## Archived Documents
 - [Activity Stream Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Activity-Stream-Telemetry)
 - [Dev Environment Setup **PRE SPM**](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-Environment-Setup)
-- [Developing with Carthage](https://github.com/mozilla-mobile/firefox-ios/wiki/Developing-with-local-Carthage-dependency)
