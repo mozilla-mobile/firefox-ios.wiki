@@ -22,7 +22,7 @@ Release workflow is very similar to how Nightly works except there are minor cha
 Release branches are cut from `main` when we enter soft code freeze mode.
 
 ### Steps:
-- Make a release branch (vXX.x) 
+- Make a release branch (release/vXX.x) 
 
 - Update the release version number in the release branch and main using `sh update_version.sh XX.x YY.y` command where XX.x is older version and YY.y is newer version. This will update both plist and Bitrise.yml
 
@@ -30,4 +30,5 @@ Release branches are cut from `main` when we enter soft code freeze mode.
 
 - We no longer need to update what’s new section in info plist as that is now automatically fetched from the version number ([link](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)).
 
+- **Note**: For github releases, after a successful release make sure to tag the `release/vXX.x` branch as `vXX.x` in github releases
 <img width="1075" alt="Screen Shot 2021-11-02 at 2 49 01 PM" src="https://user-images.githubusercontent.com/8919439/139926686-d6262b76-b9d1-43fb-96dd-767b471160e5.png">
