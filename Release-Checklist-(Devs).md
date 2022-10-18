@@ -52,7 +52,7 @@ See security advisories [page](https://github.com/mozilla-mobile/firefox-ios/wik
 
 # Hard Freeze Tasks
 ## Overview
-Hard freeze is composed of the following steps. The engineering team is responsible of taking care of point 1, 2 and 3.
+Hard freeze is composed of the following steps. The engineering team is responsible of taking care of point 1, 2, 3 and 9.
 1. Fix Release Blockers raised by the QA team
     - Uplift fixes on the release branch
     - Update PI request to inform QA of new build. Include the bugfixes tasks and build number in the PI request.
@@ -63,6 +63,7 @@ Hard freeze is composed of the following steps. The engineering team is responsi
 6. Copy translations from SUMO what's new for a given version, into the Release Description.
 7. Submit build to Apple
 8. Release with 7-day rollout
+9. Monitor crash rate through Xcode and Sentry
 
 ### Fix Release Blockers raised by the QA team
 As QA regression tests, they'll open Github issues. It's good to keep an eye there instead of waiting for issues to be communicated in the PI request. Watch for new issues and ask Product which could be release blockers. 
