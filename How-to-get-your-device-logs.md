@@ -6,6 +6,7 @@
 * Sort by processes to find Firefox related logs.
 
 # Through Firefox settings
+Access logs via XCode container method
 * Launch Firefox.
 * Open Settings.
 * Scroll down to `Version` and tap it several times.
