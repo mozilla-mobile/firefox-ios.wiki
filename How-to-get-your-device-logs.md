@@ -1,12 +1,19 @@
-# Through Xcode
+# Get crash logs from Xcode
 * Have your phone connected to Xcode.
 * Open the devices and simulator window under XCode menu `Window -> Devices and Simulator`.
 * Select your device in the side bar list.
 * Click on `View Device Logs`.
 * Sort by processes to find Firefox related logs.
 
-# Through Firefox settings
-Access logs via XCode container method
+# Through Firefox Settings
+## Access logs via Files App on iOS Device
+* Launch Firefox.
+* Open Settings.
+* Scroll down to `Version` and tap it several times.
+* Scroll down and hit "Debug: copy log files to app container". This triggers the logs to be saved into the Documents folder.
+* Open the Files App on your iOS device and navigate to Fennec > Logs. You can see the different logs files here, which you can export using the share menu from Apple. 
+
+## Access logs via XCode container method
 * Launch Firefox.
 * Open Settings.
 * Scroll down to `Version` and tap it several times.
@@ -20,6 +27,7 @@ Access logs via XCode container method
 * Locate the .xcappdata file you just saved and right-click on it to "Show Package Contents".
 * Navigate to `AppData/Documents/Logs`, you have all the devices logs there.
 
+## Logs format
 Note that logs are currently separated in three categories: 
 - Sync to record what's happening with Sync, Accounts, Providers, Storage, and Profiles
 - Browser to record what's happening in the front-end and the browser
