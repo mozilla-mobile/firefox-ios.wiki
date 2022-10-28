@@ -48,7 +48,6 @@ The documentation found here is best thought of as an informative mental map of 
 As our application matures, we are moving towards standardizing how some code is written. Part of this is using protocols for certain common actions. These are the general protocols you should be aware of.
 
 - [Notifiable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotifableProtocol)
-- [NotificationThemable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotificationThemable)
 - [ReusableCell](https://github.com/mozilla-mobile/firefox-ios/wiki/ReusableCell)
 
 ### Localization
