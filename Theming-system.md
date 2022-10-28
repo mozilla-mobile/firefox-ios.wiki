@@ -13,12 +13,12 @@ From a developer perspective, theming is applied with view controllers. View con
 4. Use `applyTheme(theme:)` to setup any labels, buttons, background view, spinners, borders, shadows colors. 
 
 ### Don't
-- Add tokens for new colors in the Theme protocol if it's not in the [iOS mobile theme](https://www.figma.com/file/pEyGeE4KV5ytYHeXMfLcEr/Mobile-Styles?node-id=1594%3A15808).
+- Don't add tokens for new colors in the Theme protocol if it's not in the [iOS mobile theme](https://www.figma.com/file/pEyGeE4KV5ytYHeXMfLcEr/Mobile-Styles?node-id=1594%3A15808).
 - Don't use Firefox colors directly in code (aka, no FXColors.aColor should ever be referenced directly. Colors needs to be themed). 
 
 ### Do
-- Ask designers if a color in a design you need to implement is not in the mobile theme.
-- Use .clear color directly in code.
+- Do ask designers if a color in a design you need to implement is not in the mobile theme.
+- Do use .clear color directly in code, this color isn't themed.
 
 ## Migrating from legacy theming to the new theming system
 - Remove any conformance to `NotificationThemeable`
