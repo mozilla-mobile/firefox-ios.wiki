@@ -19,6 +19,7 @@ From a developer perspective, theming is applied with view controllers. View con
 ### Do
 - Do ask designers if a color in a design you need to implement is not in the mobile theme.
 - Do use .clear color directly in code, this color isn't themed.
+- For any image that requires theming, use `ThemeType` `getThemedImageName(name:)` method. Your image might need renaming to follow convention of adding `_dark` into the name of a dark themed image. Please use [ImageIdentifiers](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60#imageidentifiers) for image name.
 
 ## Migrating from legacy theming to the new theming system
 - Remove any conformance to `NotificationThemeable`
