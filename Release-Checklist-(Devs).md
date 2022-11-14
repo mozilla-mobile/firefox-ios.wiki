@@ -35,7 +35,7 @@ Both the above won't prevent you from completing the soft freeze checklist. Just
 7. Notify the team to aim new PRs at the updated fix version. Send that communication out in a channel with Engineering, QA, Product & Design.
 
 ### Optional on Soft freeze day steps
-The following tasks don't necessarily have to be done on soft freeze day, but needs to happen before hard freeze day.
+The following tasks don't necessarily have to be done on soft freeze day, but doing them sooner is better.
 1. Create a PI request (Product integrity request): 
     - Make sure PI request has due date (can be found in the iOS team calendar)
     - Make sure PI request has soft freeze/hard freeze/release date (can be found in the iOS team calendar)
