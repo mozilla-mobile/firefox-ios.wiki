@@ -18,7 +18,7 @@ A soft freeze means you'll be taking a snapshot of the current `main`, and prepa
 Both the above won't prevent you from completing the soft freeze checklist. Just make sure to cherry pick the necessary commits and follow up on when a new beta becomes available. Typically, with each cherry pick onto the release candidate, a new build will be pushed to TestFlight by Bitrise. Make sure to update the PI request with the build number and explain what the new build contains so QA knows what to expect with that new build.
 
 ### Soft freeze steps
-1. Create version branch with the new release branch name (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1)
+1. Create version branch with the new release branch name (ie. `release/v35.0` for version 35.0, and `release/v35.1` for version 35.1)
 2. Create a PR on the `main` branch to bump Bitrise version and info.plist:
     - Update `push_branch` version for the `SPM_Deploy_Prod_Beta` workflow in the trigger_map section (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1).
     - Update the `BITRISE_RELEASE_VERSION` version in `bitrise.yml` file to match the version you would like to push to testflight.
