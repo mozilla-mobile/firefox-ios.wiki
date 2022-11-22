@@ -16,12 +16,7 @@ String export happens by adding new strings into the Firefox for iOS [strings fi
 Steps to add strings to the strings.swift file:
 1. Add the version of your new strings in `StringLastUpdatedAppVersion` if it doesn't exist yet.
 2. Add the new strings in the related `struct`. If there's no `struct` for a string, create one related to the feature or section this string will be under.
-3. Each string is defined with a `MZLocalizedString`.
-    - The key should be unique and composed of a relevant name, ended with the version the string was included in. Example: `"FirefoxHomepage.Pocket.Sponsored.v103"` is a string that lives under the homepage for the sponsored content in the pocket section, added in v103. The name is clear and explicit.
-    - The `tableName` defines the name of the table containing the localized string. This specifically need to be defined for any strings that is part of the messaging framework, but since any string can be part of messaging in the future all strings should have a tablename.
-    - The value is always the text that needs to be localized.
-    - The comment is an explanation aimed towards people that will translate the string value. Make sure it follow [l10n guidelines](https://mozilla-l10n.github.io/documentation/localization/dev_best_practices.html#add-localization-notes).
-    - The lastUpdated keeps track of which version the string was added in.
+3. How to define a localized string can be found [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60).
 4. Once all strings are added, open a PR on Firefox for iOS.
 5. Once merged, the new strings will be exported automatically to the firefox l10n repository through the automated Github action. In case the export needs to be triggered sooner, ping Delphine so the export Github action can be triggered.
 
