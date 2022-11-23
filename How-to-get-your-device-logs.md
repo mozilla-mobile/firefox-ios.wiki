@@ -11,7 +11,7 @@
 * Open Settings.
 * Scroll down to `Version` and tap it several times.
 * Scroll down and hit "Debug: copy log files to app container". This triggers the logs to be saved into the Documents folder.
-* Open the Files App on your iOS device and navigate to "On my iPhone" > Fennec > Logs. You can see the different logs files here, which you can export using the share menu from Apple. 
+* Open the Files App on your iOS device and navigate to "Browse > On my iPhone" > Fennec > Logs. You can see the different logs files here, which you can export using the share menu from Apple. 
 
 ## Access logs via XCode container method
 * Launch Firefox on a real device.
