@@ -21,7 +21,7 @@ https://sentry-fm.prod.mozaws.net/mozilla/firefox-ios-nightly-9000/
 Release workflow is very similar to how Nightly works except there are minor changes. 
 Release branches are cut from `main` when we enter soft code freeze mode.
 
-**Uplift Flow**: Folks will cherry-pick their own commits and get confirmation from the Product Manager (Daniela) before adding a particular commit past Soft / Hard code freeze 
+**Uplift Flow**: Folks will cherry-pick their own commits and get confirmation from the Product Manager before adding a particular commit past Soft / Hard code freeze 
 
 
 ### Steps:
