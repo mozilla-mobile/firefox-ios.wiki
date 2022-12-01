@@ -1,6 +1,8 @@
 # Overview
 
-- The best and most direct way to communicate with the team is by opening up an issue in the repo.
+- The best and most direct way to communicate with the team is right here in the repo:
+  - Open a discussion if you have a question or something you wish to discuss
+  - Open an issue if you found a bug, or have a feature request
 - The second best way is to engage on [Matrix](https://matrix.to/#/#fx-ios:mozilla.org)
 
 ## Communication guidelines
