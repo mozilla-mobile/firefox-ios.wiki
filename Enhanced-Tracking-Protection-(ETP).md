@@ -1,4 +1,5 @@
 # Enhanced Tracking Protection (ETP)
+(Note: will be filled with https://mozilla-hub.atlassian.net/browse/FXIOS-5318)
 
 ## What is ETP?
 
