@@ -1,4 +1,3 @@
-# How does Top Sites (Shortcuts) works?
 Top sites are sites that appears at the top of the homepage. They are mostly used as shortcuts for users to quickly access there favourite tiles, or show their most access sites.
 
 ## Top sites tiles type
