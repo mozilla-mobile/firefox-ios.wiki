@@ -27,6 +27,7 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
 
 ### Build & Release Pipeline
+- [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs))
 - [Bitrise overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-General-Info) 📆❓
 - [Fx-iOS Nightly & Release Setup](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS---Release---Nightly-CI-Workflow)
 
