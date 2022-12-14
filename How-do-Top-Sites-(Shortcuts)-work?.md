@@ -41,4 +41,4 @@ When first installing the application, we have default tiles called `SuggestedSi
 private func getFrecencyQuery(limit: Int, params: FrecencyQueryParams) -> (String, Args?) {
 ```
 
-For more information here, please see the [Frecency Algorithm documentation](https://docs.google.com/document/d/10LRRXVGWWWcjEZIZ2YlEmuKkQqh2RaTclStFHNnPqQ8/edit)
+For more information on what this query returns, please see the [Frecency Algorithm documentation](https://docs.google.com/document/d/10LRRXVGWWWcjEZIZ2YlEmuKkQqh2RaTclStFHNnPqQ8/edit)
