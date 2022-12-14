@@ -36,7 +36,9 @@ We make sure no sponsored tiles click information appears in the following secti
 This filtering is done through a search parameter, as defined in the `SponsoredContentFilterUtility`. 
 
 #### Frecency tiles
-When first installing the application, we have default tiles called `SuggestedSite` that are set depending on the user's locale. Once a user start navigating, the rest of the tiles spaces will get populated with every visit to a new website. Each time a user visit a website, the visit gets recorded in the `SQLHistory` database. If a site was already visited, the date of it's last visit will be updated. When we fetch the frecency data from the `SQLHistory` database, we order it by `TODO: Algorithm is defined in SQLHistory under:`
+When first installing the application, we have default tiles called `SuggestedSite` that are set depending on the user's locale. Once a user start navigating, the rest of the tiles spaces will get populated with every visit to a new website. Each time a user visit a website, the visit gets recorded in the `SQLHistory` database. If a site was already visited, the date of it's last visit will be updated. When we fetch the frecency data from the `SQLHistory` database,
 ```
 private func getFrecencyQuery(limit: Int, params: FrecencyQueryParams) -> (String, Args?) {
 ```
+
+For more information here, please see the [Frecency Algorithm documentation](https://docs.google.com/document/d/10LRRXVGWWWcjEZIZ2YlEmuKkQqh2RaTclStFHNnPqQ8/edit)
