@@ -2,6 +2,7 @@
 There's different type of logs we can get from our application. If you encounter a crash, you can get your hands on crash reports which are useful to get the stack trace that caused the said crash. This is normally the most useful way to debug a crash. If you have no crashes and experience another type of issue (for example a performance issue) it would be useful to get the Firefox logs which are more generic. Firefox logs can help pinpoint certain issues although without certainty. So if you have a crash you can send both type of logs if you want, but if you have no crash the Firefox logs are the best we can get.
 
 ## Crash logs
+There's two ways of getting crash logs. The first one you only need your phone and the second you need Xcode.
 ### Get crash logs from iOS settings analytics
 * Open the iOS Settings
 * Navigate to Privacy & Security > Analytics & Improvements > Analytics Data
@@ -17,6 +18,7 @@ There's different type of logs we can get from our application. If you encounter
 * Sort by processes to find Firefox related logs.
 
 ## Firefox logs
+There's two ways of getting Firefox logs. The first one you only need your phone and the second you need Xcode.
 ### Access Firefox logs via Files App on iOS Device
 * Launch Firefox on a real device.
 * Open Settings.
