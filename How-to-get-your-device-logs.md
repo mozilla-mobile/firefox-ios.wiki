@@ -1,20 +1,20 @@
 # Device logs
-There's different type of logs we can get from our application. If you encounter a crash, you can get your ends on crash reports which are useful to get the stack trace that caused the said crash. If you have no crashes and experience another type of issue it would be useful to get the Firefox logs which are more generic. Firefox logs can help pinpoint certain issues although without certainty. So if you have a crash you can send both type of logs, but if you have no crash the Firefox logs are the best we can get.
+There's different type of logs we can get from our application. If you encounter a crash, you can get your hands on crash reports which are useful to get the stack trace that caused the said crash. This is normally the most useful way to debug a crash. If you have no crashes and experience another type of issue (for example a performance issue) it would be useful to get the Firefox logs which are more generic. Firefox logs can help pinpoint certain issues although without certainty. So if you have a crash you can send both type of logs if you want, but if you have no crash the Firefox logs are the best we can get.
 
 ## Crash logs
-### Get crash logs from Xcode
-* Have your physical phone connected to Xcode.
-* Open the devices and simulator window under XCode menu `Window -> Devices and Simulator`.
-* Select your device in the side bar list.
-* Click on `View Device Logs`.
-* Sort by processes to find Firefox related logs.
-
 ### Get crash logs from iOS settings analytics
 * Open the iOS Settings
 * Navigate to Privacy & Security > Analytics & Improvements > Analytics Data
 * Use the search function and tap in the application name (i.e. `Firefox`)
 * Select the desired log
 * You can share by clicking the share button at the top of the opened log
+
+### Get crash logs from Xcode
+* Have your physical phone connected to Xcode.
+* Open the devices and simulator window under XCode menu `Window -> Devices and Simulator`.
+* Select your device in the side bar list.
+* Click on `View Device Logs`.
+* Sort by processes to find Firefox related logs.
 
 ## Firefox logs
 ### Access Firefox logs via Files App on iOS Device
