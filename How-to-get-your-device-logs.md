@@ -6,7 +6,7 @@ There's two ways of getting crash logs. The first one you only need your phone a
 ### Get crash logs from iOS settings analytics
 * Open the iOS Settings
 * Navigate to Privacy & Security > Analytics & Improvements > Analytics Data
-* Use the search function and tap in the application name (i.e. `Firefox`)
+* Use the search function and tap in the name (i.e. in our case it's `Client`)
 * Select the desired log
 * You can share by clicking the share button at the top of the opened log
 
