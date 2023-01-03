@@ -42,7 +42,7 @@ The documentation found here is best thought of as an informative mental map of 
 - [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
 - [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
 - [Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
-- [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-does-Top-Sites-(Shortcuts)-works%3F)
+- [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
 - [Theming](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
