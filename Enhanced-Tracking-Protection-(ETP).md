@@ -15,16 +15,64 @@ From there, you can open the `Protection Settings` where you can select either t
 
 Standard mode is what is selected by default. The difference between the two is mostly that we third-party block cookies in standard mode for social, advertisers and analytics trackers but we block all for those same trackers in strict mode. In both protection level we block all cryptominers and fingerprinters. This will be explained more in debt later.
 
-## Where do we use it in code
-
 ## How do we generate those files
+Here’s how the process currently works to get the block lists generated so Webkit knows what to block. Remember, when you first setup the Firefox for iOS repository, you must run the `sh bootstrap.sh` script. This script also starts the content blocking generation through the [`content_blocker_update.sh`](https://github.com/mozilla-mobile/firefox-ios/blob/main/content_blocker_update.sh) script.
 
-### Where do we get the raw files from (shavar files)
+Note that the script is as of January 4th 2023 in an intermediary state since we're in the process of automating the file generation. As of now we clone the (Shavar repository)[https://github.com/mozilla-services/shavar-prod-lists] on a specific hash to get the version 107 files. This will later be automated for us so the files are automatically updated by a GitHub action generated PR. The GitHub action will get the right files from the (Shavar creation repository)[https://github.com/mozilla-services/shavar-list-creation]. The only thing that matters for the sake of this wiki page is that we get the Shavar files a certain way. Once we have the files, we launch [the content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) that will generate the WebKit format tracker files for us.
 
-### What is input/output
+### What the script takes as input and outputs
+[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) takes as an input the following Shavar files:
+- ads-track-digest256.json
+- analytics-track-digest256.json
+- base-cryptomining-track-digest256.json
+- base-fingerprinting-track-digest256.json
+- content-track-digest256.json
+- social-track-digest256.json
+- disconnect-entitylist.json
 
-#### What is unless domain, trigger and action
-#### block vs block-all (strict/standard/how are they used in each files) 
-#### Load type third party only
+And currently outputs the following files:
+- disconnect-block-advertising.json
+- disconnect-block-analytics.json
+- disconnect-block-cookies-advertising.json
+- disconnect-block-cookies-analytics.json
+- disconnect-block-cookies-content.json
+- disconnect-block-cookies-social.json
+- disconnect-block-cryptomining.json
+- disconnect-block-fingerprinting.json
+- disconnect-block-social.json
+
+### WebKit format
+Before moving further, you should get familiar with the [content blocking documentation](https://developer.apple.com/documentation/safariservices/creating_a_content_blocker) from WebKit. You can focus on what are the triggers and actions of content blockers (we don't particularly care about creating an extension in our case). 
+
+#### Triggers used in our case
+We always specify `load-type` and specify `unless-domain` in most tracker cases. To understand what this does, here's an example:
+```
+{"action":{"type":"block-cookies"},"trigger":{"url-filter":"^https?://([^/]+\\.)?adnetik\\.com","load-type":["third-party"],"unless-domain":["*wtp101.com"]}},
+```
+In this case, we will block cookies for the `wtp101.com` third-party resource unless we're on the `adnetik.com` website. 
+
+#### Actions used in our case
+We either `block` or `block-cookies` depending on the tracker category and if we're in standard or strict protection level. The names of the generated files indicate what is the action used in that specific file. Here's how we use them in standard and strict mode.
+| File   |      Mode      |
+|----------|:-------------:|
+| disconnect-block-advertising.json         | Strict |
+| disconnect-block-analytics.json           | Strict | 
+| disconnect-block-cookies-advertising.json | Standard |
+| disconnect-block-cookies-analytics.json   | Standard |
+| disconnect-block-cookies-content.json     | Not used |
+| disconnect-block-cookies-social.json      | Standard |
+| disconnect-block-cryptomining.json        | Standard & Strict |
+| disconnect-block-fingerprinting.json      | Standard & Strict |
+| disconnect-block-social.json              | Strict |
+
+The `disconnect-block-cookies-content.json` list is unused in the app itself, as in the past it was found to be too aggressive. It is still generated since Focus will use it. If Focus stops using it then we could stop generating that file.
+
+### Shavar files explanation
+#### Entity/resource
+#### Entity list, trackers lists
+
+### Content blocker script
+#### Overview of the steps
 #### How do we take entity list to generate unless domain
-#### Why we don't have content blocking
+
+## Where do we use the files in code
