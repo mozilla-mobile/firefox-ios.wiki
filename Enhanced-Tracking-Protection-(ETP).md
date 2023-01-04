@@ -76,3 +76,6 @@ The `disconnect-block-cookies-content.json` list is unused in the app itself, as
 #### How do we take entity list to generate unless domain
 
 ## Where do we use the files in code
+
+## Whitelisting (safelisting)
+## Tracking Protection Stats
