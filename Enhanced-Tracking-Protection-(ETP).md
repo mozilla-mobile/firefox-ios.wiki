@@ -80,7 +80,11 @@ In other words, each resources owned by this company should be whitelisted when 
 2. The parser ingest and prepare the entity list so we can whitelist (or create `unless-domain`) properly for each trackers in the different file categories.
 3. It generates the block lists and block cookies lists using the different Shavar files.
 
-## Where do we use the files in code
+### Where do we use the files in code
+The content blocker WebKit files is input into WebKit using the [ContentBlocker class](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/src/ContentBlocker.swift).
 
-## Whitelisting (safelisting)
-## Tracking Protection Stats
+### Whitelisting/Safelisting
+Users can manually [whitelist](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/src/ContentBlocker%2BSafelist.swift) certain website by setting tracking protection to off. A white dot then appears on the lock in the URL bar. Each time the tab URL changes after web content is loaded on the page, we notify the content blocker so its status can be correctly shown beside the URL bar (with the lock icon). 
+
+### Tracking Protection Stats
+The [stats](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/src/TrackingProtectionPageStats.swift) are used to determine the tracking protection status. 
