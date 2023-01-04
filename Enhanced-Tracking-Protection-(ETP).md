@@ -49,7 +49,7 @@ We always specify `load-type` and specify `unless-domain` in most tracker cases.
 ```
 {"action":{"type":"block-cookies"},"trigger":{"url-filter":"^https?://([^/]+\\.)?adnetik\\.com","load-type":["third-party"],"unless-domain":["*wtp101.com"]}},
 ```
-In this case, we will block cookies for the `wtp101.com` third-party resource unless we're on the `adnetik.com` website. 
+In this case, we will block cookies for the `wtp101.com` third-party resource unless we're on the `adnetik.com` website. In other words, `unless-domain` is a way of whitelisting certain resources when navigating on a specific domain.
 
 #### Actions used in our case
 We either `block` or `block-cookies` depending on the tracker category and if we're in standard or strict protection level. The names of the generated files indicate what is the action used in that specific file. Here's how we use them in standard and strict mode.
@@ -67,13 +67,18 @@ We either `block` or `block-cookies` depending on the tracker category and if we
 
 The `disconnect-block-cookies-content.json` list is unused in the app itself, as in the past it was found to be too aggressive. It is still generated since Focus will use it. If Focus stops using it then we could stop generating that file.
 
-### Shavar files explanation
-#### Entity/resource
-#### Entity list, trackers lists
+### Shavar files
+The different files represents the different tracker categories blocked by the application. For example, the `social-track-digest256.json` is a list of the different social trackers. The one file that is formatted differently is the `disconnect-entitylist.json`. The [entity list](https://github.com/mozilla-services/shavar-prod-lists/blob/master/disconnect-entitylist.json) represents a list of the different entities we are interested in for content blocking. Each entity (you can probably refer to this as company), has different resources and properties. The [documentation](https://github.com/mozilla-services/shavar-prod-lists#disconnect-entitylistjson) on the Shavar repository mentions this about properties and resources:
+
+> The Entity list is used to allow third-party subresources that are wholly owned by the same company that owns the top-level website that the user is visiting. For example, if abcd.com owns efgh.com and efgh.com is on the blocklist, it will not be blocked on abcd.com. Instead, efgh.com will be treated as first party on abcd.com, since the same company owns both. But since efgh.com is on the blocklist it will be blocked on other third-party domains that are not all owned by the same parent company. 
+
+In other words, each resources owned by this company should be whitelisted when visiting this entity properties.
 
 ### Content blocker script
-#### Overview of the steps
-#### How do we take entity list to generate unless domain
+[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) has a few steps to be able to generate the file:
+1. The file manager first make sure the output folder is created
+2. The parser ingest and prepare the entity list so we can whitelist (or create `unless-domain`) properly for each trackers in the different file categories.
+3. It generates the block lists and block cookies lists using the different Shavar files.
 
 ## Where do we use the files in code
 
