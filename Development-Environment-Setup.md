@@ -2,7 +2,7 @@ This document describes how to setup a development environment for Firefox iOS t
 
 ## Requirements
 
- * An Intel Mac with the latest macOS 10.5 or 11.3. **Important Firefox iOS does _not_ build on an M1 Mac yet.**
+ * An Intel or M1 Mac with the latest macOS 12 or 13.
  * A `@mozilla.com` Apple ID that has been added to Mozilla's Developer Account with the _Developer_ role and access to _Firefox iOS_.
  * An iOS device that has been registered in the Mozilla Developer Account. (TODO Is this a manual process or will _Automatic Code Signing_ actually take care of this?)
 
@@ -10,13 +10,13 @@ If you do not have a Developer account, work with your contact to set that up. Y
 
 ## Steps
 
-### 1. Install Xcode 12.4
+### 1. Install Xcode 14.1
 
-The exact version matters here. You cannot build _Firefox for iOS_ with an older or newer Xcode release. It must be 12.4 (as of April 30th, 2021).
+The exact version matters here. You cannot build _Firefox for iOS_ with an older or newer Xcode release.
 
-Xcode 12.4 can be downloaded from [developer.apple.com/download/more](https://developer.apple.com/download/more/)
+Xcode can be downloaded from [developer.apple.com/download/more](https://developer.apple.com/download/more/)
 
-After installing Xcode 12.4, go to Settings/Account and add your `@mozilla.com` Apple ID. In the list of Teams & Roles you should see that you are now part of _Mozilla Corporation_ with the _Developer_ role. If you do not see this, reach out to your engineering manager to get that setup.
+After installing Xcode, go to Settings/Account and add your `@mozilla.com` Apple ID. In the list of Teams & Roles you should see that you are now part of _Mozilla Corporation_ with the _Developer_ role. If you do not see this, reach out to your engineering manager to get that setup.
 
 There is no need to install the command line tools as these are embedded in Xcode and can be activated with:
 
@@ -57,14 +57,7 @@ Before running on a device, run the app in the simulator. If this works you are 
 
 At this point you should be able to select your iOS device and run the app on it.
 
---
 
-## Deprecated
-
-The following two steps have been deprecated, but are being kept for posterity.
-### 6. Update the entitlements
-
-Firefox for iOS uses a special entitlement, `com.apple.developer.web-browser`, that allows it to become a default browser. Unfortunately this entitlement is not available during development. This means it needs to be removed from the [Client/Entitlements/FennecApplication.entitlements](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Entitlements/FennecApplication.entitlements) file.
 
 In the plist editor that Xcode shows, just select the line that has this entitlement and hit the delete/backspace key. Save the file.
 
