@@ -51,4 +51,8 @@ This will build all the dependencies - it will take a while depending on what Ma
 
 ### 5. Run the app in the simulator
 
-Before running on a device, run the app in the simulator. If this works you are 75% there and know that your development environment is setup correctly, except for a few extra steps needed to run on a device. Run the _Fennec_ target on any simulator.
+Before running on a device, run the app in the simulator. If this works you are normally there and know that your development environment is setup correctly. Run the _Fennec_ target on any simulator.
+
+### 6. Run the app on a device
+
+You should be able to run on a real device by connecting your phone to your Mac.
