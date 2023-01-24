@@ -10,9 +10,9 @@ If you do not have a Developer account, work with your contact to set that up. Y
 
 ## Steps
 
-### 1. Install Xcode 14.1
+### 1. Install Xcode
 
-The exact version matters here. You cannot build _Firefox for iOS_ with an older or newer Xcode release.
+The exact version matters here, please get the one as described in our [readme](https://github.com/mozilla-mobile/firefox-ios#this-branch-main). You cannot build _Firefox for iOS_ with an older or newer Xcode release.
 
 Xcode can be downloaded from [developer.apple.com/download/more](https://developer.apple.com/download/more/)
 
@@ -24,30 +24,14 @@ There is no need to install the command line tools as these are embedded in Xcod
 sudo xcode-select -s /Applications/Xcode.app
 ```
 
-### 2. Install Brew and required dependencies.
-
-Follow the instructions on [brew.sh](https://brew.sh/) to install HomeBrew and then install the following programs:
-
-```
-brew update
-brew install carthage node python3
-pip3 install virtualenv
-```
-
-### 3. Clone the project
+### 2. Clone the project
 
 ```
 git clone git@github.com:mozilla-mobile/firefox-ios.git
 ```
 
-### 4. Bootstrap the project
-
-```
-cd firefox-ios
-sh ./bootstrap.sh
-```
-
-This will build all the dependencies - it will take a while depending on what Mac you have.
+### 3. Follow steps to build code
+Follow our [readme](https://github.com/mozilla-mobile/firefox-ios#building-the-code) to build the code.
 
 ### 5. Run the app in the simulator
 
