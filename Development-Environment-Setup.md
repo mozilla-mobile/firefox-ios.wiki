@@ -52,7 +52,3 @@ This will build all the dependencies - it will take a while depending on what Ma
 ### 5. Run the app in the simulator
 
 Before running on a device, run the app in the simulator. If this works you are 75% there and know that your development environment is setup correctly, except for a few extra steps needed to run on a device. Run the _Fennec_ target on any simulator.
-
-### 6. Build & Run on Device
-
-At this point you should be able to select your iOS device and run the app on it.
