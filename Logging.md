@@ -71,10 +71,12 @@ We’re currently using SwiftyBeaver as our base logger, so this section is heav
 ## Console
 By default the logs will appear in the Xcode console like the following. The heart color helps visualize the log level. The format is currently in this order:
 - Date with time
-- Log level
+- 💜 Log level
 - [Category]
 - Name of file
 - Message
+
+![Screen Shot 2023-01-27 at 6 05 06 PM](https://user-images.githubusercontent.com/11338480/215222496-7f9bde24-bff0-41c1-9f0d-d04568a41dd9.png)
 
 ## Document
 It’s possible to get the log file from the Files iOS application as described in the [wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-device-logs). Please follow the instructions to get “Firefox logs”. The new log file will be under the same Logs folder, but named “Firefox.log”.
@@ -82,6 +84,8 @@ It’s possible to get the log file from the Files iOS application as described 
 ## Filters
 It’s possible to have filters either in console or in file using SwiftyBeaver. For example, if you’re working on BVC and you want to only see logs related to that class you can add a filter in the [DefaultSwiftyBeaverBuilder](https://github.com/mozilla-mobile/firefox-ios/blob/ae93ca6bcc172a393b3aaef1bc6d133d58375681/BrowserKit/Sources/Logger/SwiftyBeaverWrapper.swift#L41-L52) like the following:
 
+```
 console.addFilter(Filters.Path.contains("BrowserViewController", minLevel: .info))
+```
 
 You can add filters on path, functions or messages. Please see more information on filters in the SwiftyBeaver [documentation](https://docs.swiftybeaver.com/article/21-filters).
