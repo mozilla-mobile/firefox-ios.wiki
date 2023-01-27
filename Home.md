@@ -6,7 +6,7 @@ Here you'll find documentation on a variety of topics pertaining to development 
 
 We are constantly striving to improve our documentation, but, like all development teams, have to balance that with getting stuff done. So some documentation you find here may be out of date. We try to mark what's out of date as so using the 📆❓ emoji, but, do check the date on a document to see how recently it's been updated, as that **may** indicate the status of the document. 
 
-Also, if something is not listed, feel free to request it by opening an issue and tagging it using the `eng:documentation` label. But please be aware that this may not get completed in a timely manner.
+Also, if something is not listed, feel free to request it by opening an issue and tagging it using the `eng:documentation` label.
 
 ## General
 
