@@ -69,7 +69,7 @@ As our application matures, we are moving towards standardizing how some code is
 
 Part of our team rituals is the reviewing of our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry for crash reporting.
 
-- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry) 📆❓
+- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry)
 
 ## Archived Documents
 - [Activity Stream Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Activity-Stream-Telemetry)
