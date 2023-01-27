@@ -1,4 +1,5 @@
 # Log levels
+Here is a description of possible log levels. This is to get the conversation started on what log levels we want in our code base for our new logger solution.
 
 ## Verbose
 The VERBOSE log level captures all the details about the behaviour of the application. It is mostly diagnostic and is more granular and finer than DEBUG log level. This log level is used in situations where you need to see what happened in your application or what happened in the third-party libraries used. You can use the VERBOSE log level to query parameters in the code or interpret the algorithm’s steps.
