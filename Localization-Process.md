@@ -22,7 +22,9 @@ Steps to add strings to the strings.swift file:
 
 ## Manual String import process
 ⚠️⚠️⚠️ 
+
 Shouldn't be done anymore, use Github actions instead. Keeping this documentation here for now in case it would be needed.
+
 ⚠️⚠️⚠️ 
 
 ### Requirements for manual string import
