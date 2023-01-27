@@ -21,7 +21,7 @@ Steps to add strings to the strings.swift file:
 5. Once merged, the new strings will be exported automatically to the firefox l10n repository through the automated Github action. In case the export needs to be triggered sooner, ping Delphine so the export Github action can be triggered.
 
 ## Manual String import process
-⚠️ Shouldn't be done anymore, use Github actions instead. Keeping this documentation here for now in case it would be needed. ⚠️
+⚠️⚠️⚠️ Shouldn't be done anymore, use Github actions instead. Keeping this documentation here for now in case it would be needed.
 
 ### Requirements for manual string import
 This following repos are the required to run the localization process.
