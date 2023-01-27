@@ -62,8 +62,8 @@ As our application matures, we are moving towards standardizing how some code is
 
 ### Logging
 - [Logging Strategy](https://github.com/mozilla-mobile/firefox-ios/wiki/Logging-Strategy)
-- [How to get your Browser DB off the device](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-browser-DB-off-the-device)
 - [How to get your device logs](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-device-logs)
+- [How to get your Browser database off the device](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-browser-DB-off-the-device)
 
 ### Crash Reporting
 
