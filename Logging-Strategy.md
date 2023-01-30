@@ -16,6 +16,9 @@ Excessive logging can cause performance issues, as it takes up valuable resource
 ## Logging levels
 Log levels are kept to a minimum to make sure they are relevant and useful. If your log isn't important enough to make it to this list, then it shouldn't be logged.
 
+### Debug level
+Less granular compared to the VERBOSE level, but it is more than you will need in everyday use. The DEBUG log level should be used for information that may be needed for diagnosing issues and troubleshooting or when running applications in the test environment for the purpose of making sure everything is running correctly.
+
 ### Info level
 INFO messages are like the normal behavior of applications. They state what happened. For example, if a particular service stopped or started or you added something to the database, or a view was shown or hidden. These entries are nothing to worry about during usual operations. The information logged using the INFO log is usually informative, and it does not necessarily require you to follow up on it.
 
