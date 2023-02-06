@@ -1,5 +1,5 @@
 # Goal
-Define the guidelines of logging in Firefox for iOS. Any logs added in the project should follow the outlined principles here. 
+Define the guidelines of logging in Firefox for iOS. Any logs added in the project should follow the outlined principles here. Logs should also be reviewed from time to time to ensure we log with the right level and avoid blind spots.
 
 # Motivation
 Logs have a natural tendency to become bloated and noisy overtime. As a developer, often we think it’s more useful to log something than not “just in case”. This makes logs hard to comprehend in the long run, which defeats the purpose of logging. If you can’t debug anything with your logs because they are too noisy, then it’s like not having logs at all. Having the right balance between too much and not enough is a fine line.
