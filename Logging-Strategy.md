@@ -36,9 +36,6 @@ The logging category can be used to define a component of our app. We have to de
 ### Homepage
 Homepage deserves its own category as it’s a core place of our application, renders often and has many moving pieces. Any logs related to its UI or data management can use this category.
 
-### Core
-Relates to more than one area (example Profile binds storage, sync, tabs together).
-
 ### Experiments
 Related to experiments, nimbus and the messaging framework.
 
@@ -49,16 +46,19 @@ Related to library UI and its data management throughout the app. This includes 
 Any time we debug an issue, it can be hard to know what happened if we have no sense of what the user’s interaction was with our application. Any views shown, or button clicks, can appear here. Be thorough in reviews in that area, since sensitive information can be leaked through those interactions. More on that in the next section.
 
 ### Setup
-Related to the setup of services on app launch. 
+Related to the setup of services on app launch and general setup of the app.
+
+### Storage
+Related to storage (keychain, SQL database, store of different types, etc).
 
 ### Sync
-Related to sync accounts and sync management.
+Related to sync accounts, sync management, application services.
 
 ### Tabs
 Related to the tabs UI, setup and management.
 
 ### Webview
-Webview scripts, webview delegate, webserver like GCDWebserver.
+Webview scripts, webview delegate, webserver like GCDWebserver, showing webview alerts, webview navigation.
 
 ## Logging sensitive data
 Whenever we’re logging, it’s tempting to collect as much information as possible to be able to solve problems further down the line. Logs can be sent to third-party tools like Sentry, and once sent it makes it much harder to retrieve and properly delete this user’s data if there was any problem with it. That being said, this is why any logs added should be thoroughly reviewed to ensure no sensitive data is contained in it. 
