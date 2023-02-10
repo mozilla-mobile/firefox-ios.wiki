@@ -62,4 +62,5 @@ Logs were separated in three categories:
 - Sync to record what's happening with Sync, Accounts, Providers, Storage, and Profiles called `Sync.log`
 - Browser to record what's happening in the front-end and the browser `Browser.log`
 - Keychain to record interactions with the keychain `Keychain.log`
+
 Each session created a new file, meaning there will be a lot of files in the Documents folder.
