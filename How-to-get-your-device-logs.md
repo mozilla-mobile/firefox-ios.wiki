@@ -36,14 +36,14 @@ There's two ways of getting Firefox logs. The first one you only need your phone
 * Launch Firefox on a real device.
 * Open Settings.
 * Scroll down to `Version` and tap it several times.
-* Scroll down and hit "Debug: copy log files to app container". This triggers the logs to be saved into the Documents folder.
+* Scroll down and hit `Debug: copy log files to app container`. This triggers the logs to be saved into the Documents folder.
 * Open the Files App on your iOS device and navigate to "Browse > On my iPhone" > Fennec > Logs. You can see the different logs files here, which you can export using the share menu from Apple. 
 
 ### Access Firefox logs via XCode container method
 * Launch Firefox on a real device.
 * Open Settings.
 * Scroll down to `Version` and tap it several times.
-* Scroll down and hit "Debug: copy log files to app container". This triggers the logs to be saved into the Documents folder.
+* Scroll down and hit `Debug: copy log files to app container`. This triggers the logs to be saved into the Documents folder.
 * Connect your device via USB.
 * Open Xcode.
 * Window > Devices. Choose your device.
