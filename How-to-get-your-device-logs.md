@@ -54,10 +54,12 @@ There's two ways of getting Firefox logs. The first one you only need your phone
 * Navigate to `AppData/Documents/Logs`, you have all the devices logs there.
 
 ### Firefox logs format
-On application version equal or higher than 111, logs are into one file only called `Firefox.log`. Each new application session will be saved inside the same file.
+#### App version equal or greater than 111
+Logs are into one file only called `Firefox.log`. Each new application session will be saved inside the same file.
 
-On application version lower than 111, logs were separated in three categories: 
+#### App version less than 111
+Logs were separated in three categories: 
 - Sync to record what's happening with Sync, Accounts, Providers, Storage, and Profiles called `Sync.log`
 - Browser to record what's happening in the front-end and the browser `Browser.log`
 - Keychain to record interactions with the keychain `Keychain.log`
-Each session created a new file.
+Each session created a new file, meaning there will be a lot of files in the Documents folder.
