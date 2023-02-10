@@ -37,7 +37,7 @@ There's two ways of getting Firefox logs. The first one you only need your phone
 * Open Settings.
 * Scroll down to `Version` and tap it several times.
 * Scroll down and hit `Debug: copy log files to app container`. This triggers the logs to be saved into the Documents folder.
-* Open the Files App on your iOS device and navigate to "Browse > On my iPhone" > Fennec > Logs. You can see the different logs files here, which you can export using the share menu from Apple. 
+* Open the Files App on your iOS device and navigate to `Browse` > `On my iPhone` > `Fennec` > `Logs`. You can see the different logs files here, which you can export using the share menu from Apple. 
 
 ### Access Firefox logs via XCode container method
 * Launch Firefox on a real device.
@@ -46,15 +46,18 @@ There's two ways of getting Firefox logs. The first one you only need your phone
 * Scroll down and hit `Debug: copy log files to app container`. This triggers the logs to be saved into the Documents folder.
 * Connect your device via USB.
 * Open Xcode.
-* Window > Devices. Choose your device.
-* Find "Firefox" on the right side.
+* `Window` > `Devices`. Choose your device.
+* Find `Firefox` on the right side.
 * Click the three dots icon, and choose "Download Container…". Save it somewhere you can find later. This saves a .xcappdata file.
 ![Screen Shot 2022-10-24 at 1 57 31 PM](https://user-images.githubusercontent.com/11338480/197593883-d0dded29-29c2-4f84-a457-ad39fddbc736.png)
 * Locate the .xcappdata file you just saved and right-click on it to "Show Package Contents".
 * Navigate to `AppData/Documents/Logs`, you have all the devices logs there.
 
 ### Firefox logs format
-Note that logs are currently separated in three categories: 
-- Sync to record what's happening with Sync, Accounts, Providers, Storage, and Profiles
-- Browser to record what's happening in the front-end and the browser
-- Keychain to record interactions with the keychain
+On application version equal or higher than 111, logs are into one file only called `Firefox.log`. A new session will be saved inside the same file.
+
+On application version lower than 111, logs were separated in three categories: 
+- Sync to record what's happening with Sync, Accounts, Providers, Storage, and Profiles called `Sync.log`
+- Browser to record what's happening in the front-end and the browser `Browser.log`
+- Keychain to record interactions with the keychain `Keychain.log`
+Each session created a new file.
