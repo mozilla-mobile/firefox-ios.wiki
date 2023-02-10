@@ -54,8 +54,14 @@ Related to storage (keychain, SQL database, store of different types, etc).
 ### Sync
 Related to sync accounts, sync management, application services.
 
+### Telemetry
+Anything related to telemetry.
+
 ### Tabs
 Related to the tabs UI, setup and management.
+
+### Unlabeled
+For any logs that doesn't fit in any categories. Before using think if your label should fit in any, or a new category. If it doesn't and it's a one-off case then let's used 'unlabeled'
 
 ### Webview
 Webview scripts, webview delegate, webserver like GCDWebserver, showing webview alerts, webview navigation.
