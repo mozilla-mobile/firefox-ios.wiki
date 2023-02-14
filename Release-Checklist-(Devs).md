@@ -42,7 +42,7 @@ The following tasks don't necessarily have to be done on soft freeze day, but do
     - Make sure PI request has regression notes (check with your other teammates and PO as to what QA needs to be careful for this release)
     - Make sure PI request has all tickets listed as to what is needed for this particular release (the tickets that weren't QA yet at least)
     - Make sure PI request has the build number to test
-    - [Example ticket](https://mozilla-hub.atlassian.net/browse/QA-1439)
+    - [Example ticket](https://mozilla-hub.atlassian.net/browse/QA-1738)
 2. Update Security Advisories if needed (see Security Advisories section).
 3. String import mid Beta cycle through Github action by pointing to the specific release branch. Follow the iOS calendar to see schedule when the import needs to happen. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process) on how to do the string import. 
 4. Send beta build to external beta testers.
