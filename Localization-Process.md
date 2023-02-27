@@ -14,11 +14,10 @@ String import from the [firefoxios-l10n](https://github.com/mozilla-l10n/firefox
 String export happens by adding new strings into the Firefox for iOS [strings file](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Frontend/Strings.swift). Any developer adding new strings to the project should be familiar with the principles described in [l10n documentation](https://mozilla-l10n.github.io/documentation/localization/dev_best_practices.html#make-strings-properly-localizable). 
 
 Steps to add strings to the strings.swift file:
-1. Add the version of your new strings in `StringLastUpdatedAppVersion` if it doesn't exist yet.
-2. Add the new strings in the related `struct`. If there's no `struct` for a string, create one related to the feature or section this string will be under.
-3. How to define a localized string can be found [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60).
-4. Once all strings are added, open a PR on Firefox for iOS.
-5. Once merged, the new strings will be exported automatically to the firefox l10n repository through the automated Github action. In case the export needs to be triggered sooner, ping Delphine so the export Github action can be triggered.
+1. Add the new strings in the related `struct`. If there's no `struct` for a string, create one related to the feature or section this string will be under.
+2. How to define a localized string can be found [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60).
+3. Once all strings are added, open a PR on Firefox for iOS.
+4. Once merged, the new strings will be exported automatically to the firefox l10n repository through the automated Github action. In case the export needs to be triggered sooner, ping Delphine so the export Github action can be triggered.
 
 ## Manual String import process
 ⚠️⚠️⚠️ 
