@@ -18,7 +18,7 @@ From a developer perspective, theming is applied with view controllers. View con
 
 SwiftUI theming works slightly differently by leveraging Apple’s [environment values](https://developer.apple.com/documentation/swiftui/environmentvalues) struct (EnvironmentValues). We define values in the struct and to read a value from the structure, we declare a property using the[ Environment](https://developer.apple.com/documentation/swiftui/environment) property wrapper and specify the value’s key path.
 
-Note: This is currently only available in iOS 14.0 hence the use of if #available(iOS 14.0, *) below.
+Note: This is currently only available in iOS 14.0 hence the use of if `#available(iOS 14.0, *)` below.
 
 Below is a sample with steps on how to add theming for SwiftUI.
 
