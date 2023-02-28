@@ -4,13 +4,72 @@ The theming system aims at providing an easy way for developers to find and use 
 ## How theming works
 The ThemeManager manages and saves the current theme. By default it's set to be the OS theme (light or dark) but can be changed overridden by the user in the settings either through brightness or selecting directly the wanted theme. Another way to set the theme is through night mode. By selecting night mode we automatically apply the dark theme on the application (as well as in webviews but that is related to night mode and not the theme itself).
 
-## How to implement theming in code
+## How to implement theming in code 
+#### A. UIView & UIViewController
+
 From a developer perspective, theming is applied with view controllers. View controllers holds references to views which are theme. 
 
 1. First step in applying the theming system is to make your view controller follow the `Themeable` protocol. Preferably the `themeManager` and `notificationCenter` variables needs to be init injection so they're easier to integrate with unit tests.
-2. You should then in viewDidLoad have a call to `listenForThemeChange()`. This will make sure your view controller `applyTheme` method will be called when there's a theme change inside the application.
+2. You should then in viewDidLoad have a call to `listenForThemeChange(view). This will make sure your view controller `applyTheme` method will be called when there's a theme change inside the application. 
 3. Make any of your views follow the `ThemeApplicable` protocol. This protocol has a `applyTheme(theme:)` method that will be called automatically from the view controller when a theme change happens. This will not be called on cell/view creation thought so you need to make sure it's called once at init/configuration time. 
 4. Use `applyTheme(theme:)` to setup any labels, buttons, background view, spinners, borders, shadows colors. 
+
+#### B. SwiftUI View
+
+SwiftUI theming works slightly differently by leveraging Apple’s [environment values](https://developer.apple.com/documentation/swiftui/environmentvalues) struct (EnvironmentValues). We define values in the struct and to read a value from the structure, we declare a property using the[ Environment](https://developer.apple.com/documentation/swiftui/environment) property wrapper and specify the value’s key path.
+
+Note: This is currently only available in iOS 14.0 hence the use of if #available(iOS 14.0, *) below.
+
+Below is a sample with steps on how to add theming for SwiftUI.
+
+
+```Swift
+
+struct SampleView: View, ThemeApplicable {
+    /// Step 1:
+    /// Add SwiftUI Theming using `themeType` Environment variable
+    @Environment(\.themeType) var themeVal
+
+    /// Step 2:
+    /// Add required state variables for associated colors that require
+    /// theme updates and define default value
+    @State var btnColor: Color = .green
+
+    var body: some View {
+        if #available(iOS 14.0, *) {
+            VStack(spacing: 11) {
+                Button("SampleButton") {
+                    // Do some work
+                    print("Sample Button Pressed")
+                }
+                /// Step 3:
+                /// Assign state color variables to the view
+                .foregroundColor(btnColor)
+            }
+            .onAppear {
+                /// Step 4:
+                /// If there is an initial theme update then we perform it here
+                applyTheme(theme: themeVal.theme)
+            }
+            .onChange(of: themeVal) { val in
+                /// Step 5:
+                /// When the themeType gets updated we
+                /// listen to the change via `onChange` method
+                /// attached to the whole view and perform
+                /// required updates to the state color variables
+                applyTheme(theme: val.theme)
+            }
+        }
+    }
+
+    /// Step 6:
+    /// For better cleanup add applyTheme method using ThemeApplicable protocol
+    func applyTheme(theme: Theme) {
+        let color = theme.colors
+        btnColor = Color(color.actionPrimary)
+    }
+}
+```
 
 ### Don't
 - Don't add tokens for new colors in the Theme protocol if it's not in the [iOS mobile theme](https://www.figma.com/file/pEyGeE4KV5ytYHeXMfLcEr/Mobile-Styles?node-id=1594%3A15808).
