@@ -36,29 +36,27 @@ struct SampleView: View, ThemeApplicable {
     @State var btnColor: Color = .green
 
     var body: some View {
-        if #available(iOS 14.0, *) {
-            VStack(spacing: 11) {
-                Button("SampleButton") {
-                    // Do some work
-                    print("Sample Button Pressed")
-                }
-                /// Step 3:
-                /// Assign state color variables to the view
-                .foregroundColor(btnColor)
+        VStack(spacing: 11) {
+            Button("SampleButton") {
+                // Do some work
+                print("Sample Button Pressed")
             }
-            .onAppear {
-                /// Step 4:
-                /// If there is an initial theme update then we perform it here
-                applyTheme(theme: themeVal.theme)
-            }
-            .onChange(of: themeVal) { val in
-                /// Step 5:
-                /// When the themeType gets updated we
-                /// listen to the change via `onChange` method
-                /// attached to the whole view and perform
-                /// required updates to the state color variables
-                applyTheme(theme: val.theme)
-            }
+            /// Step 3:
+            /// Assign state color variables to the view
+            .foregroundColor(btnColor)
+        }
+        .onAppear {
+            /// Step 4:
+            /// If there is an initial theme update then we perform it here
+            applyTheme(theme: themeVal.theme)
+        }
+        .onChange(of: themeVal) { val in
+            /// Step 5:
+            /// When the themeType gets updated we
+            /// listen to the change via `onChange` method
+            /// attached to the whole view and perform
+            /// required updates to the state color variables
+            applyTheme(theme: val.theme)
         }
     }
 
