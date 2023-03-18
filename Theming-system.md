@@ -24,6 +24,9 @@ Below is a sample with steps on how to add theming for SwiftUI.
 
 
 ```Swift
+import Foundation
+import SwiftUI
+import Shared
 
 struct SampleView: View, ThemeApplicable {
     /// Step 1:
