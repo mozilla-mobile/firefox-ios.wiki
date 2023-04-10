@@ -26,8 +26,8 @@ One of the steps we have taken is to introduce a local Swift package called Brow
 
 We want to encourage the use of new technologies in the codebase where it makes sense. The codebase currently has some SwiftUI and some Swift Concurrency and we plan to use more of these patterns going forward. However we do need to be careful with how we use these technologies as they can do more harm than good when used carelessly. See the pages below on details for how we want to incorporate these technologies going forward.
 
-- [How to use SwiftUI - WIP](https://github.com/mozilla-mobile/firefox-ios/wiki)
-- [How to use Swift Concurrency](https://github.com/mozilla-mobile/firefox-ios/wiki)
+- [How to use SwiftUI](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-use-SwiftUI)
+- [How to use Swift Concurrency](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-use-Swift-Concurrency)
 
 At this point in time we do not intend to use Combine.
  
