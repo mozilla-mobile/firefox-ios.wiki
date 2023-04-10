@@ -41,7 +41,7 @@ In the current codebase there are many anti-patterns used consistently throughou
 Some new patterns we are working on introducing into the project are Redux and the coordinator pattern. Work is ongoing to incorporate coordinators, see the link below on how to make use of these during development.
 
 ### Navigation & Coordinators
-- [Navigation & Coordinators - WIP](https://github.com/mozilla-mobile/firefox-ios/wiki)
+- [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
 
 ### Redux
 Work has not yet begun on incorporating Redux but we intend to start introducing this in the near future. See more info in the link below on what it is and how we intend to use it.
