@@ -7,7 +7,7 @@ Much of the code in this project is very old and has decayed significantly since
 ### Code Style Guide
 One of the best first steps when trying to clean up an old and messy codebase is to start to enforce consistency. We utilize Swiftlint to enforce many of the style rules we want to see in the project and any other rules that can’t be linted can be found in our style guide below. Both Swiftlint and the style guide are a work in progress so please bear with us while we nail these down.
 
-- [Code style guide - WIP](https://github.com/mozilla-mobile/firefox-ios/wiki)
+- [Code style guide](https://github.com/mozilla-mobile/firefox-ios/wiki/Swift-Style-Guides)
 
 ### Protocol Overviews
 
