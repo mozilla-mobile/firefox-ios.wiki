@@ -69,5 +69,7 @@ Part of our team rituals is the reviewing of our crash logs in our weekly iOS en
 - [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry)
 
 ### Application Services
-
 - [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
+
+### Experiments & Feature Flags
+- [Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Experiments)
