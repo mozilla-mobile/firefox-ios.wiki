@@ -26,6 +26,9 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 - [Feature Branch Workflow](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Branch-Workflow)
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
 
+### Architecture & Code Style
+- [Architecture & Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture-&-Code-Style)
+
 ### Build & Release Pipeline
 - [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs))
 - [Bitrise overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-General-Info) 📆❓
@@ -46,13 +49,6 @@ The documentation found here is best thought of as an informative mental map of 
 - [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
 - [Theming](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
-
-### Protocol Overviews
-
-As our application matures, we are moving towards standardizing how some code is written. Part of this is using protocols for certain common actions. These are the general protocols you should be aware of.
-
-- [Notifiable](https://github.com/mozilla-mobile/firefox-ios/wiki/NotifableProtocol)
-- [ReusableCell](https://github.com/mozilla-mobile/firefox-ios/wiki/ReusableCell)
 
 ### Localization
 - [How to Use the Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
