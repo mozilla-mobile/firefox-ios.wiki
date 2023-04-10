@@ -20,7 +20,7 @@ As our application matures, we are moving towards standardizing how some code is
 
 One of the steps we have taken is to introduce a local Swift package called BrowserKit. This package contains several libraries that take on specific responsibilities within the app. Read more about when and how to add to this package here:
 
-- [Working with BrowserKit - WIP](https://github.com/mozilla-mobile/firefox-ios/wiki)
+- [Working with BrowserKit](https://github.com/mozilla-mobile/firefox-ios/wiki/Working-with-BrowserKit)
 
 ### Modern Swift Tools (SwiftUI & Swift Concurrency & Combine)
 
