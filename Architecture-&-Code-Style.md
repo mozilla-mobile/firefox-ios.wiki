@@ -46,4 +46,4 @@ Some new patterns we are working on introducing into the project are Redux and t
 ### Redux
 Work has not yet begun on incorporating Redux but we intend to start introducing this in the near future. See more info in the link below on what it is and how we intend to use it.
 
-- [Redux - WIP](https://github.com/mozilla-mobile/firefox-ios/wiki)
+- [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
