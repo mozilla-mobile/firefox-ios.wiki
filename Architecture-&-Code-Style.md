@@ -38,9 +38,10 @@ In the current codebase there are many anti-patterns used consistently throughou
 - [When to use extensions](https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions)
 
 ## New Patterns
-Some new patterns we are working on introducing into the project are Redux and the coordinator pattern. Work is ongoing to incorporate coordinators, see the link below on how to make use of these during development.
+Some new patterns we are working on introducing into the project are Redux and the coordinator pattern.
 
 ### Navigation & Coordinators
+Work is ongoing to incorporate coordinators, see the link below on how to make use of these during development.
 - [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
 
 ### Redux
