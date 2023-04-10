@@ -1,4 +1,5 @@
-Swift code should generally follow the conventions listed at https://github.com/raywenderlich/swift-style-guide. 
+This page is a work in progress.
+Many of the style rules we follow are covered by Swiftlint and we are working on adding more.
 
 Some rules we've worked out we all like: 
 
