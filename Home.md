@@ -8,13 +8,9 @@ We are constantly striving to improve our documentation, but, like all developme
 
 Also, if something is not listed, feel free to request it by opening an issue and tagging it using the `eng:documentation` label.
 
-## General
+## Getting Started
 
-Here you'll find general topics about Firefox iOS. This is for documentation that is not related to other topics present in this document.
-
-- [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
-- [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
-- [Firefox iOS: Dear External Contributors](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide)) 📆❓
+- [Getting Started - Contribution Guide](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide))
 
 ## Development Process
 
@@ -48,6 +44,9 @@ The documentation found here is best thought of as an informative mental map of 
 - [Theming](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
+### Accessibility
+- [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
+
 ### Localization
 - [How to Use the Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
 
@@ -64,3 +63,7 @@ The documentation found here is best thought of as an informative mental map of 
 Part of our team rituals is the reviewing of our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry for crash reporting.
 
 - [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry)
+
+### Application Services
+
+- [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
