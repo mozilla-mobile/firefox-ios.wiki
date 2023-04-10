@@ -53,6 +53,9 @@ The documentation found here is best thought of as an informative mental map of 
 ### Testing
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
 
+### Telemetry
+- [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
+
 ### Logging
 - [Logging Strategy](https://github.com/mozilla-mobile/firefox-ios/wiki/Logging-Strategy)
 - [How to get your device logs](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-device-logs)
