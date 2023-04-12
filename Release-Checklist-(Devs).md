@@ -18,21 +18,19 @@ A soft freeze means you'll be taking a snapshot of the current `main`, and prepa
 Both the above won't prevent you from completing the soft freeze checklist. Just make sure to cherry pick the necessary commits and follow up on when a new beta becomes available. Typically, with each cherry pick onto the release candidate, a new build will be pushed to TestFlight by Bitrise. Make sure to update the PI request with the build number and explain what the new build contains so QA knows what to expect with that new build.
 
 ### Soft freeze steps
-1. Create version branch with the new release branch name (ie. `release/v35.0` for version 35.0, and `release/v35.1` for version 35.1)
-2. Create a PR on the `main` branch to bump Bitrise version and info.plist:
+1. Create version branch with the new release branch name from `main`(ie. `release/v35` for version 35.0, and `release/v35.1` for version 35.1)
+2. Create a PR on the `main` branch to bump Bitrise version and info.plist. Note: `main` will be on the current version, so this PR is to get main up to the next version. Here's the steps for that.
     - Update `push_branch` version for the `SPM_Deploy_Prod_Beta` workflow in the trigger_map section (ie. `v35.0` for version 35.0, and `v35.1` for version 35.1).
     - Update the `BITRISE_RELEASE_VERSION` version in `bitrise.yml` file to match the version you would like to push to testflight.
     - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta testflight.
     - update version number using `sh update_version.sh firstArgument secondArgument` on the command line. The first argument is the current version and the second argument is the new version (Example: `sh update_version.sh 98.1 99.0`). 
     - TLDR: Example of such a PR [here](https://github.com/mozilla-mobile/firefox-ios/pull/11165/files).
-3. Cherry pick bump version PR once merged in `main` onto the new release branch.
-4. Check if update Whats New Section needs to be done.
+3. Check if update Whats New Section needs to be done.
     - Normally, the What’s new section will be automatically updated since it points to the build number that corresponds to BITRISE_RELEASE_VERSION in the Bitrise.yml file. Hence there is no need to manually update it in info.plist. 
     - If for some reason you don't need a dot version in whats new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS. Look at [link](https://github.com/mozilla-mobile/firefox-ios/pull/9674) for more details.
     - Here are previous changes regarding release workflow [link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)
-5. Push version branch to Mozilla's remote.
-6. String import through Github action, see documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process). 
-7. Notify the team to aim new PRs at the updated fix version. Send that communication out in a channel with Engineering, QA, Product & Design.
+4. String import through Github action, see documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process). 
+5. Notify the team to aim new PRs at the updated fix version. Send that communication out in a channel with Engineering, QA, Product & Design.
 
 ### Optional on Soft freeze day steps
 The following tasks don't necessarily have to be done on soft freeze day, but doing them sooner is better.
