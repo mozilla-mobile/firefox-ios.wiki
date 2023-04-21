@@ -71,5 +71,6 @@ Part of our team rituals is the reviewing of our crash logs in our weekly iOS en
 ### Application Services
 - [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
 
-### Experiments & Feature Flags
-- [Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Experiments)
+### Nimbus
+- [Nimbus Features](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Experiments)
+- [Feature Flags](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Flags)
