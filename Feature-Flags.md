@@ -1,6 +1,6 @@
 ## What is a feature flag?
 
-A feature flag, as defined for us, will be a flag, inside a feature, that controls the status of the feature in the application.
+Is the Firefox iOS codebase, we define a feature flag as a variable, inside a feature, that controls the status of the feature in the application.
 
 Feature flags should logically be part of their own features, even if that's the only variable in that feature. - ie. Should not be part of a generalAppFeature, or a featureFlagFeature.
 
@@ -15,6 +15,25 @@ class BibimbapViewModel: FeatureFlaggable {
     }
 }
 ```
+
+### Types of features flags
+
+| Name | Description | User Togglable |
+| --- | --- | --- |
+| Core | Core features are features that are used for developer purposes and are not directly user impacting. | No |
+| Nimbus | A nimbus feature is a feature whose configuration comes from Nimbus. | Possibly |
+
+The vast majority of feature flags should be Nimbus flags, rather than Core flags.
+
+### The `FeatureFlagManager` interface
+
+| Interface | Purpose |
+| --- | --- |
+| `isCoreFeatureEnabled(...)` | Checking where a Core feature is enabled. |
+| `isFeatureEnabled(...)` | Checking whether a boolean based Nimbus feature is enabled. |
+| `getCustomState<T>(...)` | Checking the status of a non-boolean based Nimbus feature. |
+| `set(...)` | Saving a boolean based Nimbus feature user preference to UserDefaults. |
+| `set<T: FlaggableFeatureOptions>(...)` | Saving a non-boolean based Nimbus feature user preference to UserDefaults. |
 
 ## How to set up a Feature Flag
 
