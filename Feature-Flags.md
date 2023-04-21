@@ -86,7 +86,7 @@ private func checkBibimbapFeature(
 }
 ```
 
-At this point, your work is done and you not have a feature flag that can be checked.
+At this point, your work is done and you now have a feature flag that can be checked.
 
 ### Adding a complex feature flag in the app
 
@@ -124,11 +124,16 @@ private func checkBibimbapFeature(from nimbus: FxNimbus) -> BibimbapMenuVersion 
 }
 ```
 6. In the `NimbusFlaggableFeature` class, under `getUserPreference`, you should add your case in the switch:
-```
+```swift
 case .bibimbapMenuVersion:
     return nimbusLayer.checkBibimbapFeature().rawValue
 ```
 7. In `NimbusFeatureFlagManager`'s `getCustomState<T>`, add your case to the switch statement.
 ```swift
 case .bibimbapMenuVersion: return BibimbapMenuVersion(rawValue: userSetting) as? T
+```
+
+At this point, your work is done and you now have a feature flag that can be checked:
+```swift
+lazy var bibimbapMenuVersion: BibimbapMenuVersion? = featureFlags.getCustomState(for: .bibimbapMenuVersion)
 ```
