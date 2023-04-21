@@ -23,15 +23,15 @@ Feature files are found in the `nimbus-features` directory from the root of the 
 
 If `objects` or `enums` don't contain anything, they may be omitted from the file.
 
-When creating a new feature, please use the `iOSNimbusFeatureUtility`.
+When creating a new feature, please use the [`iOSNimbusFeatureUtility`](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features#the-iosnimbusfeatureutility).
 
-## How to use it
+## How to use features
 
 Some external documentation on Nimbus features can be found [here](https://experimenter.info/feature-variables-and-me/). However, setting up a new feature in code is fairly simple, if these steps are followed.
 
 1. Use the iOSNimbusFeatureUtility to add a feature
-2. Either add the feature to the FeatureFlagManager, if it's a feature flag, or create a separate feature layer governing that feature as required.
-3. Use the layer in the app.
+2. Implement a layer translating the feature from FxNimbus to what you need to use.
+3. Use the layer in the app appropriately.
 
 ### The iOSNimbusFeatureUtility
 
@@ -45,8 +45,8 @@ $ sh iOSNimbusFeatureUtility.sh --argument
 
 | Argument | Description |
 | --- | --- |
-| `--add featureNameFeature` | This creates a feature file named `featureNameFeature.yaml` in the `nimbus-features` directory. It also adds a template to that file for a new feature. `featureName` should be camelCase and should have the suffix `Feature`. This will then also run the `--update` command, so it's not necessary to run it yourself. |
-| `--update` | This updates the `nimbus.fml.yaml` file with the feature that currently exist in the `nimbus-features` directory. |
+| `--add exampleNameFeature` | This creates a feature file named `exampleNameFeature.yaml` in the `nimbus-features` directory. It also adds a template to that file for a new feature. `exampleName` should be camelCase and should have the suffix `Feature`, also camelCased. This will then also run the `--update` command, so it's not necessary to run it yourself. |
+| `--update` | This updates the `nimbus.fml.yaml` file with the features that currently exist in the `nimbus-features` directory. |
 
 ### Editing a feature
 
@@ -54,4 +54,6 @@ To edit a feature, open the respective feature's file in the `nimbus-features` d
 
 To edit a feature simply means to add or remove a variable, as well as adding or removing objects or enums as necessary.
 
-Note: the top level feature name should not be changed unless working with a Nimbus engineer to make sure the old name is removed from the database, as this is currently a manual process.
+One current drawback is that the build system knows if there's been a change to the `nimbus.fml.yaml` file, but doesn't know about changes in files found in the `include` block. If you make a change and update one of those file, to see these changes reflected in the generated `FxNimbus.swift`, you must clean and rebuild in Xcode.
+
+Note: The top level feature name should not be changed unless working with a Nimbus engineer to make sure the old name is removed from the database, as this is currently a manual process. This only applies if editing a feature that is also present in the `main` branch. If you are working on a branch where you are adding a new feature and it has not yet been merged to `main`, feel free to change the feature name as much as you like.
