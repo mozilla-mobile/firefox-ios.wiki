@@ -58,9 +58,9 @@ To add a feature to Nimbus, please read [Nimbus Feature](https://github.com/mozi
     default: false
 ```
 
-### Adding a feature flag in the app
+### Adding a simple boolean feature flag in the app
 
-To add the flag in the app (for example, for the `newBibimbapMenu` flag), follow these steps:
+Say you wanted to add a flag that controlled whether a user saw an old menu or a new menu. To add the flag in the app (for example, for the `newBibimbapMenu` flag), follow these three simple steps:
 
 1. Add `case newBibimbapMenu` to the `NimbusFeatureFlagID` enum.
 2. Add this new case to the `NimbusFlaggableFeature` struct.
@@ -84,4 +84,51 @@ private func checkBibimbapFeature(
     default: return false
     }
 }
+```
+
+At this point, your work is done and you not have a feature flag that can be checked.
+
+### Adding a complex feature flag in the app
+
+Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this.
+
+1. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagID` enum.
+2. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagWithCustomOptionsID` enum.
+3. Add this new case to the `NimbusFlaggableFeature` struct.
+  a. If the user will have a setting to interact with for the feature, you should add this such that it returns a `PrefsKeys.FeatureFlags` key, which you will have to also add.
+  b. If the user doesn't have a setting for the feature, you should add it to the `return nil` part of the switch statement.
+4. In the `FlaggableFeatureOptions` file, create an enum for your feature flag, inheriting from String and `FlaggableFeatureOptions`.
+```swift
+enum BibimbapMenuVersion: String, FlaggableFeatureOptions {
+    case morning
+    case afternoon
+    case evening
+}
+```
+5. In the `NimbusFeatureFlagLayer` class, you should add a case for your new feature, as well as the function it will call
+```swift
+...
+    switch featureID {
+    case .newBibimbapMenu:
+        return checkBibimbapFeature(for: featureID, from: nimbus)
+...
+private func checkBibimbapFeature(from nimbus: FxNimbus) -> BibimbapMenuVersion {
+    let config = nimbus.features.bibimbapFeature.value()
+    let nimbusSetting = config.bibimbapMenuVersion
+
+    switch nimbusSetting {
+    case .morning: return .morning
+    case .afternoon: return .afternoon
+    case .evening: return .evening
+    }
+}
+```
+6. In the `NimbusFlaggableFeature` class, under `getUserPreference`, you should add your case in the switch:
+```
+case .bibimbapMenuVersion:
+    return nimbusLayer.checkBibimbapFeature().rawValue
+```
+7. In `NimbusFeatureFlagManager`'s `getCustomState<T>`, add your case to the switch statement.
+```swift
+case .bibimbapMenuVersion: return BibimbapMenuVersion(rawValue: userSetting) as? T
 ```
