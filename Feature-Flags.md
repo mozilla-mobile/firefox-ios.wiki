@@ -58,5 +58,30 @@ To add a feature to Nimbus, please read [Nimbus Feature](https://github.com/mozi
     default: false
 ```
 
-### Adding a feature flag
+### Adding a feature flag in the app
 
+To add the flag in the app (for example, for the `newBibimbapMenu` flag), follow these steps:
+
+1. Add `case newBibimbapMenu` to the `NimbusFeatureFlagID` enum.
+2. Add this new case to the `NimbusFlaggableFeature` struct.
+  a. If the user will have a setting to interact with for the feature, you should add this such that it returns a `PrefsKeys.FeatureFlags` key, which you will have to also add.
+  b. If the user doesn't have a setting for the feature, you should add it to the `return nil` part of the switch statement.
+3. In the `NimbusFeatureFlagLayer` class, you should add a case for your new feature, as well as the function it will call
+```swift
+...
+    switch featureID {
+    case .newBibimbapMenu:
+        return checkBibimbapFeature(for: featureID, from: nimbus)
+...
+private func checkBibimbapFeature(
+    for featureID: NimbusFeatureFlagID,
+    from nimbus: FxNimbus
+) -> Bool {
+    let config = nimbus.features.bibimbapFeature.value()
+
+    switch featureID {
+    case .newBibimbapMenu: return config.newBibimbapMenu
+    default: return false
+    }
+}
+```
