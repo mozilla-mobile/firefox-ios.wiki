@@ -1,8 +1,6 @@
-## What is this?
+## What is a feature?
 
-Nimbus is Mozilla's platform for experimentation. This can take the form of A/B tests, different layouts, etc. Any experiment should be temporary, and, once results are in, the application code should be updated to remove the experiment and hard-code what is desired.
-
-We also use Nimbus as a source of truth for the feature flag system in the app. For feature flags, please see the `FeatureFlagsManager.swift` class
+A feature, in Nimbus, is a configuration that outlines a set of properties that define the experimentable aspects of a feature. Each feature should be distinct, and standalone from other features.
 
 ## How it works
 
@@ -17,13 +15,13 @@ Nimbus works by outlining available features in the `nimbus.fml.yaml` file. This
 
 Feature files are found in the `nimbus-features` directory from the root of the repo. For ease of working & maintaining features, each feature should be placed in its own file. Each feature file is composed of several sections:
 
-| Section | Is Required | Description |
+| Section | Optional | Description |
 | --- | --- | --- |
-| `features` | Yes | Contains the feature in the file |
-| `objects` | no | Outlines the custom objects for the specific feature |
-| `enums` | no | Outlines the custom enums for the specific feature |
+| `features` | No | Contains the feature in the file |
+| `objects` | Yes | Outlines the custom objects for the specific feature |
+| `enums` | Yes | Outlines the custom enums for the specific feature |
 
-If `objects` or `enums` don't contain anything, they may be omitted.
+If `objects` or `enums` don't contain anything, they may be omitted from the file.
 
 When creating a new feature, please use the `iOSNimbusFeatureUtility`.
 
