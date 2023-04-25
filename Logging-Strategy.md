@@ -31,40 +31,8 @@ Often errors are expected and encountered in normal running applications. For ex
 FATAL means that the application is about to stop a serious problem or corruption from happening. The FATAL level of logging shows that the application’s situation is catastrophic, such that an important function is not working. For example, you can use FATAL log level if the application is unable to connect to the database.
 
 ## Logging category
-The logging category can be used to define a component of our app. We have to define the category based on the context of your usage, which will make it easier to filter logs depending on the area of the application we are working on. Here are the different log categories currently defined:
+The logging category can be used to define a component of our app. We have to define the category based on the context of your usage, which will make it easier to filter logs depending on the area of the application we are working on. You can find [here](https://github.com/mozilla-mobile/firefox-ios/blob/main/BrowserKit/Sources/Common/Logger/LoggerCategory.swift) the different log categories currently defined.
 
-### Homepage
-Homepage deserves its own category as it’s a core place of our application, renders often and has many moving pieces. Any logs related to its UI or data management can use this category.
-
-### Experiments
-Related to experiments, nimbus and the messaging framework.
-
-### Library
-Related to library UI and its data management throughout the app. This includes bookmarks, downloads, reader mode and history.
-
-### Lifecycle
-Any time we debug an issue, it can be hard to know what happened if we have no sense of what the user’s interaction was with our application. Any views shown, or button clicks, can appear here. Be thorough in reviews in that area, since sensitive information can be leaked through those interactions. More on that in the next section.
-
-### Setup
-Related to the setup of services on app launch and general setup of the app.
-
-### Storage
-Related to storage (keychain, SQL database, store of different types, etc).
-
-### Sync
-Related to sync accounts, sync management, application services.
-
-### Telemetry
-Anything related to telemetry.
-
-### Tabs
-Related to the tabs UI, setup and management.
-
-### Unlabeled
-For any logs that doesn't fit in any categories. Before using think if your label should fit in any, or a new category. If it doesn't and it's a one-off case then let's used 'unlabeled'
-
-### Webview
-Webview scripts, webview delegate, webserver like GCDWebserver, showing webview alerts, webview navigation.
 
 ## Logging sensitive data
 Whenever we’re logging, it’s tempting to collect as much information as possible to be able to solve problems further down the line. Logs can be sent to third-party tools like Sentry, and once sent it makes it much harder to retrieve and properly delete this user’s data if there was any problem with it. That being said, this is why any logs added should be thoroughly reviewed to ensure no sensitive data is contained in it. 
