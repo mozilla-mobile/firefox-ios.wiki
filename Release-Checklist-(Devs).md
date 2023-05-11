@@ -16,16 +16,9 @@ For any items in development that are marked for your release, you'll need to ba
 
 ### Soft freeze steps
 1. Create version branch with the new release branch name from `main`(i.e. `release/v35` for version 35.0)
-2. Create a PR on the `main` branch to bump Bitrise version and info.plist. Note: `main` will be on the current version, so this PR is to get main up to the next version. Here are the steps for that.
-    - Update `push_branch` version for the `SPM_Deploy_Prod_Beta` workflow in the trigger_map section (i.e. `v35.0` for version 35.0, and `v35.1` for version 35.1).
-    - Update the `BITRISE_RELEASE_VERSION` version in `bitrise.yml` file to match the version you would like to push to TestFlight.
-    - If you want the Beta version to be the same as the release version, update the `BITRISE_BETA_VERSION: 'YOUR VERSION NUMBER'` version in `bitrise.yml` file to match the version you would like to push to Beta TestFlight.
-    - update version number using `sh update_version.sh firstArgument secondArgument` on the command line. The first argument is the current version and the second argument is the new version (Example: `sh update_version.sh 98.1 99.0`). 
-    - TLDR: Example of such a PR [here](https://github.com/mozilla-mobile/firefox-ios/pull/11165/files).
-3. Check if update What's New Section needs to be done.
-    - Normally, the What’s new section will be automatically updated since it points to the build number that corresponds to BITRISE_RELEASE_VERSION in the Bitrise.yml file. Hence, there is no need to manually update it in info.plist. 
-    - If for some reason you don't need a dot version in what's new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS. Look at [link](https://github.com/mozilla-mobile/firefox-ios/pull/9674) for more details.
-    - Here are previous changes regarding release workflow [link 2](https://github.com/mozilla-mobile/firefox-ios/pull/9413/files#diff-a6a5961ec0a54171f2cb10fcbf93458e523758c22f516e1064fcf522aab22245R81-R85)
+2. Create a PR on the `main` branch to bump Bitrise version and info.plist. The `main` branch will be on the current version, so this PR is to get main up to the next version. Update the necessary information using the script `sh update_version.sh firstArgument secondArgument` on the command line. The first argument is the current version and the second argument is the new version (Example: `sh update_version.sh 98.1 99.0`). Example of such a PR [here](https://github.com/mozilla-mobile/firefox-ios/pull/11165/files).
+3. Normally, the `What’s new section` will be automatically updated since it points to the build number that corresponds to `BITRISE_RELEASE_VERSION` in the Bitrise.yml file. Hence, there is no need to manually update it in the info.plist. 
+    - If for some reason you don't need a dot version in what's new then remove `dotVersion` from the topic in `AppInfo.swift` in Firefox iOS. Look at [this](https://github.com/mozilla-mobile/firefox-ios/pull/9674) for more details on how to do so.
 4. String import through GitHub action, see documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process). 
 5. Notify the team to aim new PRs at the updated fix version by updating the `Current PR Version` topic in the #ios-watercooler channel.
 
