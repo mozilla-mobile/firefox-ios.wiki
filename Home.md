@@ -10,7 +10,7 @@ Also, if something is not listed, feel free to request it by opening an issue an
 
 ## Getting Started
 
-- [Getting Started - Contribution Guide](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-contribution-(Starter-Guide))📆❓
+- [Contribution Guidelines](https://github.com/mozilla-mobile/firefox-ios/blob/main/CONTRIBUTING.md)
 
 ## Development Process
 
