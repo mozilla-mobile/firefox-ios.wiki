@@ -10,8 +10,8 @@ The ThemeManager manages and saves the current theme. By default it's set to be 
 From a developer perspective, theming is applied with view controllers. View controllers holds references to views which are theme. 
 
 1. First step in applying the theming system is to make your view controller follow the `Themeable` protocol. Preferably the `themeManager` and `notificationCenter` variables needs to be init injection so they're easier to integrate with unit tests.
-2. You should then in viewDidLoad have a call to `listenForThemeChange(view). This will make sure your view controller `applyTheme` method will be called when there's a theme change inside the application. 
-3. Make any of your views follow the `ThemeApplicable` protocol. This protocol has a `applyTheme(theme:)` method that will be called automatically from the view controller when a theme change happens. This will not be called on cell/view creation thought so you need to make sure it's called once at init/configuration time. 
+2. You should then in `viewDidLoad` have a call to `listenForThemeChange(view)`. This will make sure your view controller's `applyTheme` method will be called when there's a theme change inside the application. 
+3. Make any of your views follow the `ThemeApplicable` protocol. This protocol has a `applyTheme(theme:)` method that will be called automatically from the view controller when a theme change happens. This will not be called on cell/view creation, though so you need to make sure it's called once at init/configuration time. 
 4. Use `applyTheme(theme:)` to setup any labels, buttons, background view, spinners, borders, shadows colors. 
 
 #### B. SwiftUI View
