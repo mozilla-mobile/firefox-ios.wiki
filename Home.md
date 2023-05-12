@@ -24,7 +24,7 @@ These things cover conventions that the Firefox iOS has agreed upon that are pub
 - [Architecture & Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture-&-Code-Style)
 
 ### Build & Release Pipeline
-- [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs))
+- [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist)
 - [Bitrise overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
 - [Release & Nightly CI workflows](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-&-Nightly-CI-Workflows)
 
