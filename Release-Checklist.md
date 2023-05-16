@@ -5,16 +5,31 @@ These are instructions for preparing a release branch for Firefox iOS and starti
 ## [Release management] Creating a new Beta release branch
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
 
-We'll be taking a snapshot of the current `main`, and preparing a release candidate from it. See [Firefox Release Calendar](https://wiki.mozilla.org/Release_Management/Calendar).
-1. Branch from main to `release/vXXX`
-2. Bump the version to `XXX.0` by running the script `update_version.sh` in `main` branch
-3. Edit the branch in the Firefox-iOS `SPM_Deploy_Prod_Beta` scheduled Bitrise build to `release/vXXX`
-4. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/vXXX` branch
-5. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
-6. Add the Internal Group to the TestFlight build to start the iOS review 
-7. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process). 
-8. Create a PI request in Jira for Firefox-iOS `vXXX`
-9. Post in `#firefox-ios-releases` channel the PI request link, so devs has access to update it
+We'll be taking a snapshot of the current `main`, and preparing a release candidate from it. See [Firefox Release Calendar](https://whattrainisitnow.com/calendar/).
+
+1. Create a branch name with the format `releases/v[beta_version]` off of the `main` branch (for example, `releases/v114`) through the GitHub UI.
+`[beta_version]` should follow the Firefox Beta release number. See [Firefox Release Calendar](https://whattrainisitnow.com/calendar/). 
+2. In `main` update the version from `[previous_nightly_version]` to `[nightly_version]`:
+- Run the script [update_version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/update_version.sh) in the `main` branch
+- Create a commit named `Set version to [nightly_version].0` for this change. 	
+- Create a pull request against it and then merge.
+- See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/14303)
+3. Notify the dev team that they can start the new Nightly development cycle per the steps given in the next section ⬇️
+4. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
+5. Change the branch in the scheduled beta build to `release/v[beta_version]`:
+- View the [firefox-ios app](https://app.bitrise.io/app/6c06d3a40422d10f) in BitRise.
+- Expand the `Scheduled` list.
+- Click the settings button for `SPM_Deploy_Prod_Beta`.
+- Select `Edit Scheduled Build`.
+- Change the `Branch` to `release/v[beta_version]`.
+- Click `Save Changes`.
+6. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
+7. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
+8. Add the Internal Group to the TestFlight build to start the iOS review.
+9. Create a PI request in Jira for Firefox-iOS `v[beta_version]`
+- Use [this](https://mozilla-hub.atlassian.net/browse/QA-1894) as an example.
+10. Post in `#firefox-ios-releases` channel the PI request link, so devs have access to update it
+
 
 ## [Dev team] Handle release Branch support tasks
 1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Version` topic in the #ios-watercooler channel.
@@ -28,16 +43,16 @@ For hotfixes, dot releases or rapid releases release management can handle the P
 # Hard Freeze Tasks
 ## [Release management] Preparing hard freeze
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
-1. Check if there are any missing back ports from the previous release
-2. Check if there are any pending PRs
-3. Sync with the iOS team for Hard Freeze
-4. Run the strings import GitHub action
-5. Update PI request if there's been any changes since the last QA sign off
-6. Verify that Firefox iOS release is available in TestFlight
-7. Monitor for QA manual testing sign off for Firefox iOS
-8. Add the External Beta Testers group to the TestFlight Build
-9. Gather release notes
-10. Submit Firefox iOS in the App Store for review
+1. Check if there are any missing back ports from the previous release.
+2. Check if there are any pending PRs.
+3. Sync with the iOS team for Hard Freeze.
+4. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
+5. Update PI request if there's been any changes since the last QA sign off.
+6. Verify that Firefox iOS release is available in TestFlight.
+7. Monitor for QA manual testing sign off for Firefox iOS.
+8. Add the External Beta Testers group to the TestFlight Build.
+9. Gather release notes.
+10. Submit Firefox iOS in the App Store for review.
 
 ## [Dev team] Supporting the release tasks
 1. Fix Release Blockers raised by the QA team. As QA regression tests, they'll open GitHub issues. Watch for new issues and ask Product which could be release blockers. After QA is done testing, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed and back ported. See section about [back ports](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist/_edit#back-port) for more information.
@@ -50,6 +65,6 @@ If fixes are required - first merge to main, then use Mergify to uplift the chan
 
 ## [Release management] Go Live day
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
-1. Publish Firefox iOS to the App Store 
-2. Tag the Firefox iOS release in GitHub
+1. Publish Firefox iOS to the App Store.
+2. Tag the Firefox iOS release in GitHub.
 3. Bump the Firefox iOS version in the release branch to `XXX.1`
