@@ -37,8 +37,9 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 3. Update the PI request. Release management won't update the PI request with comments on what was back ported, so make sure you update the PI request with the latest information as well. Note that builds are preplanned each week to happen on Tuesday, Thursday and Sunday.
 4. Update Security Advisories if needed (see Security Advisories [page](https://github.com/mozilla-mobile/firefox-ios/wiki/Security-Advisories).
 
-### Notes for Hotfixes/Dot releases/Rapid releases
-For hotfixes, dot releases or rapid releases release management can handle the PI request updates since the number of back ports are normally low. 
+### Notes for Rapid releases
+- Release management can handle the PI request updates since the number of back ports are normally low in those rapid release builds. 
+- Back ports for rapid releases are handled by the release management team.
 
 # Hard Freeze Tasks
 ## [Release management] Preparing hard freeze
