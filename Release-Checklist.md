@@ -39,7 +39,7 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 
 ### Notes for Rapid releases
 - Release management can handle the PI request updates since the number of back ports are normally low in those rapid release builds. 
-- For back port on rapid releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev makes sure the back port is in a mergeable state. The dev will be told to create the back port either by product or release management.
+- For back port on rapid releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev just makes sure the back port is in a mergeable state, tagging the PR with the `weekly-release` label. The dev will be told to create the back port either by product or release management.
 
 # Hard Freeze Tasks
 ## [Release management] Preparing hard freeze
