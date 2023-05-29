@@ -1,3 +1,5 @@
+This documentation aims at explaining how to ask for review whenever new Telemetry is added in the project.
+
 ## New Data
 
 a) Request Data Review
