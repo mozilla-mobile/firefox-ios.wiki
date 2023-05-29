@@ -1,4 +1,4 @@
-## Feature Braches: What, Why, and When?
+## Feature Branches: What, Why, and When?
 
 Feature branches are simply a branch for feature that is being actively developed but not yet merged into `main`. The reason for feature branches is mainly to avoid large PRs.
 
