@@ -14,7 +14,7 @@ Also, if something is not listed, feel free to request it by opening an issue an
 
 ## Development Process
 
-These things cover conventions that the Firefox iOS has agreed upon that are publicly facing.
+These things cover conventions that the Firefox iOS team has agreed upon that are publicly facing.
 
 ### Working With GitHub
 - [Feature Branch Workflow](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Branch-Workflow)
