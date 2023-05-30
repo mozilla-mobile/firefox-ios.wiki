@@ -38,7 +38,7 @@ The documentation found here is best thought of as an informative mental map of 
 
 - [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
 - [Enhanced Tracking Protection](https://github.com/mozilla-mobile/firefox-ios/wiki/Enhanced-Tracking-Protection-(ETP))
-- [Search Engines on Fx-iOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
+- [Search Engines](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
 - [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
