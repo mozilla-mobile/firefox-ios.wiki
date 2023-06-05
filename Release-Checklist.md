@@ -12,8 +12,7 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 2. In `main` update the version from `[previous_nightly_version]` to `[nightly_version]`:
     - Run the script [update_version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/update_version.sh) in the `main` branch
     - Create a commit named `Set version to [nightly_version].0` for this change. 	
-    - Create a pull request against it and then merge.
-    - See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/14303)
+    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge in `main`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/14732)
 3. Notify the dev team that they can start the new Nightly development cycle per the steps given in the next section ⬇️
 4. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
 5. Change the branch in the scheduled beta build to `release/v[beta_version]`:
