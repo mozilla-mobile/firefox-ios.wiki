@@ -1,4 +1,4 @@
-## Overview
+## Guide
 <p dir="ltr" style="line-height:1.38;margin-top:0pt;margin-bottom:0pt;" id="docs-internal-guid-51bb4e24-7fff-fd81-9b9e-5c88764be22e"><span style="font-size:11pt;font-family:Arial;color:#000000;background-color:transparent;font-weight:400;font-style:normal;font-variant:normal;text-decoration:none;vertical-align:baseline;white-space:pre;white-space:pre-wrap;">Given that main is v3, beta is v2, and release stable is v1…</span></p><div dir="ltr" style="margin-left:-8.25pt;" align="left">
 
 What? | Product Manager will | Dev will | Relman will
@@ -11,7 +11,7 @@ Something is already tagged “Weekly release” (this is always for a v1 releas
 </div>
 
 
-## FAQ: 
+## FAQ 
 **What if I forget to backport to one of the branches?**<br>
 `Relman will monitor anything going to the release branches (v1 & v2) and ensure the backport is created. They will either create it or ping you on GitHub to create it.`
 
