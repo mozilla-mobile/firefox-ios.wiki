@@ -42,7 +42,7 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 
 #### Matrix of decision
 Given that main is v3, beta is v2, and release stable is v1;
-| What?  | Lead will | Dev will  | Relman will | 
+| What?  | Product Manager will | Dev will  | Relman will | 
 | ------------- | ------------- | ------------- | ------------- |
 | Need to merge a feature/fix to v3  | X  | Merge PR to main  | X  |
 | Need to merge a feature/fix to v2  | X | Merge PR to main, create backport and merge PR to v2  | Ensure PR was merged to main & v2   |
@@ -55,11 +55,24 @@ Given that main is v3, beta is v2, and release stable is v1;
 
 - What if I forget to backport a release feature?
 
-    If the PR is tagged by the lead/dev, relman will monitor their corresponding release and ping about any tagged PRs with no backport. They will either create it, ping you to create it, or remove the tag.
+    If the PR is tagged by the Product Manager/Dev, Relman will monitor their corresponding release and ping about any tagged PRs with no backport. They will either create it, ping you to create it, or remove the tag.
 
 - What branch are weekly releases for?
 
      Weekly releases are always for the stable release. (In this case v1)# 
+
+- How do I backport?
+    
+     You can backport to one or more branches by using the mergify command.
+     > @Mergifyio backport <branch name> <branch name 2>
+
+- Do I need to set someone from relman as a reviewer on my backport for a weekly release (v1)?
+     
+     No.  Relman already looks at the PRs that are targeting the release branch. The PR is most likely expected since it is targeting a weekly release and there is a corresponding Jira ticket. If the PR is not expected, Relman will reach out to ask about it.
+
+- I created a backport to a release branch for a weekly release (v1), why is my backport PR still open?
+    
+     Relman generally merge PRs closer to the build and release date for a weekly dot release. In the event of an urgent unscheduled release to fix a severe issue, it is preferable to have no other changes already in the release branch that would risk getting a release out.
 
 # Hard Freeze Tasks
 ## [Release management] Preparing hard freeze
