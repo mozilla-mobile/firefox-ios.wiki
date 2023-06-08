@@ -40,6 +40,27 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 - Release management can handle the PI request updates since the number of back ports are normally low in those rapid release builds. 
 - For back port on rapid releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev just makes sure the back port is in a mergeable state, tagging the PR with the `weekly-release` label. The dev will be told to create the back port either by product or release management.
 
+#### Matrix of decision
+Given that main is v3, beta is v2, and release stable is v1;
+| What?  | Lead will | Dev will  | Relman will | 
+| ------------- | ------------- | ------------- | ------------- |
+| Need to merge a feature/fix to v3  | X  | Merge PR to main  | X  |
+| Need to merge a feature/fix to v2  | X | Merge PR to main, create backport and merge PR to v2  | Ensure PR was merged to main & v2   |
+| Need to merge a feature/fix to v1 (pre-release or dot release)  | Tag with ‘weekly release’ in jira, notify the developer to create the backports  | Merge PR to main, create backport PR to v2 & v1 (you can use mergify with a single command) | Ensure both backports are created & merge them, add  <release tag> to the jira ticket  |
+| Something is already tagged “Weekly release” (this is always for a v1 release)  | X  | Merge PR to main, create backport PR to v2 & v1   | Notify developers to create the backports, ensure both backports are created, & merge them at the appropriate time for the dot release (Decide which dot release .1, .2, etc.) |
+
+- What if I forget to backport one of the branches?
+
+    Relman will monitor anything going to the release branches (v1 & v2) and ensure the backport is created. They will either create it or ping you to create it.
+
+- What if I forget to backport a release feature?
+
+    If the PR is tagged by the lead/dev, relman will monitor their corresponding release and ping about any tagged PRs with no backport. They will either create it, ping you to create it, or remove the tag.
+
+- What branch are weekly releases for?
+
+     Weekly releases are always for the stable release. (In this case v1)# 
+
 # Hard Freeze Tasks
 ## [Release management] Preparing hard freeze
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
