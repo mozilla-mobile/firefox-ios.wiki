@@ -5,14 +5,16 @@ The theming system aims at providing an easy way for developers to find and use 
 The `ThemeManager` manages and saves the current theme. By default it's set to be the OS theme (light or dark) but can be changed overridden by the user in the settings either through brightness or selecting directly the wanted theme. Another way to set the theme is through night mode. By selecting night mode we automatically apply the dark theme on the application (as well as in webviews but that is related to night mode and not the theme itself).
 
 ## How to implement theming in code 
-#### A. UIView & UIViewController
+#### A. UIView & UIViewController (UIKit)
 
-From a developer perspective, theming is applied with view controllers. View controllers holds references to views which are theme. 
+From a developer perspective, theming is applied with view controllers. View controllers hold references to views which are theme. No other classes else than view controllers should be `Themeable` and listen to theme changes.
 
-1. First step in applying the theming system is to make your view controller follow the `Themeable` protocol. Preferably the `themeManager` and `notificationCenter` variables needs to be init injection so they're easier to integrate with unit tests.
+1. First step in applying the theming system is to make your view controller follow the `Themeable` protocol. Preferably the `themeManager` and `notificationCenter` variables needs to be `init` injection, so they're easier to integrate with unit tests.
 2. You should then in `viewDidLoad` have a call to `listenForThemeChange(view)`. This will make sure your view controller's `applyTheme` method will be called when there's a theme change inside the application. 
-3. Make any of your views follow the `ThemeApplicable` protocol. This protocol has a `applyTheme(theme:)` method that will be called automatically from the view controller when a theme change happens. This will not be called on cell/view creation, though so you need to make sure it's called once at init/configuration time. 
+3. Make your views hold inside this VC follow the `ThemeApplicable` protocol. This protocol has a `applyTheme(theme:)` method that will be called automatically from the view controller when a theme change happens. This will not be called on cell/view creation, though so you need to make sure it's called once at init/configuration time, but if we change the theme while the view is already existing the theme should be changed automatically.
 4. Use `applyTheme(theme:)` to setup any labels, buttons, background view, spinners, borders, shadows colors. 
+
+Note; Make sure you don't resolve the `themeManager` object from `UIViews`.
 
 #### B. SwiftUI View
 
