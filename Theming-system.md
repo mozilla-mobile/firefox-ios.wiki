@@ -84,9 +84,9 @@ struct SampleView: View, ThemeApplicable {
 ```
 
 ## Migrating from legacy theming to the new theming system
-- Remove any conformance to `NotificationThemeable`
+- Remove any conformance to `LegacyNotificationThemeable`
 - Views/cells shouldn't register for `.DisplayThemeChanged`. Only the view controller should be notified with notifications.
 - There should be no more calls to `UIColor.Photon` or `UIColor.theme`.
-- LegacyThemeManager should also not be used.
+- `LegacyThemeManager` should also not be used.
 
 This is an [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/12289) of a migration from legacy to new theming system for wallpaper selectors. The PR is for a small section of the app, so easier to understand than let's say the [homepage migration PR](https://github.com/mozilla-mobile/firefox-ios/pull/12254).
