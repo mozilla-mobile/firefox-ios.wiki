@@ -4,6 +4,15 @@ The theming system aims at providing an easy way for developers to find and use 
 ## How theming works
 The `ThemeManager` manages and saves the current theme. By default it's set to be the OS theme (light or dark) but can be changed overridden by the user in the settings either through brightness or selecting directly the wanted theme. Another way to set the theme is through night mode. By selecting night mode we automatically apply the dark theme on the application (as well as in webviews but that is related to night mode and not the theme itself).
 
+### Don't
+- Don't add tokens for new colors in the Theme protocol if it's not in the [iOS mobile theme](https://www.figma.com/file/pEyGeE4KV5ytYHeXMfLcEr/Mobile-Styles?node-id=1594%3A15808).
+- Don't use Firefox colors directly in code (aka, no FXColors.aColor should ever be referenced directly. Colors needs to be themed). 
+
+### Do
+- Do ask designers if a color in a design you need to implement is not in the mobile theme.
+- Do use .clear color directly in code, this color isn't themed.
+- For any image that requires theming, use `ThemeType` `getThemedImageName(name:)` method. Your image might need renaming to follow convention of adding `_dark` into the name of a dark themed image. Please use [ImageIdentifiers](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60#imageidentifiers) for image name.
+
 ## How to implement theming in code 
 #### A. UIView & UIViewController (UIKit)
 
@@ -73,15 +82,6 @@ struct SampleView: View, ThemeApplicable {
     }
 }
 ```
-
-### Don't
-- Don't add tokens for new colors in the Theme protocol if it's not in the [iOS mobile theme](https://www.figma.com/file/pEyGeE4KV5ytYHeXMfLcEr/Mobile-Styles?node-id=1594%3A15808).
-- Don't use Firefox colors directly in code (aka, no FXColors.aColor should ever be referenced directly. Colors needs to be themed). 
-
-### Do
-- Do ask designers if a color in a design you need to implement is not in the mobile theme.
-- Do use .clear color directly in code, this color isn't themed.
-- For any image that requires theming, use `ThemeType` `getThemedImageName(name:)` method. Your image might need renaming to follow convention of adding `_dark` into the name of a dark themed image. Please use [ImageIdentifiers](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60#imageidentifiers) for image name.
 
 ## Migrating from legacy theming to the new theming system
 - Remove any conformance to `NotificationThemeable`
