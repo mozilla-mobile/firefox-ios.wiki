@@ -1,39 +1,39 @@
-The [Notification Service](https://developer.apple.com/documentation/usernotifications/modifying_content_in_newly_delivered_notifications) extension is a an app extension that allows Firefox iOS to intercept encrypted payloads from [Autopush](https://autopush.readthedocs.io/en/latest/), decrypting them, and possibly modifying them before displaying them to the user.
+The [Notification Service](https://developer.apple.com/documentation/usernotifications/modifying_content_in_newly_delivered_notifications) extension is an app extension that allows Firefox iOS to intercept encrypted payloads from [Autopush](https://autopush.readthedocs.io/en/latest/), decrypting them, and possibly modifying them before displaying them to the user.
 
-This document will cover how the Notification Service is setup, its interaction with both the Autopush and Firefox Accounts system to deliver send tabs.
+This document will cover how the Notification Service is set up, and its interaction with both the Autopush and Firefox Accounts systems to deliver send tabs.
 
-The document will also cover how it's possible to extend the notification service and push to support other, non Firefox Accounts related push notifications.
+The document will also cover how it's possible to extend the notification service and push to support other, non-Firefox Accounts related push notifications.
 
 
 ## Requirements
-To understand why the Notification Service and push work the way they do today, it's important to understand some of the constraits around how Firefox Accounts delivers push notifications.
+To understand why the Notification Service and push work the way they do today, it's important to understand some of the constraints around how Firefox Accounts delivers push notifications.
 
 Firefox Accounts leverages the [Autopush](https://autopush.readthedocs.io/en/latest/) infrastructure to deliver push notifications. Because it uses Autopush, **Firefox Accounts delivers encrypted payloads to the user, that need to be decrypted before being displayed.**
 
 ## How a Push Notification is delivered to the User
 
 The above requirement thus requires that the application:
-1. **Register with Autopush**, and recieve a unique URL to pass to Firefox Accounts so Firefox Accounts can send push notifications to the appllications.
-2. **Generate a public/private encryption key pair** to be used to encrypt the communication from Firefox Account to the application.
+1. **Register with Autopush**, and receive a unique URL to pass to Firefox Accounts so Firefox Accounts can send push notifications to the applications.
+2. **Generate a public/private encryption key pair** to encrypt the communication from Firefox Account to the application.
 3. **Deliver the public encryption key to Firefox Accounts.**
 4. **Persist the private encryption key.**
-5. When Firefox Accounts sends a push notification to Autopush, it will encrypt the message using the public key it recieved from the application.
+5. When Firefox Accounts sends a push notification to Autopush, it will encrypt the message using the public key it received from the application.
 6. Autopush will send the encrypted push notification to Apple's notification service, which will deliver the encrypted notification to the app.
 7. The application would then **intercept the push notification** as delivered by [APNS](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/sending_notification_requests_to_apns), **decrypt it using a private key that was persisted earlier**
 8. The application would then **display the notification**
 
 At the bottom of this document is a sequence diagram visualizing the above interactions.
 
-Step 7 above is what is done by the Notification Service, because Apple requires that if the application would like to modify the content of a push notification before displaying to the User, the application must use a Notification Service app extention.
+Step 7 above is what is done by the Notification Service because Apple requires that if the application would like to modify the content of a push notification before displaying it to the user, the application must use a Notification Service app extension.
 
-There is some additional complexity in Step 7 this document will cover next, particularly that **Send Tabs aren't delived directly through the push notification**, instead, the push notification carries the send tab's index - so the notification service must query Firefox Accounts to get the actual tab's URL and title.
+There is some additional complexity in Step 7 this document will cover next, mainly that **Send Tabs aren't delivered directly through the push notification**, instead, the push notification carries the send tab's index - so the notification service must query Firefox Accounts to get the actual tab's URL and title.
 
 ## How a Send Tab is delivered to the User, then opened by the application
 Send tabs are a form of [Device Commands](https://mozilla.github.io/ecosystem-platform/relying-parties/how-tos/device-registration#device-commands). At the time of this document, they are the only device command used by Firefox.
 
-Device commands don't carry their payload, instead, they carry an index to where the application can requrest their payload. For example, for send tab, the push notification (after it's decrypted by push) can look like the following:
+Device commands don't carry their payload, instead, they carry an index to where the application can request their payload. For example, for send tab, the push notification (after it's decrypted by push) can look like the following:
 
-```json
+```js
 {
   version: 1,
   command: "fxaccounts:command_received",
@@ -45,15 +45,15 @@ Device commands don't carry their payload, instead, they carry an index to where
 }
 ```
 
-The application must then query the `url` to recieve the content of the actual tab (there is a second layer of encryption there, but that's out of scope for this document).
+The application must then query the `url` to receive the content of the actual tab (there is a second layer of encryption there, but that's out of scope for this document).
 
 Due to how device commands work, the Notification Service will need to send a network request to Firefox Accounts to retrieve the content of the tab.
 
-Finally, after the notification service has recieved the tab it needs to do the following:
-1. Display the tab's URL to the user
+Finally, after the notification service has received the tab it needs to do the following:
+1. Display the tab's URL to the user as a push notification
 2. Ensure that once the user opens the app, the URL will be opened
 
-Displaying the tab to the user is simply passing the tab's information to a handler provided by a native API. Ensuring that the app opens the URL is slightly more complicated, as it requires the notification service to pass data to the main process.
+Displaying the tab as a push notification to the user is passing the tab's information to a handler provided by a native iOS API. Ensuring that the app opens the URL is slightly more complicated, as it requires the notification service to pass data to the main process.
 
 ### How the Notification Service ensures the App opens a send tab
 
@@ -62,18 +62,18 @@ In order to retrieve device command data (i.e send tab), the application must:
 2. Provide an `index` to which command(s) to retrieve
 3. Provide a `limit` to the number of command(s) to retrieve.
 
-**The application persists the index of the command it retrieved lasts** and regularly hits the Firefox Accounts endpoint to retrieve any tabs it missed. The application will trigger this request if either:
+**The application persists the index of the command it retrieved lasts** and regularly hits the Firefox Accounts endpoint to retrieve any missed tabs. The application will trigger this request if either:
 - It has been 24 hours since the last request, or
-- The notification service has explicitly indicated that there is device command to retrive
+- The notification service has explicitly indicated that there is a device command to retrieve
 
 
 Additionally, the application will **attempt** to trigger the request:
 - On every startup
-- Every time the app is put on the foreground
-- When a notification is recieved while it is on the forground
+- Every time the app is put in the foreground
+- When a notification is received while it is in the foreground
 - Every sync
 
-It's important to note that the network request will only truely be triggered if one of the two conditions listed above are true (i.e the 24 hour timeout, or an explicit notification)
+It's important to note that the network request will only truly be triggered if one of the two conditions listed above is true (i.e the 24-hour timeout, or an explicit notification)
 
 
 Additionally, **this request duplicates the request the notification service already made**, when the notification service retrieved the tab's information to display to the user.
@@ -87,7 +87,7 @@ The above can be visualized in a diagram below
 
 
 ## Diagrams
-### How a push notification is delievered to the User
+### How a push notification is delivered to the User
 #### Key generation
 ```mermaid
 sequenceDiagram
@@ -164,5 +164,5 @@ deactivate F
 ## Links
 - [Notification Service](https://developer.apple.com/documentation/usernotifications/modifying_content_in_newly_delivered_notifications)
 -  [Autopush](https://autopush.readthedocs.io/en/latest/)
--  [APNS](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/sending_notification_requests_to_apns),
+-  [APNS](https://developer.apple.com/documentation/usernotifications/setting_up_a_remote_notification_server/sending_notification_requests_to_apns)
 -   [Device Commands](https://mozilla.github.io/ecosystem-platform/relying-parties/how-tos/device-registration#device-commands)
