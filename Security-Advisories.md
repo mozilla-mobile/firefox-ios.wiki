@@ -59,10 +59,11 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 - `cd ../foundation-security-advisories-private`
 - `./check_advisories.py --all`
 
-### Add and commit the file:
+### Add and commit the file
+- Create a new branch for your changes
 - `git add announce/2022/mfsa-<xx>.yml`
 - `git commit -m “Advisories for iOS Release Foo”`
-- `git push origin`
+- Create a PR with those changes, tagging @tritter for review.
 
 ### Await Apple approval of App
 Once the release has been made, the next step can be done which is to publish the advisories.
