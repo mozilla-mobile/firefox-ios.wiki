@@ -44,6 +44,10 @@ In the current codebase there are many anti-patterns used consistently throughou
 ## New Patterns
 Some new patterns we are working on introducing into the project are Redux and the coordinator pattern.
 
+### SwiftUI vs UIKit
+When faced with the choice between SwiftUI and UIKit, refer to the attached decision tree diagram to determine the appropriate approach for your specific project needs.
+![SwiftUI Decision Tree](https://github.com/mozilla-mobile/firefox-ios/assets/8919439/d8d2a196-9afb-4ce9-bb19-d1c667bd9fc4)
+
 ### Navigation & Coordinators
 Work is ongoing to incorporate coordinators, see the link below on how to make use of these during development.
 - [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
