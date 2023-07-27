@@ -52,10 +52,20 @@ The documentation found here is best thought of as an informative mental map of 
 - [How to Use the Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
 
 ### Testing
+- [How to write Unit tests]()
+- [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
+
+#### UI tests
+- [Writing your first XCUI test](https://github.com/mozilla-mobile/firefox-ios/wiki/Writing-a-first-XCUI-test-from-the-scratch)
+- [Screenshot Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Screenshot-Tests)
+- [FxScreenGraph and XCUITest](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest)
+- [Sync Integration Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Sync-Integration-Tests)
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
+- [Performance Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Performance-Tests)
 
 ### Telemetry
 - [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
+- [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
 
 ### Logging
 - [Logging Strategy](https://github.com/mozilla-mobile/firefox-ios/wiki/Logging-Strategy)
