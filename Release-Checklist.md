@@ -15,19 +15,25 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
     - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge in `main`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/14732)
 3. Notify the dev team that they can start the new Nightly development cycle per the steps given in the next section ⬇️
 4. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
-5. Change the branch in the scheduled beta build to `release/v[beta_version]`:
+5. Pin the Application Services version in the release branch:
+    - In [Client.xcodeproj/project.pbxproj](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client.xcodeproj/project.pbxproj) set the `rust-components-swift` `version` to [major-version].0.0
+    - In [Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) set the `rust-components-swift.git` `revision` to the commit hash for the swift release and `version` to [major-version].0.0
+        - The commit hash is found in the corresponding swift release in [rust-components-swift/releases](https://github.com/mozilla/rust-components-swift/releases)
+    - Create a commit named `Upgrades appservices to [major-version].0` for this change.
+    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge in main. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/15313)
+6. Change the branch in the scheduled beta build to `release/v[beta_version]`:
     - View the [firefox-ios app](https://app.bitrise.io/app/6c06d3a40422d10f) in BitRise.
     - Expand the `Scheduled` list.
     - Click the settings button for `SPM_Deploy_Prod_Beta`.
     - Select `Edit Scheduled Build`.
     - Change the `Branch` to `release/v[beta_version]`.
     - Click `Save Changes`.
-6. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
-7. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
-8. Add the Internal Group to the TestFlight build to start the iOS review.
-9. Create a PI request in Jira for Firefox-iOS `v[beta_version]`
+7. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
+8. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
+9. Add the Internal Group to the TestFlight build to start the iOS review.
+10. Create a PI request in Jira for Firefox-iOS `v[beta_version]`
     - Use [this](https://mozilla-hub.atlassian.net/browse/QA-1894) as an example.
-10. Post in `#firefox-ios-releases` channel the PI request link, so devs have access to update it
+11. Post in `#firefox-ios-releases` channel the PI request link, so devs have access to update it
 
 
 ## [Dev team] Handle release Branch support tasks
