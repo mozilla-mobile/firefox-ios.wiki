@@ -25,7 +25,8 @@ You should add the code under the `ComponentLibrary` folder in `BrowserKit`, fol
 
 #### Guidelines for components
 1. Image identifiers should come from the `StandardImageIndentifiers`. If the image isn't standard, then it's probably a feature component that shouldn't live in Component Library.
-1. Accessibility identifiers should be customizable and injected from the Client application. Each identifiers needs to be unique whenever the component is reused. Injection should happen through the view model.
+1. Accessibility identifiers should be customizable and injected from the Client application. Each identifier needs to be unique whenever the component is reused. Injection should happen through the view model.
+1. Accessibility labels should be customizable and injected from the Client application. Injection should happen through the view model.
 1. Localized strings and accessibility labels should be injected from the Client application, since translations live there. Injection should happen through the view model.
 1. Prefer having a `configure` method on the component rather than making properties public. This will ensure we have a standard way of using components. This will make code easier to maintain and understand over time.
 1. Ensure your component behaves properly with `Dynamic Type`. This means the component should be able to resize itself dynamically depending on its content size, and cannot have fixed height under any circumstances. Constraints should be done for that in all directions (top, bottom, trailing, leading). If you find yourself using a center constraint, you should make sure this is indeed needed and works properly (hint, extra work needs to be done if you center things only, the component won't behave properly otherwise).
