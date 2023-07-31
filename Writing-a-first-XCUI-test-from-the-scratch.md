@@ -1,73 +1,66 @@
-## Configure the repo
-Firstly, get the repo: 
-`git clone https://github.com/mozilla-mobile/firefox-ios.git`
+# Configure the repository
 
-And follow the instructions in the README to get the project working.
+From the Firefox iOS’s repository, you should [fork the repository](https://docs.github.com/en/get-started/quickstart/fork-a-repo) and work from your own fork.
 
-The correct origin has to be configured:
- 
-`git remote -v` , should look like:
+Then you can get the source from your own forked repository:
 ```
-origin    git@github.com:mozilla-mobile/firefox-ios.git (fetch)
-origin    git@github.com:mozilla-mobile/firefox-ios.git (push)
+git clone https://github.com/<username>/firefox-ios.git
 ```
 
-If not, the origin has to be set:
+The remote setting given by git remote -v should be the following:
+```
+origin    https://github.com/<username>/firefox-ios.git (fetch)
+origin    https://github.com/<username>/firefox-ios.git (push)
+upstream    https://github.com/mozilla-mobile/firefox-ios.git (fetch)
+upstream    https://github.com/mozilla-mobile/firefox-ios.git (push)
+```
+If the origin and the upstream is not set as above, they could be set manually. If both origin and upstream are set properly, please skip the rest of this section and proceed to the next step.
 
-`git remote add origin git@github.com:mozilla-mobile/firefox-ios.git`
+## Setting Github repository’s origin and upstream
 
-If there is an error telling that origin already exists then remove it first:
-
+The `origin` and `remote` can be added via the command line:
 ```
 git remote remove origin 
-git remote add origin git@github.com:mozilla-mobile/firefox-ios.git
+git remote remove upstream
+git remote add origin https://github.com/<username>/firefox-ios.git
+git remote add upstream https://github.com/mozilla-mobile/firefox-ios.git
 ```
 
-## Set you ssh keys up
-In order to be able to push to the repo, your ssh keys have to be correctly set up and configured.
-To do that follow the instructions here: 
-https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#generating-a-new-ssh-key
+# Compile the code
 
-Once created on your laptop, upload them to your github account:
-https://help.github.com/articles/adding-a-new-ssh-key-to-your-github-account/
+Follow the instructions in the [README](https://github.com/mozilla-mobile/firefox-ios) to download XCode, install the software tools and get the project running.
 
-## Pick the test to write
-To keep track of the work and know in which test is working each one if any, there is a backlog for the test(s) or work related to tests that can be picked to work on:
-https://github.com/mozilla-mobile/firefox-ios/projects/2
+# Set up ssh keys
 
-Once one is chosen, assign it to yourself. If there is a new test or test suite for a new feature or feature not covered and there is not a bug for it, open it. 
-On Github, create a [new issue](https://github.com/mozilla-mobile/firefox-ios/issues) if it does not exists already. 
-When the PR is ready, it should mention the issue.
+All commits must be verified. In order to be able to push to the repo, your ssh keys have to be correctly set up and configured. You have to [generate an ssh key](https://help.github.com/articles/generating-a-new-ssh-key-and-adding-it-to-the-ssh-agent/#generating-a-new-ssh-key) and [upload the ssh key](https://docs.github.com/en/authentication/connecting-to-github-with-ssh/adding-a-new-ssh-key-to-your-github-account) to Github.
 
-## Create a new branch for the test
-As seen above the new test has a bug associated. Its number is always used for creating the branch.
-But, before creating the branch is a good practice to be sure you are in main and that it is updated.
-`git branch` will show you where you are.
+# Create a new branch for the test
 
-And to have it updated:
+The branch name always contains the Jira ticket number. It should be created after the main branch is updated.
+```
+git pull origin main
+git branch MTE-xxx-my-new-test
+git checkout MTE-xxx-my-new-test
+```
 
-`git pull origin main`
+# Write the test
 
-`git log`
+We use [XCode](https://developer.apple.com/xcode/) for writing and executing tests.
 
-Once the latest commit is shown in the log, we can create the new branch:
-`git checkout -b "Issue####-IssueTitle"`
+We always use the Fennec [scheme](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests) for the Smoke Tests and `Fennec_Enterprise_XCUITests` scheme for the Full Functional Tests.
 
-## Write the test
-Please read the good practices for creating automated tests [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests#criteria-for-automation-best-practices) before starting.
-Also a reading about the [XCUITest environment](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests) would be helpful
+## New test on existing test suite
 
-### New test on existing test suite
-- Go to the test suite folder and add a new test like:
+Open an existing file and add a new test. All test names start with “test”.
 ```
 func testNameOfTest() {
      // Add your test here
 }
 ```
 
-### New test on a new test suite
-- Go to XCUITests folder, click on right button, New file, then choose Swift option and choose the test suite name.
+## New test on a new test suite
 
+Right click the XCUITest folder, select New file from the menu, choose Swift option from the modal and enter the test suite name.
 A new file will be created with that name. It has to have this structure:
 ```
 /* This Source Code Form is subject to the terms of the Mozilla Public
@@ -86,100 +79,45 @@ class NameofTestSuiteTest: BaseTestCase {
 }
 ```
 
-Once the test(s) is(are) created it is necessary to check that they run correctly locally on Xcode before creating the PR. Be sure you run them for both platform iPhone and iPad and several times to be sure the test is stable.
+Once the test(s) is(are) created it is necessary to check that they run correctly locally on XCode before creating the PR. Be sure you run them for both iPhone and iPad and several times to be sure the test is stable.
 
-## Guidelines to create the PR
-Once the changes are done it's time to create the PR.
-First, the files in which there had been changes have to be added.
-To be sure in which files there had been changes type this to get the list:
-`git status`
+# Create the pull request
 
-To be sure about the changes:
-`git diff`
+Once the changes are done, it's time to commit the changes and create the PR.
 
-To add the files(checking the list given by git status):
-`git add nameOfFile`
-
-Once the files are added it's necessary to commit the changes:
-`git commit -m "commit message"`
-
-It’s desired  to call the first commit as `"Issue ##### - Title of the issue"`
-
-Then the changes can be pushed with:
-`git push origin branchName`
-
-## Github
-Once the PR is pushed, it will appear on Github. Go to Code tab in the repo:
-
-It is necessary to tap on _Compare & PR_ to create it.
-Add a small description about what the PR does, add the issue it is fixing, like `Fixes #1111` then and tap on Open.
-Ask for review on github.
-Reviewer will leave comments that will have to be addressed in future commits.
-
-## Check the PR test results on BB
-Once the PR is created BB runs the build for it. By default it runs the Fennec schema. That means that the XCUITests do not run. Before merging it would be good to assure that the tests also work on BB. To be able to check it the schema has to be changed. 
-Please follow these steps for that.
-
--On BB look for your branch and tap on the Gear icon
-
--Select the XCUITests schema to run the tests
-
--Then go to Test Settings on the left side of the screen and select the device where tests will run in Configure menu, close the window and tap on Build Now
-
-## Guidelines to merge
-In theory merging is simply. When all checks (BuddyBuild and Github) are green and there is only one commit, just pressing the Squash & Merge button will be enough. 
-
-But usually there are more than one commit. It is a good practice to leave only one before merging. For doing that is necessary to squash the commits.
-
-## Squashing commits
-Firstly check how many commits there are in github, in case all commits are already there, then do:
-
-`git rebase -i HEAD~CommitsNumber`
-
-For example,
-
-`git rebase -i HEAD~2`
-
-If there is one more commit still pending to push (check with git log), push it or add it to the count above before the rebase.
-
-A vi editor will be open. Like:
+First, examine the changes. Ensure that the new files are added and the changes only exist in the files intended:
 ```
-pick a6b652022 Bug 1492496 - XCUITests: Re-enable Drag&Drop tests
-pick 1c44d5033 Fixing a typo in the tests
-
-# Rebase 800098850..3b75a52ba onto 800098850 (4 commands)
-#
-# Commands:
-# p, pick = use commit
-….
+git diff
+git add <new file>
+git status
 ```
 
-Tap on _esc_ and then _i_ to start editing.
-The pick word has to be changed by squash for all those commits we want to rebase. Usually the first one is kept and the other changed:
+Commit and push the changes:
 ```
-pick a6b652022 Bug 1492496 - XCUITests: Re-enable Drag&Drop tests
-squash 1c44d5033 Fixing a typo in the tests
+git commit -m “<commit message>”
+git push
 ```
 
-Then tap on _esc_ again and type _:wq_ to save the changes
+Open [Firefox iOS Github repository](https://github.com/mozilla-mobile/firefox-ios). Push Compare & pull request button from the yellow banner near the top of the page. 
 
-Another vi editor will be open, this time is to change or not the comments added. Similarly to edit the file tap on esc and then i to start if you want to change/remove any line. Usually if there are too many comments it is good to remove them and leave only the important ones. Only uncommented lines (not starting with # will be shown)
+The Compare Changes screen should appear. Fill in the title and a description for the pull request. Note that the title must follow the [Pull Request Naming Guide](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide). The description of the pull request should use the [template](https://github.com/mozilla-mobile/firefox-ios/blob/main/PULL_REQUEST_TEMPLATE). 
 
-Again when finished tap _esc_ and _:wq_. To exit without changes type _:q!_
+Ensure that at least _fxios automation_ is listed as one of the reviewers. This is the group of developers owning the XCUITests.
+Push the “Create pull request” button below the pull request’s description.
 
-When doing this, in order to push the changes is necessary to add _--force_
-`git push origin branchName --force`
+# Check the pull request’s result on Bitrise
 
-Be careful with --force since it can remove work from other people, be sure to be in your branch and the correct branch to push the changes.
+Once the pull request is created, open Bitrise’s [firefox-ios](https://app.bitrise.io/app/6c06d3a40422d10f) project’s page.
+Under the PR builds are waiting for approval section, find your newly created pull request. Push the “Approve and run build” button to start the pipeline.
 
-Once there is only one commit and all the checks are green, it can be merged by tapping on Squash & Merge button.
+When the pipeline is finished, you can find the result from firefox-ios project’s page on Bitrise as well as from the pull request’s page on Github.
 
-Although it does not look complicated is frequent to screw things up when squashing commits. In that case use:
-`git rebase --abort`
+# Merge the pull request
 
-Usually there is always a solution that depends on how the things were screwed up but as a general fix the better option is to copy the changes and create a new PR.
+The pull request could be merged when all checks on Github and Bitrise passed. Push the Squash and Merge button from the Github pull request’s page.
 
-## Update the Issue
-When the PR is merged, if it had the Fix #Issue number, the issue should be automatically closed. If not, go to it and closed it by adding the PR info that fixes it
+If one or more checks failed, please investigate the cause. Both Github and Bitrise provide logs.
 
+# Update the Issue
 
+When the pull request is merged, put the Jira ticket’s status to “Done”.
