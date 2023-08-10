@@ -49,7 +49,8 @@ The documentation found here is best thought of as an informative mental map of 
 - [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
 
 ### Localization
-- [How to Use the Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
+- [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
+- [Import and Export with Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
 
 ### Testing
 - [How to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-write-unit-tests)
