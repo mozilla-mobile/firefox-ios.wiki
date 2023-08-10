@@ -1,10 +1,9 @@
 # Overview
 The following document gives a step by step guide for the string localization process, meaning the import and the export of strings and their translations in our project. For documentation on how to add strings in the repo, please look into the [related wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings).
 
-## Important note
-Be aware that manual string import and export shouldn't be done anymore. They both need to happen through Github actions. 
-
 ## Github action import process
+The string import refers to the import of strings from the l10n repository to the Firefox for iOS repository. The string export refers to the reverse action, which is to export strings from the Firefox for iOS repository to the l10n repository. Both of those actions are handled by Github actions. The import action lives in Firefox for iOS, while the export action lives in the l10n repository. The Firefox for iOS team is responsible of reviewing the import PRs opened towards main and releases.
+
 ### Import
 String import from the [firefoxios-l10n](https://github.com/mozilla-l10n/firefoxios-l10n) repository happens once a week and points to the `main` branch. The Github action opens a PR, which then needs to be reviewed and merged by the developer team. Importing strings can also be done by pointing to a certain branch. For example, on hard freeze a string import can be triggered by running the [`Create a PR with changes after importing strings`](https://github.com/mozilla-mobile/firefox-ios/actions/workflows/import-strings.yml) workflow, and writing down the targeted version of the branch as shown in following picture:
 
