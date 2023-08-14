@@ -27,11 +27,13 @@ public static let TurnOnNotificationsTitle = MZLocalizedString(
 ```
 
 # How to modify a string
-> The following applies only to strings you modify that were already exported to the l10n repository. If they weren't exported you can modify the `value` only (please check with the l10n team to confirm it wasn't exported). 
+> The following applies only to strings you modify that were already exported to the l10n repository + to strings that needs new `keys`. If they weren't exported you can modify the `value` only (please check with the l10n team to confirm it wasn't exported). Please see below explanation about the `key` to see if this applies to you.
 
-Modifying a string means we need to modify at least two part of the `MZLocalizedString`, the `key` and the `value`. Sometimes the comment will also need to be adjusted, so please make ensure the comment still make sense following the string update. When modifying a string, we will create a new version of that string in the same `struct`, making sure to keep the old version of that string alive until the version it was last used in is released on the App Store.
+Modifying a string means we normally need to modify at least two part of the `MZLocalizedString`, the `key` and the `value`. If you are changing a string such that its meaning has changed, you must update the key. If your changes are relevant only for English — for example, to correct a typographical error or to make capitalization consistent — then there is generally no need to update the `key`. There is a gray area between needing a new `key` or not. In some cases, it will be necessary to look at all the existing translations to determine if a new `key` would be beneficial. You should always reach out to the l10n team in case of doubt. Furthermore, the comment could also need to be adjusted, so please make ensure the comment still make sense following the string update. 
 
 ## Steps
+> When modifying a string with a new `key`, we will create a new version of that string in the same `struct`, making sure to keep the old version of that string alive until the version it was last used in is released on the App Store. If you don't change the `key`, then only change the value and you don't need to create a new string in the `struct`.
+
 1. Create a new `MZLocalizedString` below the old version of this string, modifying its `key` and `value`. You cannot modify the `value` only, since we need a new `key` for the string to be exported.
 1. Modify the older string version by adding the `lastUsedInVersion` property, and modifying its name to avoid conflict in our strings file.
 
