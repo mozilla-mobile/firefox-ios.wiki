@@ -7,9 +7,10 @@ The `ThemeManager` manages and saves the current theme. By default it's set to b
 ### Don't
 - Don't add tokens for new colors in the Theme protocol if it's not in the [iOS mobile theme](https://www.figma.com/file/pEyGeE4KV5ytYHeXMfLcEr/Mobile-Styles?node-id=1594%3A15808).
 - Don't use Firefox colors directly in code (aka, no FXColors.aColor should ever be referenced directly. Colors needs to be themed). 
+- Don't set colors by checking the theme type. Ex: `If theme == dark then use color #123456`
 
 ### Do
-- Do ask designers if a color in a design you need to implement is not in the mobile theme.
+- Do ask designers if a color in a design you need to implement is not in the mobile theme. This comment also applies if colors are in the mobile theme but under different tokens - i.e. the designer wants to use one token for light theme and another token for dark theme (this is a no-no).
 - Do use .clear color directly in code, this color isn't themed.
 - For any image that requires theming, use `ThemeType` `getThemedImageName(name:)` method. Your image might need renaming to follow convention of adding `_dark` into the name of a dark themed image. Please use [ImageIdentifiers](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60#imageidentifiers) for image name.
 
