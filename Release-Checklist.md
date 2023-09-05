@@ -32,10 +32,6 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 8. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
 9. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
 10. Add the Internal Group to the TestFlight build to start the iOS review.
-11. Create a PI request in Jira for Firefox-iOS `v[beta_version]`
-    - Use [this](https://mozilla-hub.atlassian.net/browse/QA-1894) as an example.
-12. Post in `#firefox-ios-releases` channel the PI request link, so devs have access to update it
-
 
 ## [Dev team] Handle release Branch support tasks
 1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Version` topic in the #ios-watercooler channel.
@@ -44,7 +40,6 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 4. Update Security Advisories if needed (see Security Advisories [page](https://github.com/mozilla-mobile/firefox-ios/wiki/Security-Advisories).
 
 ### Notes for Rapid releases
-- Release management can handle the PI request updates since the number of back ports are normally low in those rapid release builds. 
 - For back port on rapid releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev just makes sure the back port is in a mergeable state, tagging the PR with the `weekly-release` label. The dev will be told to create the back port either by product or release management.
 
 #### Matrix of decision
@@ -88,19 +83,18 @@ Given that main is v3, beta is v2, and release stable is v1;
 2. Check if there are any pending PRs.
 3. Sync with the iOS team for Hard Freeze.
 4. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
-5. Update PI request if there's been any changes since the last QA sign off.
-6. Verify that Firefox iOS release is available in TestFlight.
-7. Monitor for QA manual testing sign off for Firefox iOS.
-8. Add the External Beta Testers group to the TestFlight Build.
-9. Gather release notes.
-10. Submit Firefox iOS in the App Store for review.
+5. Verify that Firefox iOS release is available in TestFlight.
+6. Monitor for QA manual testing sign off for Firefox iOS.
+7. Add the External Beta Testers group to the TestFlight Build.
+8. Gather release notes.
+9. Submit Firefox iOS in the App Store for review.
 
 ## [Dev team] Supporting the release tasks
 1. Fix Release Blockers raised by the QA team. As QA regression tests, they'll open GitHub issues. Watch for new issues and ask Product which could be release blockers. After QA is done testing, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed and back ported. See section about [back ports](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist/_edit#back-port) for more information.
 2. Monitor crash rate through Xcode and Sentry.
 
 ### Back port
-Make sure to mark any tickets you back port with the proper `fix version` field in the Jira ticket, and mention any particularities QA need to be careful about when testing. Release management won't update the PI request with comments on what was back ported, so make sure you update the PI request with the latest information as well. Builds are preplanned each week to happen on Tuesday, Thursday and Sunday.
+Make sure to mark any tickets you back port with the proper `fix version` field in the Jira ticket, and mention any particularities QA need to be careful about when testing. Builds are preplanned each week to happen on Tuesday, Thursday and Sunday.
 
 If fixes are required - first merge to main, then use Mergify to uplift the change to the release branch. You need to comment `@Mergifyio backport release/vXXX` on the PR to uplift. Mergify will then open a PR pointing to the release branch for you. Build should be green before merging to release branch.
 
