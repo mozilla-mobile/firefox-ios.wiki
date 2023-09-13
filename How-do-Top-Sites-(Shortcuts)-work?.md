@@ -59,3 +59,9 @@ When first installing the application, we have default tiles called `SuggestedSi
 Once a user start navigating, the rest of the tiles spaces will get populated with every visit to a new website. Each time a user visit a website, the visit gets recorded in `RustPlaces`. When we fetch the frecency data from `RustPlaces`, we use the following function `func getTopFrecentSiteInfos(limit: Int, thresholdOption: FrecencyThresholdOption) -> Deferred<Maybe<[Site]>>` which can be found [here](https://github.com/mozilla-mobile/firefox-ios/blob/16ab745ade1a1a5502d728079a9c98f3b80d23eb/Storage/Rust/RustPlaces.swift#L482).
 
 For more information on what this query returns, please see the [Frecency Algorithm documentation](https://docs.google.com/document/d/10LRRXVGWWWcjEZIZ2YlEmuKkQqh2RaTclStFHNnPqQ8/edit)
+
+### Tiles precedence flow chart
+To help visualize the tiles precedence, here's a diagram.
+
+![Top sites tiles precedence](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/70d50a07-79a0-4a36-b731-1b97487a944c)
+
