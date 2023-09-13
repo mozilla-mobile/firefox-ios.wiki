@@ -54,6 +54,8 @@ We make sure no sponsored tiles click information appears in the following secti
 - History Highlights (Recently saved)
 This filtering is done through a search parameter, as defined in the `SponsoredContentFilterUtility`. 
 
+We also make sure that if a user has a default search engine of that website, we don't add a sponsored tile of that type. Example; a user has Youtube as their default search engine, then we won't show a sponsored tile of Youtube.
+
 #### Frecency tiles
 When first installing the application, we have default tiles called `SuggestedSite` that are set depending on the user's locale. Once a user start navigating, the rest of the tiles spaces will get populated with every visit to a new website. Each time a user visit a website, the visit gets recorded in the `SQLHistory` database. If a site was already visited, the date of its last visit will be updated. When we fetch the frecency data from the `SQLHistory` database, we use the following function `private func getFrecencyQuery(limit: Int, params: FrecencyQueryParams) -> (String, Args?)` which can be found [here](https://github.com/mozilla-mobile/firefox-ios/blob/c7d6da50b6f09d555e2dcf9020ecadd0b1429bad/Storage/SQL/SQLiteHistory.swift#L262).
 
