@@ -1,4 +1,4 @@
-Top sites are the sites that appears in the first section of the homepage as tiles. They are mostly used as shortcuts for users to quickly access their favourite sites, or show their most visited sites.
+Top sites are the sites that appear in the first section of the homepage as tiles. They are mostly used as shortcuts for users to quickly access their favorite sites, or show their most visited sites.
 
 ## Top sites tiles type
 There are currently a total of four different tile types in Top Sites:
