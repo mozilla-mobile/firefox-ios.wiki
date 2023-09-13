@@ -3,20 +3,33 @@ Top sites are the sites that appears in the first section of the homepage as til
 ## Top sites tiles type
 There are currently a total of four different tile types in Top Sites:
 1. Google tile
-2. Pinned tiles
-3. Sponsored tiles
-4. Frecency tiles
+2. Default suggested tiles
+3. Pinned tiles
+4. Sponsored tiles
+5. Frecency tiles
 Each tile type has precedence over other types, depending on the number of tiles we can show on a device. 
+
+### Telemetry
+There's different telemetry collected for tiles. Example with this [Looker dashboard](https://mozilla.cloud.looker.com/explore/firefox_ios/event_counts?qid=cO1hfLAUNm97CsQcRxFkb2&toggle=fil,vis).
+1. `Google` refer in this case to the Google tile
+2. `History-based` refers to the Frecency tiles
+3. `Sponsored` refers to the Sponsored tiles
+4. `Suggested` refers to the Default suggested tiles
+5. `User-Added` refers to the pinned tiles
+More context is given on all tiles below in subsequent sections of this page.
 
 ### Top sites layout
 The layout of the top sites section can change depending on the device it's shown in. There's two major factor affecting the number of tiles that will show:
 - The user preference on the number of rows, which can be set from the Settings menu
 - The device's screen width. Each tile space has a fixed width, and so we calculate the number of tiles that can fit inside a certain screen width to know how many tiles can show.
-When the layout of the homepage is setup and we know how many tiles we can show, we can then go down the path of figuring out which tiles has precedence over which tiles.
+When the layout of the homepage is setup, and we know how many tiles we can show, we can then go down the path of figuring out which tiles have precedence over which tiles.
 
 ### Tiles precedence
 #### Google tile
 The google tile is always the first tile to show in the section. It shows up as a pinned tile. It will be added if there's enough space to show. It will not be added if there's a greater number of pinned tiles than the number of tiles we can show. Once added, it will continue to be shown until the user decides to remove it (by long pressing on the tile a menu appears which enables the user to do so). The `GoogleTopSiteManager` manages this tile. Google tile has precedence over sponsored tiles and frecency tiles.
+
+#### Default suggested tile
+The default suggested tiles are tiles that are bundled in the application. This ensures there's always tiles that are shown in the top sites, even if the users don't have any history-based tiles or pinned tiles. 
 
 #### Pinned tiles
 A user can add pinned tiles in their top sites by visiting a website and selecting "Add to Shortcuts" from the menu. The user can also remove a pinned tile by long pressing the tile and selecting the related action for that. Pinned tiles have precedence over sponsored tiles and frecency tiles.
@@ -36,7 +49,6 @@ We make sure no sponsored tiles click information appears in the following secti
 This filtering is done through a search parameter, as defined in the `SponsoredContentFilterUtility`. 
 
 #### Frecency tiles
-When first installing the application, we have default tiles called `SuggestedSite` that are set depending on the user's locale. Once a user start navigating, the rest of the tiles spaces will get populated with every visit to a new website. Each time a user visit a website, the visit gets recorded in the `SQLHistory` database. If a site was already visited, the date of it's last visit will be updated. When we fetch the frecency data from the `SQLHistory` database, we use the following function `private func getFrecencyQuery(limit: Int, params: FrecencyQueryParams) -> (String, Args?)` which can be found [here](https://github.com/mozilla-mobile/firefox-ios/blob/c7d6da50b6f09d555e2dcf9020ecadd0b1429bad/Storage/SQL/SQLiteHistory.swift#L262).
-
+When first installing the application, we have default tiles called `SuggestedSite` that are set depending on the user's locale. Once a user start navigating, the rest of the tiles spaces will get populated with every visit to a new website. Each time a user visit a website, the visit gets recorded in the `SQLHistory` database. If a site was already visited, the date of its last visit will be updated. When we fetch the frecency data from the `SQLHistory` database, we use the following function `private func getFrecencyQuery(limit: Int, params: FrecencyQueryParams) -> (String, Args?)` which can be found [here](https://github.com/mozilla-mobile/firefox-ios/blob/c7d6da50b6f09d555e2dcf9020ecadd0b1429bad/Storage/SQL/SQLiteHistory.swift#L262).
 
 For more information on what this query returns, please see the [Frecency Algorithm documentation](https://docs.google.com/document/d/10LRRXVGWWWcjEZIZ2YlEmuKkQqh2RaTclStFHNnPqQ8/edit)
