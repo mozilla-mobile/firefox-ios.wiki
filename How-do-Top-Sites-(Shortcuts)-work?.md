@@ -22,7 +22,13 @@ More context is given on all tiles below in subsequent sections of this page.
 The layout of the top sites section can change depending on the device it's shown in. There's two major factor affecting the number of tiles that will show:
 - The user preference on the number of rows, which can be set from the Settings menu
 - The device's screen width. Each tile space has a fixed width, and so we calculate the number of tiles that can fit inside a certain screen width to know how many tiles can show.
-When the layout of the homepage is setup, and we know how many tiles we can show, we can then go down the path of figuring out which tiles have precedence over which tiles.
+When the layout of the homepage is setup, and we know how many tiles we can show, we can then go down the path of figuring out which tiles have precedence over which tiles. 
+
+#### iPhone
+Normally, on iPhone portrait mode there will be 4 tiles per row. The number of row by default is of 2, so most iPhone users will see 8 tiles. If they rotate to portrait, there should be around 8 tiles per row, which means 16 tiles total if the default number of row is set. 
+
+#### iPad
+On iPad the number of tiles per row can vary by a significant amount, since the user can have different device size which will amount to a different number of tiles per row. The user can also go in multitasking mode which could potentially resemble the number of tiles an iPhone user can get.
 
 ### Tiles precedence
 #### Google tile
