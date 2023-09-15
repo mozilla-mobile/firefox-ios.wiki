@@ -28,10 +28,12 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
     - Click the settings button for `SPM_Deploy_Prod_Beta`.
     - Select `Edit Scheduled Build`.
     - Change the `Branch` to `release/v[beta_version]`.
+    - Ensure `Schedule this build` is enabled.
+        - The workflow will then trigger based on the schedule.
     - Click `Save Changes`.
-8. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
-9. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
-10. Add the Internal Group to the TestFlight build to start the iOS review.
+9. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
+10. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
+11. Add the Internal Group to the TestFlight build to start the iOS review.
 
 ## [Dev team] Handle release Branch support tasks
 1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Version` topic in the #ios-watercooler channel.
