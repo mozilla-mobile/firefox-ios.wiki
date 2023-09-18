@@ -41,4 +41,4 @@ Once your component is added under the library, you are now ready to add an exam
 1. Add a new `UIViewController` that will show the component you created. Make sure it constrained properly so Dynamic Type will work with it. Make sure it's the view controller is `Themeable` and `listenForThemeChange`, making sure the component you added is themed. If there are multiple states to the component, ensure this view controller shows all the components states (so you can add more than one component to the view controller).
 1. Add a new component view model following the `ComponentViewModel` protocol.
 1. Make sure the `ComponentData` data array includes your new view model.
-1. Bravo! You are now ready to test accessibility on your component following the components guidelines.
+1. Bravo! You are now ready to test accessibility and theme change on your component following the components guidelines.
