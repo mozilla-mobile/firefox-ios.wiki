@@ -21,7 +21,7 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
     - In [Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) set the `rust-components-swift.git` `revision` to the commit hash for the swift release and `version` to [major-version].0.0
         - The commit hash is found in the corresponding swift release in [rust-components-swift/releases](https://github.com/mozilla/rust-components-swift/releases)
     - Create a commit named `Upgrades appservices to [major-version].0` for this change.
-    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge in main. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/15313)
+    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge to `releases/v[beta_version]`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/15313)
 7. Change the branch in the scheduled beta build to `release/v[beta_version]`:
     - View the [firefox-ios app](https://app.bitrise.io/app/6c06d3a40422d10f) in BitRise.
     - Expand the `Scheduled` list.
