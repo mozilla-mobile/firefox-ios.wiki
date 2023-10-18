@@ -11,6 +11,7 @@ Also, if something is not listed, feel free to request it by opening an issue an
 ## Getting Started
 
 - [Contribution Guidelines](https://github.com/mozilla-mobile/firefox-ios/blob/main/CONTRIBUTING.md)
+- [Application Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-overview)
 
 ## Development Process
 
