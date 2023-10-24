@@ -48,12 +48,12 @@ Running security advisories script requires a python script. This is done easily
 ### Generate the new advisory:
 - Find the latest .yml file present in the announcement folder `ls announce/YEAR`
 - Navigate to the root of the secadv project and activate the virtual environment
-- Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2022/mfsa2022-<xx>.yml`. This will output the python results inside the yml file.
+- Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2023/mfsa2023-<xx>.yml`. This will output the python results inside the yml file.
 
 Hopefully there are no errors. If it has errors and you need help, contact the [sec-team].
 
 ### Double check the file:
-- `less ../foundation-security-advisories-private/announce/2022/mfsa2022-<xx>.yml`
+- `less ../foundation-security-advisories-private/announce/2023/mfsa2023-<xx>.yml`
 - Update the date in the file (labeled with 'FIXME'), or else check_advisories.py will fail. This date needs to be the date of the release.  If you don't have the date you can put a placeholder until you have it. When you have the final date you can commit it.
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
 - `cd ../foundation-security-advisories-private`
@@ -61,7 +61,7 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 
 ### Add and commit the file
 - Create a new branch for your changes
-- `git add announce/2022/mfsa-<xx>.yml`
+- `git add announce/2023/mfsa-<xx>.yml`
 - `git commit -m “Advisories for iOS Release Foo”`
 - Create a PR with those changes, tagging @tritter for review.
 
