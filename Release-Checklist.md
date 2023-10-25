@@ -25,12 +25,15 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 7. Change the branch in the scheduled beta build to `release/v[beta_version]`:
     - View the [firefox-ios app](https://app.bitrise.io/app/6c06d3a40422d10f) in BitRise.
     - Expand the `Scheduled` list.
-    - Click the settings button for `SPM_Deploy_Prod_Beta`.
-    - Select `Edit Scheduled Build`.
+    - Click the three dotted line button on the right to update the configuration for `SPM_Deploy_Prod_Beta`.
+    - Select `Edit configuration`.
     - Change the `Branch` to `release/v[beta_version]`.
-    - Ensure `Schedule this build` is enabled.
-        - The workflow will then trigger based on the schedule.
-    - Click `Save Changes`.
+    - The Days should already be selected (Tues, Thu, Sun).
+    - Save by clicking `Schedule Build` button at the button.
+    - Set the time for 9:00 PM UTC.
+    - Click the three dotted line button again and click `Start schedule` to enable the schedule.
+        - The workflow will then trigger based on the schedule. 
+        - Ensure it is enabled by confirming that the branch name turned blue and a calendar icon appeared  on the schedule.
 9. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
 10. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
 11. Add the Internal Group to the TestFlight build to start the iOS review.
