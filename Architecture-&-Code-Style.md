@@ -56,3 +56,8 @@ Work is ongoing to incorporate coordinators, see the link below on how to make u
 Work has not yet begun on incorporating Redux but we intend to start introducing this in the near future. See more info in the link below on what it is and how we intend to use it.
 
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
+
+### Event Queue
+The Event Queue is a new API for managing enqueued actions that can depend upon or more events or states in the app. 
+
+- [Event Queue](https://github.com/mozilla-mobile/firefox-ios/wiki/Event-Queue)
