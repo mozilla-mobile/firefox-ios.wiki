@@ -64,3 +64,7 @@ let token = AppEventQueue.wait(for: [.startupFlowComplete]) { // Perform work }
 …
 AppEventQueue.cancelAction(token: token)
 ```
+
+### Concurrency & Threading
+
+The Event Queue is thread safe. Currently by default all state changes, as well as all enqueued actions, are executed on the main thread. If you wish to explicitly perform background work that avoids tying up the main thread or UI you can simply use a Task or dispatch etc. within your enqueued action as you normally would. (Aspects of this are part of ongoing work and could change in the future.)
