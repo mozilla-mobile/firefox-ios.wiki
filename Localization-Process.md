@@ -73,15 +73,16 @@ The Xcode part of the command line invocation, in this example, should be /Appli
     - Importing will result in changes in `firefox-ios`. Exporting will result in changes in firefoxios-l10n.
 - Each locale modification will need a separate commit. You can use this bash script (for now)
 
-> #! /usr/bin/env bash
-> 
-> l10n_file="firefox-ios.xliff"
-> locale_list=$(find . -mindepth 1 -maxdepth 1 -type d  \( ! -iname ".*" \) | sed 's|^\./||g' | sort)
-> for locale in ${locale_list};
-> do
->     git add ${locale}/${l10n_file}
->     git commit -m "${locale}: Update ${l10n_file}"
-> done
+```
+#! /usr/bin/env bash
+
+l10n_file="firefox-ios.xliff"
+locale_list=$(find . -mindepth 1 -maxdepth 1 -type d  \( ! -iname ".*" \) | sed 's|^\./||g' | sort)
+for locale in ${locale_list};
+do
+    git add ${locale}/${l10n_file}     git commit -m "${locale}: Update ${l10n_file}"
+done
+```
 
 - Push your branch to your fork
 - Make a PR to [firefoxios-l10n repo](https://github.com/mozilla-l10n/firefoxios-l10n) master
