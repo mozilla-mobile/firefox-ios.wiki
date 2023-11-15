@@ -16,6 +16,6 @@ String export happens by adding new strings into the Firefox for iOS [strings fi
 
 See [documentation](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings) on how to add strings for the detailed steps.
 
-# [Manual String import and export process](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process/4d99c68f7869caef16dc80cca230b9a0aae9079c#manual-string-import-process)
+## [Manual String import and export process](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process/4d99c68f7869caef16dc80cca230b9a0aae9079c#manual-string-import-process)
 
 > ⚠️ Shouldn't be done anymore, use Github actions instead to import and export. This documentation located [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Manual-string-import-and-export-process) is in case it would be needed to debug the string import/export process only. ⚠️
