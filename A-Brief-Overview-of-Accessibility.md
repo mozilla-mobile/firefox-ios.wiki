@@ -29,7 +29,10 @@ Hints can be turned off by the the users, but aren't less useful to give more co
 
 #### VoiceOver UIImage Recognition
 
-One awesome feature of iOS is that it has image recognition. So after it reads your `accessibilityLabel` content, it will follow with a description of the image. This may be useful in many aspects of web browsing, but, if you're trying to control how your UI is represented by VoiceOver, you may want to disable this. This is done using the `.accessibilityTraits = .none` on the `UIImageView` itself.
+One awesome feature of iOS is that it has image recognition. The VoiceOver Image Recognition feature can be enable by navigating to Settings > Accessibility > VoiceOver > VoiceOver Recognition > Image Descriptions > ON. After it reads your `accessibilityLabel` content, it will follow with a description of the image. This feature can be tested by navigating to the Photos app and verifying the difference in image description with the feature turned on and off.
+
+This may be useful in many aspects of web browsing, but, if you're trying to control how your UI is represented by VoiceOver, you may want to disable this. This is done using the `.accessibilityTraits = .none` on the `UIImageView` itself.
+
 
 ## Additional Information
 
