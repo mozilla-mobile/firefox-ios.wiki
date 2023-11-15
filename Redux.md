@@ -6,6 +6,8 @@ The goal is to implement our own library that will be used in Firefox iOS initia
 ## Architecture
 The base of Redux architecture is that information always only flows in one direction. We don’t have communication between individual view controllers or individual delegator callback blocks. Information flow is structured and set in one very specific way. It is important that actions are dispatched on a single thread and that new states are processed sequentially. There should be only one global thread-safe instance of a store.
 
+![Redux](https://github.com/mozilla-mobile/firefox-ios/assets/18538058/bbe52f26-787a-4146-8929-58dc653a4896)
+
 ## Components
 
 ### Actions
@@ -77,5 +79,5 @@ To get store updates the observer needs to conform to StoreSubscriber protocol t
 For more details check [ThemeSettingsController](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Frontend/Settings/ThemeSettings/ThemeSettingsController.swift)
 
 ## Testing
-In Redux architecture, middlewares is the only type of object allowed to perform side-effects, so it's the only place where the testability can be challenging. To improve testability, the middleware should use as few external dependencies as possible. If it starts to use too many, consider splitting in smaller middleware, this will also protect you against race conditions and other problems, will help with tests and make the middleware more reusable.
-Also, all external dependencies should be injected in the initialiser, so during the tests you can replace them with mocks.
+In Redux architecture, middlewares is the only type of object allowed to perform side-effects, so it's the only place where the testability can be challenging. To improve testability, the middleware should use as few external dependencies as possible. If it starts to use too many, consider splitting into smaller middleware, this will also protect you against race conditions and other problems, will help with tests and make the middleware more reusable.
+Also, all external dependencies should be injected in the initializer, so during the tests you can replace them with mocks.
