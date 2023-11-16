@@ -19,6 +19,6 @@ Release workflow is very similar to how Nightly works except there are minor cha
 ### Notes
 Developers back port their own commits and get confirmation from the Product Manager before adding a particular commit past Soft / Hard code freeze. 
 
-More info about this workflow and how to proceed in the [release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist-(Devs)#fix-release-blockers-raised-by-the-qa-team).
+More info about this workflow and how to proceed in the [release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist).
 
 <img width="1075" alt="Screen Shot 2021-11-02 at 2 49 01 PM" src="https://user-images.githubusercontent.com/8919439/139926686-d6262b76-b9d1-43fb-96dd-767b471160e5.png">
