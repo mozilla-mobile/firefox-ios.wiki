@@ -19,3 +19,16 @@ See [documentation](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-ad
 ## [Manual String import and export process](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process/4d99c68f7869caef16dc80cca230b9a0aae9079c#manual-string-import-process)
 
 > ⚠️ Shouldn't be done anymore, use Github actions instead to import and export. This documentation located [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Manual-string-import-and-export-process) is in case it would be needed to debug the string import/export process only. ⚠️
+
+## Strings Freeze Process
+On the team, we have a string freeze day for each release. This string freeze occurs about a week prior to the Soft Code Freeze, which can be confirmed by checking the team's calendar. We do an early string freeze to allow time for volunteers to provide translations for our strings prior to our release. More about soft freeze and hard freeze workflow is discussed in the [release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist).
+
+There will be a string freeze ticket that will get assigned to a developer on the team that will be in charge of this process for the release. A week before the string freeze day, the developer assigned to the ticket should remind all iOS developers about the upcoming deadline. 
+
+To ensure a smooth and efficient process during this critical phase, please kindly announce to the team about the upcoming string freeze day and include the following in the ios dev channel:
+* Version Information: The current string freeze applies to [Specify the version number]. Please make sure to check your work against this version before the deadline.
+* Pull Requests for Strings: If you have string-related changes to submit, please remember to create separate pull requests specifically for these tickets and follow the guidelines in this [wiki](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings) to add, modify or remove strings.
+
+After strings are all in for the release (approx. 1 - 2 days after the announcement), message the Mobile Localization Program Manager. The program manager will run a script, that will extract the strings and upload them for translation. If there are any issues, the program manager may come back to you requesting changes such as to update one of the new strings or to add a version upgrade to an old string. You will need to communicate this back to the respective engineers, who updated the strings, and they will need to create a new PR to address the changes requested.
+
+Once changes are made, confirm with the program manager that strings look good for the release and this process should be completed prior to the string freeze deadline.
