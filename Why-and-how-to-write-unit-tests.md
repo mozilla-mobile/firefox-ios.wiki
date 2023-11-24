@@ -17,14 +17,14 @@ You can develop faster. While it may seem like writing tests takes extra time, i
 ### Better collaboration
 Unit tests provide a shared understanding of how a piece of code is intended to work, while also documenting it. By having a suite of tests that everyone can run and rely on, it can facilitate collaboration and make it easier for team members to work together.
 
-## What is unit testing?
+## What is a unit test?
 
 Unit tests are a subset of automated tests where the feedback is quick, consistent, and unambiguous. 
 - Quick: A single unit test should complete in milliseconds, enabling us to have thousands of such tests.
 - Consistent: Given the same code, a unit test should report the same results. The order of execution shouldn't matter. Global state shouldn't matter.
 - Unambiguous: A failing unit test should clearly report the problem detected.
 
-## How to test
+## How to write unit tests
 A test suite goal is to test the functionalities of a class, ensuring any modifications in that part of the code will not introduce a regression. This class under test can be called our `subject`, also called `system under test`. We prefer to use `subject` in Firefox iOS. In our project, we use the provided `XCTestCase` to create our test suites. If you're unfamiliar with unit testing with Swift [here's](https://www.avanderlee.com/swift/unit-tests-best-practices/) a good article on how to get started, as the rest of this page assumes you know the basics.
 
 ### Best practices
@@ -41,7 +41,7 @@ This isn’t an exhaustive list, but those are the minimum to follow when writin
 
 ### Lifecycle
 
-There's more to tests than the assertions. When does `XCTest` create and run the tests? To avoid flaky tests, we want to run each test in a virtual _clean room_. There should be no leftovers from previous tests or from manual runs.
+There's more to tests than assertions. When does `XCTest` create and run the tests? To avoid flaky tests, we want to run each test in a virtual _clean room_. There should be no leftovers from previous tests or from manual runs.
 
 Each test method runs in a separate instance of it's `XCTestCase` subclass. These instances live inside a collection of all tests, which the test runner is iterating over. So all tests cases exists before test execution and are never deallocated until the test runner terminates. This means it's important to use `setUp` and `tearDown` methods to respectively create and nullify any stored properties in our `XCTestCase` subclasses. The preferred method is to use unwrapped optional:
 
@@ -63,12 +63,12 @@ Each test method runs in a separate instance of it's `XCTestCase` subclass. Thes
 
 When testing is difficult, this reveals flaws in the architectural design of the code. By making changes to enable testing, you'll be shaping the code into a cleaner design. Design decisions that were once hidden and implicit will become visible and explicit.
 
-But what are difficult cases to test?
+But what are difficult cases to test? It includes cases that are:
 - Slow: Code that execute in response to external triggers, i.e. if there's no way to trigger the code execution immediately.
 - Non-isolated: Dependencies that break the rule of isolation, such as global variables and persistent storage. We can think of singletons or static properties as well.
 - Non-repeatable: Dependencies that yield a different result when called. Like current time or date or random numbers.
 - Side effects: Dependencies that cause side effects outside the invoked type, such as playing audio or video.
-There exists others, but those are good to keep in mind when planning how you'll write code and how it can be tested.
+There exists others cases, but those are good to keep in mind when planning how you'll write code and how it can be tested.
 
 Once we've identified dependencies that make testing difficult, what should we do with them? We need to find ways to isolate them between boundaries. In other words, the subject under tests shouldn't care about implementation details of the dependencies it uses. Having them isolated enables us to replace them with substitutes during testing, so we keep the test `consistent`, `quick` and `unambiguous`. We can implement boundaries using protocols instead of relying on the concrete object in our production code, which will then enable us to use a technique called mocking in our test cases.
 
@@ -76,7 +76,7 @@ Once we've identified dependencies that make testing difficult, what should we d
 
 To isolate the behavior of the object you want to test, you replace the other objects by mocks that simulate the behavior of the real objects. This is useful if the real objects are impractical to incorporate into the unit test (see previous section on difficult cases to test). In other words, mocking is creating objects that simulate the behavior of real objects.
 
-Here's an example. Let's say our subject to test is called `SnowMachine`, and depend on the Weather to create snow.
+Here's an example. Let's say our subject to test is called `SnowMachine`, and depend on the `Weather` to create snow.
 
 ```
 class SnowMachine {
