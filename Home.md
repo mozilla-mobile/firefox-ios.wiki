@@ -55,7 +55,7 @@ The documentation found here is best thought of as an informative mental map of 
 - [Import and Export with Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
 
 ### Testing
-- [How to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-write-unit-tests)
+- [Why and how to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests)
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
 
 #### UI tests
