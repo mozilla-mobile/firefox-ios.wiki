@@ -1,12 +1,12 @@
 ## Table of content
-1. [Why unit test?]()
-1. [What is a unit test?]()
-1. [How to write unit tests]()
-    1. [Best practices]()
-    1. [Lifecycle]()
-    1. [Managing tests dependencies]()
-    1. [Mocking]()
-    1. [Subclass and overrides]()
+1. [Why unit test?](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#why-unit-test)
+1. [What is a unit test?](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#what-is-a-unit-test)
+1. [How to write unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#how-to-write-unit-tests)
+    1. [Best practices](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#best-practices)
+    1. [Lifecycle](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#lifecycle)
+    1. [Managing tests dependencies](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#managing-tests-dependencies)
+    1. [Mocking](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#mocking)
+    1. [Subclass and overrides](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#subclass-and-overrides)
 
 ## Why unit test?
 
