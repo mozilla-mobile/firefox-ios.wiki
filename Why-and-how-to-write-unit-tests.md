@@ -1,12 +1,12 @@
 ## Table of content
-- [Why unit test?]()
-- [What is a unit test?]()
-- [How to write unit tests]()
-    - [Best practices]()
-    - [Lifecycle]()
-    - [Managing tests dependencies]()
-        - [Mocking]()
-        - [Subclass and overrides]()
+1. [Why unit test?]()
+1. [What is a unit test?]()
+1. [How to write unit tests]()
+    1. [Best practices]()
+    1. [Lifecycle]()
+    1. [Managing tests dependencies]()
+    1. [Mocking]()
+    1. [Subclass and overrides]()
 
 ## Why unit test?
 
@@ -82,7 +82,7 @@ There exists others cases, but those are good to keep in mind when planning how 
 
 Once we've identified dependencies that make testing difficult, what should we do with them? We need to find ways to isolate them between boundaries. In other words, the subject under tests shouldn't care about implementation details of the dependencies it uses. Having them isolated enables us to replace them with substitutes during testing, so we keep the test `consistent`, `quick` and `unambiguous`. We can implement boundaries using protocols instead of relying on the concrete object in our production code, which will then enable us to use a technique called mocking in our test cases.
 
-#### Mocking
+### Mocking
 
 To isolate the behavior of the object you want to test, you replace the other objects by mocks that simulate the behavior of the real objects. This is useful if the real objects are impractical to incorporate into the unit test (see previous section on difficult cases to test). In other words, mocking is creating objects that simulate the behavior of real objects.
 
@@ -184,6 +184,6 @@ final class MockWeather: WeatherProtocol {
 }
 ```
 
-#### Subclass and overrides
+### Subclass and overrides
 
 Note that with legacy code, it can be necessary to use techniques such as subclassing or overriding to be able to write unit tests. The idea is to create a subclass of production code that lives only in test code, giving us a way to override methods that are problematic for testing. Subclassing and overriding shouldn't be used as testing strategies in new code, and if you feel yourself forced to used such strategy to test code please discuss with the team so we can find a solution together.
