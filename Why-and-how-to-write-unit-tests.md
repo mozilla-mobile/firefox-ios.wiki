@@ -12,19 +12,19 @@
 
 We can use all kinds of feedback loops to detect problems in production code. For example, we can keep an eye on crash reports, bug issues from QAs and customer complaints. But that's the longest loop. After making an incorrect change, it takes a long time (weeks or months) to get that feedback. The easiest and fastest feedback is having automated testing that runs on every change we make in our CI pipeline. This is what unit tests are for. In short, unit tests:
 
-### Catch bugs early. 
+### 1. Catch bugs early. 
 By running unit tests frequently during the development process, you can catch bugs and issues early on in the development cycle, when they are easier and cheaper to fix.
 
-### Make changes with confidence. 
+### 2. Make changes with confidence. 
 Unit tests provide a safety net when refactoring or modifying existing code. If you make a change that causes a test to fail, you know immediately that something went wrong, and you can fix it before it gets further down the line (into QA hands for example, or worst case scenario, in Beta or Release).
 
-### Improves code quality
+### 3. Improves code quality
 It improves the code quality by reducing the code complexity. Writing unit tests forces you to think more carefully about the design and functionality of your code, which can lead to better code quality overall. Additionally, having a comprehensive suite of tests can help to ensure that your code is robust and reliable.
 
-### Be faster
+### 4. Be faster
 You can develop faster. While it may seem like writing tests takes extra time, in the long run, it can actually speed up development. By catching bugs early and preventing regressions, you can avoid wasting time and resources on fixing problems that could have been prevented.
 
-### Better collaboration
+### 5. Better collaboration
 Unit tests provide a shared understanding of how a piece of code is intended to work, while also documenting it. By having a suite of tests that everyone can run and rely on, it can facilitate collaboration and make it easier for team members to work together.
 
 ## What is a unit test?
@@ -38,16 +38,40 @@ Unit tests are a subset of automated tests where the feedback is quick, consiste
 A test suite goal is to test the functionalities of a class, ensuring any modifications in that part of the code will not introduce a regression. This class under test can be called our `subject`, also called `system under test`. We prefer to use `subject` in Firefox iOS. In our project, we use the provided `XCTestCase` to create our test suites. If you're unfamiliar with unit testing with Swift [here's](https://www.avanderlee.com/swift/unit-tests-best-practices/) a good article on how to get started, as the rest of this page assumes you know the basics.
 
 ### Best practices
-This isn’t an exhaustive list, but those are the minimum to follow when writing tests:
+Writing effective unit tests is crucial for ensuring the reliability and maintainability of our codebase. Follow these guidelines to create robust and valuable unit tests:
 
-- It’s important to test **all code paths** in your unit tests. This includes testing both the expected behavior and any potential edge cases or error scenarios.
-- Inside each test case, follow the `Given`, `When`, `Then` (or `Arrange`, `Act`, `Assert`) principle. Adding blank lines between each of those phase helps clarify the function of each line of code in your tests.
-- Use mocking to allow you to create controlled environments for your tests and test only the specific behavior you're interested in. More on how to do so in next sections.
-- Use descriptive names that clearly describe what is being tested. You can name your functions using the Given/When/Then principle as well. This is to make it easier for others to understand what the test is doing.
-- Have one use case per unit test helps to have small and focused tests. This makes it easier to debug and maintain your tests in the long term.
-- Aim for maximum code coverage: While we can aim for 100% test coverage, this might not be always desirable or possible. That being said, we should aim for the most possible coverage given our set of constraints.
-- Avoid conditional branches in test code to keep test code simple. You can do this by choosing an assertion that expresses the condition you need.
-- Use the right assertions to check if the test is passing or failing. Example: `XCTAssertFalse` or `XCTAssertTrue` to check if a Boolean is false or true, `XCTAssertNil` or `XCTAssertNotNil` to check the presence of an object, `XCTAssertEqual` to check for equality between two objects, etc.
+#### 1. Test All Code Paths
+It’s important to test both expected behavior and potential edge cases or error scenarios. Ensure thorough coverage to catch any issues that might arise in different scenarios.
+
+#### 2. Given, When, Then Principle
+Organize each test case using the Given, When, Then (or Arrange, Act, Assert) principle. Add blank lines between each phase to clarify the function of each line of code in your tests.
+
+#### 3. Using mocks
+Use mocking to allow you to create controlled environments for your tests and test only the specific behavior you're interested in. More on how to do so in next [mocking section](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#mocking).
+
+#### 4. Use Descriptive Naming
+Clearly describe what is being tested in the name of your test functions. Apply the Given/When/Then principle in function names to enhance readability and communicate to others what this test is actually about.
+
+#### 5. One Use Case Per Test
+Keep tests small and focused by addressing one use case per unit test. This approach makes tests easier to debug and maintain in the long term.
+
+#### 6. Aim for Maximum Code Coverage
+Strive for comprehensive test coverage within the constraints of your project. While 100% coverage may not always be feasible, aim for the highest coverage given your specific constraints.
+
+#### 7. Avoid Conditional Branches in Test Code
+Keep test code simple by avoiding conditional branches. Choose assertions that express the conditions you need to test.
+
+#### 8. Use the Right Assertions
+Choose appropriate assertions to check if the test is passing or failing. Examples include `XCTAssertFalse`, `XCTAssertTrue`, `XCTAssertNil`, `XCTAssertNotNil`, `XCTAssertEqual`, etc.
+
+#### 9. Lifecycle Management
+Understand XCTest's test lifecycle. Utilize `setUp` and `tearDown` methods to create and nullify any stored properties in XCTestCase subclasses. More in the [next section](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#lifecycle) about lifecycle.
+
+#### 10. Quick, Consistent, Unambiguous Feedback:
+Ensure that each unit test provides quick, consistent, and unambiguous feedback. Quick feedback enables running thousands of tests, consistent results given the same code, and clear 
+
+#### 11. Continuous Learning
+Stay updated on unit testing best practices. Embrace a mindset of continuous improvement, adapting your testing strategies as needed.
 
 ### Lifecycle
 
