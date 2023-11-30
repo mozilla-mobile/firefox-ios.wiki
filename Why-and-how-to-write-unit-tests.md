@@ -211,3 +211,21 @@ final class MockWeather: WeatherProtocol {
 ### Subclass and overrides
 
 Note that with legacy code, it can be necessary to use techniques such as subclassing or overriding to be able to write unit tests. The idea is to create a subclass of production code that lives only in test code, giving us a way to override methods that are problematic for testing. Subclassing and overriding shouldn't be used as testing strategies in new code, and if you feel yourself forced to used such strategy to test code please discuss with the team so we can find a solution together.
+
+## Codebase red flags
+You should always be on the lookout for the following red flags to help maintain a modular and scalable codebase. Unit tests can be a great way to identify those:
+
+### 1. Isolation and Independence
+Complexity in mocking dependencies may indicate tight coupling.
+
+### 2. Dependency Injection
+Difficulty testing due to many injected dependencies suggests high coupling.
+
+### 3. Refactoring Challenges
+Extensive test modifications for a single code change imply tight coupling.
+
+### 4. Test Failure Patterns
+Consistent failures in unrelated tests indicate hidden coupling.
+
+### 5. Code Coverage Analysis
+Difficulty increasing coverage may signal poorly-contained dependencies.
