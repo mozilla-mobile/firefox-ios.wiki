@@ -173,31 +173,34 @@ final class SnowMachineTests: XCTestCase {
         weather = nil
     }
 
-    func testColdTemperature_SnowIsCreated() {
+    func testSnowCreationWhenColdTemperatureThenHalfSnowCreated() {
         weather.mockedTemperature = -10
         let subject = SnowMachine(weather: weather)
 
         let result = subject.createSnow(with: 10)
 
-        XCTAssertEqual(result, 5, "Quantity of snow created is half of the water input")
+        let expectedResult = 5
+        XCTAssertEqual(result, expectedResult, "Quantity of snow created is half of the water input")
     }
 
-    func testWarmTemperature_SnowIsntCreated() {
+    func testSnowCreationWhenWarmTemperatureThenNoSnowCreated() {
         weather.mockedTemperature = 10
         let subject = SnowMachine(weather: weather)
 
         let result = subject.createSnow(with: 10)
 
-        XCTAssertEqual(result, 0, "There was no snow create as the temperature is too warm")
+        let expectedResult = 0
+        XCTAssertEqual(result, expectedResult, "There was no snow create as the temperature is too warm")
     }
 
-    func testZeroTemperature_SnowIsCreated() {
+    func testSnowCreatedWhenZeroTemperatureThenHalfSnowCreated() {
         weather.mockedTemperature = 0
         let subject = SnowMachine(weather: weather)
 
         let result = subject.createSnow(with: 10)
 
-        XCTAssertEqual(result, 5, "Quantity of snow created is half of the water input")
+        let expectedResult = 5
+        XCTAssertEqual(result, expectedResult, "Quantity of snow created is half of the water input")
     }
 }
 
