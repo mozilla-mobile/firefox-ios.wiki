@@ -7,6 +7,7 @@
     1. [Managing tests dependencies](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#managing-tests-dependencies)
     1. [Mocking](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#mocking)
     1. [Subclass and overrides](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#subclass-and-overrides)
+1. [Codebase red flags](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#codebase-red-flags)
 
 ## Why unit test?
 
