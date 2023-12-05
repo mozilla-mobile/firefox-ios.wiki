@@ -75,7 +75,7 @@ The different files represents the different tracker categories blocked by the a
 In other words, each resources owned by this company should be whitelisted when visiting this entity properties.
 
 ### Content blocker script
-[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) has a few steps to be able to generate the file:
+[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/ContentBlocker/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) has a few steps to be able to generate the file:
 1. The file manager first make sure the output folder is created
 2. The parser ingest and prepare the entity list so we can whitelist (or create `unless-domain`) properly for each trackers in the different file categories.
 3. It generates the block lists and block cookies lists using the different Shavar files.
