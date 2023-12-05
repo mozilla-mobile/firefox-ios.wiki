@@ -21,7 +21,7 @@ Here’s how the process currently work to get the block lists generated so Webk
 Note that the script is as of January 4th 2023 in an intermediary state since we're in the process of automating the file generation. As of now we clone the [Shavar repository](https://github.com/mozilla-services/shavar-prod-lists) on a specific hash to get the version 107 files. This needs to be updated to be automated, a solution is currently being investigate on what this would look like. The current script gets the version 107 files from the [Shavar creation repository](https://github.com/mozilla-services/shavar-list-creation). Once we have the files, we launch [the content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/ContentBlocker/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) script that will generate the WebKit format tracker files for us.
 
 ### What the script takes as input and outputs
-[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/content-blocker-lib-ios/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) takes as an input the following Shavar files:
+[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/ContentBlocker/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) takes as an input the following Shavar files:
 - ads-track-digest256.json
 - analytics-track-digest256.json
 - base-cryptomining-track-digest256.json
