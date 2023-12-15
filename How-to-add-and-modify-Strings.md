@@ -27,51 +27,67 @@ public static let TurnOnNotificationsTitle = MZLocalizedString(
 ```
 
 # How to modify a string
-> The following applies only to strings you modify that were already exported to the l10n repository + to strings that needs new `keys`. If they weren't exported you can modify the `value` only (please check with the l10n team to confirm it wasn't exported). Please see below explanation about the `key` to see if this applies to you.
+> The following applies only to strings you modify that were already exported to the l10n repository AND to strings that needs new `keys`. If they weren't exported you can modify the `value` only (please check with the l10n team to confirm it wasn't exported). Please see below explanation about the `key` to see if this applies to you.
 
-Modifying a string means we normally need to modify at least two part of the `MZLocalizedString`, the `key` and the `value`. If you are changing a string such that its meaning has changed, you must update the key. If your changes are relevant only for English — for example, to correct a typographical error or to make capitalization consistent — then there is generally no need to update the `key`. There is a gray area between needing a new `key` or not. In some cases, it will be necessary to look at all the existing translations to determine if a new `key` would be beneficial. You should always reach out to the l10n team in case of doubt. Furthermore, the comment could also need to be adjusted, so please make ensure the comment still make sense following the string update. 
+Modifying a string means we normally need to modify at least two parts of the `MZLocalizedString`, the `key` and the `value`. If you are changing a string such that its meaning has changed, you must update the key. If your changes are relevant only for English — for example, to correct a typographical error or to make capitalization consistent — then there is generally no need to update the `key`. There is a gray area between needing a new `key` or not. In some cases, it will be necessary to look at all the existing translations to determine if a new `key` would be beneficial. You should always reach out to the l10n team in case of doubt. Furthermore, the comment could also need to be adjusted, so please make ensure the comment still make sense following the string update. 
 
 ## Steps
-> When modifying a string with a new `key`, we will create a new version of that string in the same `struct`, making sure to keep the old version of that string alive until the version it was last used in is released on the App Store. If you don't change the `key`, then only change the value and you don't need to create a new string in the `struct`.
+> When modifying a string with a new `key`, we need to make sure to keep the old version of that string alive until the version it was last used in is released on the App Store. If you don't change the `key`, then you don't need to create a new string in the `struct`. For changing the `key` follow these steps.
 
-1. Create a new `MZLocalizedString` below the old version of this string, modifying its `key` and `value`. You cannot modify the `value` only, since we need a new `key` for the string to be exported.
-1. Modify the older string version by adding the `lastUsedInVersion` property, and modifying its name to avoid conflict in our strings file.
+1. Copy the `MZLocalizedString` modifying its `key` and `value`. You cannot modify the `value` only, since we need a new `key` for the string to be exported.
+1. Modify the older string version by adding the `lastUsedInVersion` property, adding the version where the string was last used. This is generally the current release.
+1. Copy the old version of the string, delete it from this location, and paste it into the `OldStrings` struct at the bottom of the file, in the appropriate sub-struct; if it don't exist yet, create one for that version. Because you've left the name the same in the previous place, Xcode shouldn't complain about missing strings.
 
 ### Example
 Here's an example of what the previously exemplified added strings would look like if we were to modify it.
 ```
-public static let TurnOnNotificationsTitleNotUsed = MZLocalizedString(
-    key: "Settings.Notifications.TurnOnNotificationsTitle.v112",
-    tableName: "Settings",
-    value: "Turn on Notifications",
-    comment: "This is the title informing the user needs to turn on notifications in iOS Settings.",
-    lastUsedInVersion: 118
-)
-public static let TurnOnNotificationsTitle = MZLocalizedString(
-    key: "Settings.Notifications.TurnOnNotificationsTitle.v118",
-    tableName: "Settings",
-    value: "Turn on Notifications Feature",
-    comment: "This is the title informing the user needs to turn on notifications feature in iOS Settings."
-)
+extension String {
+    struct OldStrings {
+        struct v118 {
+            public static let TurnOnNotificationsTitle = MZLocalizedString(
+                key: "Settings.Notifications.TurnOnNotificationsTitle.v112",
+                tableName: "Settings",
+                value: "Turn on Notifications",
+                comment: "This is the title informing the user needs to turn on notifications in iOS Settings.",
+                lastUsedInVersion: 118)
+        }
+    }
+}
+....
+extension String {
+    struct OriginalLocationStruct {
+        public static let TurnOnNotificationsTitle = MZLocalizedString(
+            key: "Settings.Notifications.TurnOnNotificationsTitle.v118",
+            tableName: "Settings",
+            value: "Turn on Notifications Feature",
+            comment: "This is the title informing the user needs to turn on notifications feature in iOS Settings.")
+    }
+}
 ```
-So the string `TurnOnNotificationsTitleNotUsed` is not used in our code anymore, but this string will still live in the l10n repository until we don't need it anymore. We will remove this unused string once the version 118 is released on the App Store.
+So the string `OldStrings.v118.TurnOnNotifications` is not used in our code anymore, but this string will still live in the l10n repository until we don't need it anymore. We will remove this unused string once the version 118 is released on the App Store.
 
 # How to remove a string
 Similar as to how we modify strings, we need to keep strings that are removed in our project until the last version this string was used in gets released on the App Store.
 
 ## Steps
 1. Add the `lastUsedInVersion` on the string that is not used anymore in the project.
+1. Add it to the `OldStrings` struct.
 
 ### Example
 If we remove the code where this string is used in v118, then we would add the string `lastUsedInVersion` as such.
 ```
-public static let TurnOnNotificationsTitle = MZLocalizedString(
-    key: "Settings.Notifications.TurnOnNotificationsTitle.v112",
-    tableName: "Settings",
-    value: "Turn on Notifications",
-    comment: "This is the title informing the user needs to turn on notifications in iOS Settings.",
-    lastUsedInVersion: 118
-)
+extension String {
+    struct OldStrings {
+        struct v118 {
+            public static let TurnOnNotificationsTitle = MZLocalizedString(
+                key: "Settings.Notifications.TurnOnNotificationsTitle.v112",
+                tableName: "Settings",
+                value: "Turn on Notifications",
+                comment: "This is the title informing the user needs to turn on notifications in iOS Settings.",
+                lastUsedInVersion: 118)
+        }
+    }
+}
 ```
 So the string `TurnOnNotificationsTitle` is not used in our code anymore, but this string will still live in the l10n repository until we don't need it anymore. We will remove this unused string once the version 118 is released on the App Store.
 
