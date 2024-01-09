@@ -1,5 +1,3 @@
-_11/13/2023 WIP_
-
 ## Goal
 The goal is to implement our own library that will be used in Firefox iOS initially to solve the architecture problem we have in the app where we have a main ViewController which is handling too much logic and the MVVM pattern used in the rest of the app doesn’t solve this problem. We are looking into Redux where the information flows in only one direction also to solve many race conditions issues present on the app. 
 
