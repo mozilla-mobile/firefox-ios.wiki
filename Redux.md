@@ -1,5 +1,5 @@
-## Goal
-The goal is to implement our own library that will be used in Firefox iOS initially to solve the architecture problem we have in the app where we have a main ViewController which is handling too much logic and the MVVM pattern used in the rest of the app doesn’t solve this problem. We are looking into Redux where the information flows in only one direction also to solve many race conditions issues present on the app. 
+## Overview
+We're using Redux to solve race conditions in our project. View controllers are often handling too much logic, and MVVM pattern used in some places in our application isn't solving race conditions issues. We have our own Redux library implemented under `BrowserKit`, and it's currently undergoing (as of 2024) to use Redux in new and older parts of our codebase, introducing that pattern one bit at a time. 
 
 ## Architecture
 The base of Redux architecture is that information always only flows in one direction. We don’t have communication between individual view controllers or individual delegator callback blocks. Information flow is structured and set in one very specific way. It is important that actions are dispatched on a single thread and that new states are processed sequentially. There should be only one global thread-safe instance of a store.
