@@ -32,7 +32,9 @@ Following the keyword is the issue number - this is the issue the ticket address
 
 ### Version Number
 
-After the issue number, we list the version number. Generally, the version number will always be included, and will refer to the version in which the commit will ship - whether enabled for users or not. This will allow easy identification of when/in what version something may have been introduced.
+After the issue number, we list the version number. Generally, the version number will always be included, and will refer to the version in which the commit will ship - whether enabled for users or not. This will allow easy identification of when/in what version something may have been introduced. The version number is only for GH purposes. For releases of features and such, JIRA remains the source of truth.
+
+For branches meant for dot releases, or branches meant to be backported, the same rule of "mark it as the version the code went into production" applies. So, if `main` is on v123, but we're making a fix meant for v122, the PR would be marked `v122` when being merged to `main`
 
 ### Short Summary
 
