@@ -101,7 +101,13 @@ Given that main is v3, beta is v2, and release stable is v1;
 ### Back port
 Make sure to mark any tickets you back port with the proper `fix version` field in the Jira ticket, and mention any particularities QA need to be careful about when testing. Builds are preplanned each week to happen on Tuesday, Thursday and Sunday.
 
-If fixes are required - first merge to main, then use Mergify to uplift the change to the release branch. You need to comment `@Mergifyio backport release/vXXX` on the PR to uplift. Mergify will then open a PR pointing to the release branch for you. Build should be green before merging to release branch.
+If fixes are required - first merge to main, then use Mergify to uplift the change to the release branch. You need to comment `@Mergifyio backport release/vXXX` on the PR to uplift. Mergify will then open a PR pointing to the release branch for you. Build should be green before merging to release branch. 
+
+**Checklist**
+* Make sure JIRA ticket has the fixed version labels: `vXXX`, `weekly release`
+* Make sure PR title has the appropriate version `vXXX.X`
+* After backport is available, add the label `weekly-release` and comment for release management that the work is meant to be merged for `vXXX.X`
+* Although devs typically merge normal backports, these specific backports should be handle by release management.
 
 ## [Release management] Go Live day
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
