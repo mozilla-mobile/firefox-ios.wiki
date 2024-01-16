@@ -104,7 +104,7 @@ Make sure to mark any tickets you back port with the proper `fix version` field 
 If fixes are required - first merge to main, then use Mergify to uplift the change to the release branch. You need to comment `@Mergifyio backport release/vXXX` on the PR to uplift. Mergify will then open a PR pointing to the release branch for you. Build should be green before merging to release branch. 
 
 **Checklist**
-* Make sure JIRA ticket has the fixed version labels: `vXXX`, `weekly release`
+* Make sure JIRA ticket has the fixed version labels: `vXXX.X`, `weekly release`
 * Make sure PR title has the appropriate version `vXXX.X`
 * After backport is available, add the label `weekly-release` and comment for release management that the work is meant to be merged for `vXXX.X`
 * Although devs typically merge normal backports, these specific backports should be handle by release management.
