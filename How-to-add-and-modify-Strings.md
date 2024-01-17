@@ -35,7 +35,7 @@ Modifying a string means we normally need to modify at least two parts of the `M
 > When modifying a string with a new `key`, we need to make sure to keep the old version of that string alive until the version it was last used in is released on the App Store. If you don't change the `key`, then you don't need to create a new string in the `struct`. For changing the `key` follow these steps.
 
 1. Copy the `MZLocalizedString` modifying its `key` and `value`. You cannot modify the `value` only, since we need a new `key` for the string to be exported.
-1. Copy the old version of the string, delete it from this location, and paste it into the `OldStrings` struct. Because you've left the name the same in the previous place, Xcode shouldn't complain about missing strings.
+1. Copy the old version of the string, delete it from this location, and paste it into the `OldStrings` struct ([more info here](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings#oldstrings-struct)). Because you've left the name the same in the previous place, Xcode shouldn't complain about missing strings.
 
 ### Example
 Here's an example of what the previously exemplified added strings would look like if we were to modify it.
@@ -68,7 +68,7 @@ So the string `OldStrings.v118.TurnOnNotifications` is not used in our code anym
 Similar as to how we modify strings, we need to keep strings that are removed in our project until the last version this string was used in gets released on the App Store.
 
 ## Steps
-1. Add it to the `OldStrings` struct.
+1. Add it to the `OldStrings` struct. [More Info](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings#oldstrings-struct). 
 
 ### Example
 ```swift
