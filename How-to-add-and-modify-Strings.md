@@ -35,12 +35,11 @@ Modifying a string means we normally need to modify at least two parts of the `M
 > When modifying a string with a new `key`, we need to make sure to keep the old version of that string alive until the version it was last used in is released on the App Store. If you don't change the `key`, then you don't need to create a new string in the `struct`. For changing the `key` follow these steps.
 
 1. Copy the `MZLocalizedString` modifying its `key` and `value`. You cannot modify the `value` only, since we need a new `key` for the string to be exported.
-1. Modify the older string version by adding the `lastUsedInVersion` property, adding the version where the string was last used. This is generally the current release.
-1. Copy the old version of the string, delete it from this location, and paste it into the `OldStrings` struct at the bottom of the file, in the appropriate sub-struct; if it don't exist yet, create one for that version. Because you've left the name the same in the previous place, Xcode shouldn't complain about missing strings.
+1. Copy the old version of the string, delete it from this location, and paste it into the `OldStrings` struct. Because you've left the name the same in the previous place, Xcode shouldn't complain about missing strings.
 
 ### Example
 Here's an example of what the previously exemplified added strings would look like if we were to modify it.
-```
+```swift
 extension String {
     struct OldStrings {
         struct v118 {
@@ -48,8 +47,7 @@ extension String {
                 key: "Settings.Notifications.TurnOnNotificationsTitle.v112",
                 tableName: "Settings",
                 value: "Turn on Notifications",
-                comment: "This is the title informing the user needs to turn on notifications in iOS Settings.",
-                lastUsedInVersion: 118)
+                comment: "This is the title informing the user needs to turn on notifications in iOS Settings.")
         }
     }
 }
@@ -70,12 +68,10 @@ So the string `OldStrings.v118.TurnOnNotifications` is not used in our code anym
 Similar as to how we modify strings, we need to keep strings that are removed in our project until the last version this string was used in gets released on the App Store.
 
 ## Steps
-1. Add the `lastUsedInVersion` on the string that is not used anymore in the project.
 1. Add it to the `OldStrings` struct.
 
 ### Example
-If we remove the code where this string is used in v118, then we would add the string `lastUsedInVersion` as such.
-```
+```swift
 extension String {
     struct OldStrings {
         struct v118 {
@@ -83,13 +79,22 @@ extension String {
                 key: "Settings.Notifications.TurnOnNotificationsTitle.v112",
                 tableName: "Settings",
                 value: "Turn on Notifications",
-                comment: "This is the title informing the user needs to turn on notifications in iOS Settings.",
-                lastUsedInVersion: 118)
+                comment: "This is the title informing the user needs to turn on notifications in iOS Settings.")
         }
     }
 }
 ```
 So the string `TurnOnNotificationsTitle` is not used in our code anymore, but this string will still live in the l10n repository until we don't need it anymore. We will remove this unused string once the version 118 is released on the App Store.
+
+# `OldStrings` struct
+
+Removing or modifying strings requires that translations remain in the codebase/Pontoon for a certain amount of time. This can get confusing, so, to make things easy, the following rule should be followed:
+
+- When modifying or removing a string, the old version should be placed in the `OldStrings` struct, in a sub-struct corresponding to the version in which the removal is happening
+
+So, if a string is being replaced in version 123, then the old string should go into `struct v123`. The old string would last be used in version 122, replaced in version 123, and deleted in version 125.
+
+Deleting `OldStrings` sub-structs follows iOS support release pattern of n-2. So, if current release is v122, all sub-structs before v120 can be deleted from `OldStrings`.
 
 # String removal PR
 If you followed the documentation above, you'll have noted that we don't remove strings entirely from the project until the version this string was last used in is released on the App Store. This means, once that particular release is made we need to create a PR which will remove the old unused string from our `main` branch. This PR is done manually for now once the tag is created for this release. Dot releases shouldn't have any effect on string removal. Here's an [example](https://github.com/mozilla-mobile/firefox-ios/pull/17312/files) of such PR.
