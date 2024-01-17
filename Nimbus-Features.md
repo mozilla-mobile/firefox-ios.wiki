@@ -57,3 +57,9 @@ To edit a feature simply means to add or remove a variable, as well as adding or
 One current drawback is that the build system knows if there's been a change to the `nimbus.fml.yaml` file, but doesn't know about changes in files found in the `include` block. If you make a change and update one of those file, to see these changes reflected in the generated `FxNimbus.swift`, you must clean and rebuild in Xcode.
 
 Note: The top level feature name should not be changed unless working with a Nimbus engineer to make sure the old name is removed from the database, as this is currently a manual process. This only applies if editing a feature that is also present in the `main` branch. If you are working on a branch where you are adding a new feature and it has not yet been merged to `main`, feel free to change the feature name as much as you like.
+
+## Removing a feature
+This couldn't be simpler.
+
+1. Go to the `nimbus-features` folder and remove the .yaml file of the feature in there
+1. run `sh iOSNimbusFeatureUtility.sh --update` at the top level of the repo.
