@@ -78,7 +78,7 @@ For more details check [ThemeSettingsController](https://github.com/mozilla-mobi
 
 ### Redux and Multiple iPad Windows
 
-In order to support [multiple windows](https://mozilla-hub.atlassian.net/browse/FXIOS-7349) on iPad, our Redux patterns are being updated to handle multiple instances of the same screen simultaneously. Because Redux processes all screen states for all actions, some care is needed when running in multi-window mode to ensure that an action in one window does not (unless you want it to) affect the state of other windows.
+In order to support [multiple iPad windows](https://mozilla-hub.atlassian.net/browse/FXIOS-7349), our Redux patterns are being updated to accommodate multiple instances of the same screen type simultaneously. Because Redux processes all screen states for all actions, some care is needed when running in multi-window mode to ensure that an action in one window does not (unless you want it to) affect the state of other windows.
 
 _(Note: some aspects of this are in flux while development for multi-window is ongoing.)_
 
