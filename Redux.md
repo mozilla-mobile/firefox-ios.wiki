@@ -76,6 +76,18 @@ To get store updates the observer needs to conform to StoreSubscriber protocol t
 
 For more details check [ThemeSettingsController](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Frontend/Settings/ThemeSettings/ThemeSettingsController.swift)
 
+### Redux and Multiple iPad Windows
+
+In order to support [multiple windows](https://mozilla-hub.atlassian.net/browse/FXIOS-7349) on iPad, our Redux patterns are being updated to handle multiple instances of the same screen simultaneously. Because Redux processes all screen states for all actions, some care is needed when running in multi-window mode to ensure that an action in one window does not (unless you want it to) affect the state of other windows.
+
+_(Note: some aspects of this are in flux while development for multi-window is ongoing.)_
+
+Key takeaways, summarized:
+- Our Redux `Action` protocol now requires that actions always have an associated window UUID
+- Similarly, `ScreenState`s should typically include a window UUID along with their other state properties
+- Actions should, with a few exceptions, always include either an `ActionContext` object or one of its concrete subclasses as their associated value. (For an example, see `TabPanelAction.swift`)
+- Reducers and Middlewares should compare the UUID of the Action and the incoming ScreenState before modifying the state, since an action in one window should usually only affect the screen state for its window. This can be custom-handled as needed, in areas where we want to update global state etc. But ultimately it is the responsibility of reducers and middlewares to be sure they are processing actions correctly and taking the window UUIDs into consideration when needed.
+
 ## Testing
 In Redux architecture, middlewares is the only type of object allowed to perform side-effects, so it's the only place where the testability can be challenging. To improve testability, the middleware should use as few external dependencies as possible. If it starts to use too many, consider splitting into smaller middleware, this will also protect you against race conditions and other problems, will help with tests and make the middleware more reusable.
 Also, all external dependencies should be injected in the initializer, so during the tests you can replace them with mocks.
