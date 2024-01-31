@@ -50,6 +50,7 @@ A struct Should always represent a model of the state needed by the view to repr
 It has the following requirements to implement
 * Needs to conform to `ScreenState` and `Equatable`.
 * Need to provide an initializer that builds the state from AppState like: `init(_ appState: AppState)`
+* Needs to typically include a property for its associated window UUID (if the screen can be open on multiple iPad windows)
 * Includes the reducer implementation for the state like: `static let reducer: Reducer<Self> = { state, action in }` all the actions handled by the reducer should be added using switch-case and it will return a new state.
 
 For more details check [ThemeSettingsState](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Frontend/Settings/ThemeSettings/ThemeSettingsState.swift)
@@ -71,8 +72,9 @@ To get store updates the observer needs to conform to StoreSubscriber protocol t
 - Call to `store.subscribe` ideally passing only the Substate that the observer is interested in receiving updates, this Substate needs to match the `SubscriberStateType` defined in the step above and the stateType for the newState func.
 - Implement `func newState(state: SubscriberStateType)`
 - Call to the store dispatch action to show the screen type like:
-`store.dispatch(ActiveScreensStateAction.showScreen(.themeSettings))`
+`store.dispatch(ActiveScreensStateAction.showScreen(ScreenActionContext(screen: .themeSettings, windowUUID: uuid)))`
 
+Note that for the example `.showScreen` action we supply a `ScreenActionContext`, which provides both the screen that is being displayed as well as the associated iPad window UUID.
 
 For more details check [ThemeSettingsController](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Frontend/Settings/ThemeSettings/ThemeSettingsController.swift)
 
