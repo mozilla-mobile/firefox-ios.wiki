@@ -27,12 +27,12 @@ We are currently in the process of converting accessibility identifiers from str
 In order to more easily use images throughout the application, we're adding them, as we go, to the `StandardImageIdentifier` and `ImageIdentifier` struct. This will allow us to more easily work with images.
 
 #### `StandardImageIdentifiers`
-These are standardized icons that come from our Mozilla design system are used on all platforms. The icons live in the [the Acorn repository]. 
+These are standardized icons that come from our Mozilla design system are used on all platforms. The icons live in the [the Acorn repository](https://github.com/FirefoxUX/acorn-icons). 
 
 Before adding an image provided by designers please check if an icon like this exists already in the project and if not if one is in Acorn. If an Acorn icon exists, it should be added to the project instead of the image provided by designers to avoid duplicates.
 
-Whenever adding a new icon from Acorn, a new image set with the same name as the icon should be created (e.g. “settingsLarge”). The image set should use a single scale and have the checkbox "Preserve Vector Data" checked. All icons should be added as PDFs. Do not add Acorn icons in subfolder of the asset catalog.
-After creating the image set, the icon name has to be added to the correct size sub-struct of `StandardImageIdentifiers` in alphabetical order. The sizes available are Small (16x16), Medium (20x20), Large (24x24) and ExtraLarge (30x30). The correct size can be extrapolated from the icon image (e.g. “settingsLarge” belongs in the Large struct). The size is omitted from the constant name as the size can be inferred from the sub-struct name.
+Whenever adding a new icon from Acorn, a new image set with the same name as the icon should be created (e.g. `settingsLarge`). The image set should use a single scale and have the checkbox "Preserve Vector Data" checked. All icons should be added as PDFs. Do not add Acorn icons in subfolder of the asset catalog.
+After creating the image set, the icon name has to be added to the correct size sub-struct of `StandardImageIdentifiers` in alphabetical order. The sizes available are Small (16x16), Medium (20x20), Large (24x24) and ExtraLarge (30x30). The correct size can be extrapolated from the icon image (e.g. `settingsLarge` belongs in the Large struct). The size is omitted from the constant name as the size can be inferred from the sub-struct name.
 
 Some Acorn icons have multiple colours and can therefor not be tinted as iOS cannot handle the different colours. In this case a coloured icon in the desired tint has to be requested from design.
 
