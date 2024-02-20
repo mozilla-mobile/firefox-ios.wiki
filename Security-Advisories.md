@@ -20,7 +20,7 @@ To be able to do a security advisories, you'll need specific accesses and roles.
 
 ## Python virtual environment
 Running security advisories script requires a python script. This is done easily by installing requirements in a virtual environment. There's more than one way to do this, but here's one:
-- Install virtual environment with `pip3 install virtualenv`
+- Install virtual environment with `pip3 install virtualenv`. If you have issues in your path and virtualenv is not found, you can try to uninstall and reinstall again with sudo.
 - Navigate to the root of the secadv project
 - Create virtual environment with `virtualenv -p python3 secadv-env`
 - Activate the virtual environment with `source secadv-env/bin/activate`
