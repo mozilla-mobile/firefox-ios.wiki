@@ -48,7 +48,7 @@ Running security advisories script requires a python script. This is done easily
 ### Generate the new advisory:
 - Find the latest .yml file present in the announcement folder `ls announce/YEAR`
 - Navigate to the root of the secadv project and activate the virtual environment
-- Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2023/mfsa2023-<xx>.yml`. This will output the python results inside the yml file.
+- Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`. This will output the python results inside the yml file.
 
 Hopefully there are no errors. If it has errors and you need help, contact the [sec-team].
 
