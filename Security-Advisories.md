@@ -10,7 +10,7 @@ The general process, omitting getting access and first time setup is to:
 To be able to do a security advisories, you'll need specific accesses and roles. 
 - You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your Github Profile.
 - Add your GitHub identity verified on [PeopleMo](https://people.mozilla.org/). You can add your GitHub identity directly on your PeopleMo profile page.
-- As of 2023/07, message @tritter on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
+- As of 2024/02, message @tritter on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
 
 # Setup
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
@@ -61,7 +61,7 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 
 ### Add and commit the file
 - Create a new branch for your changes
-- `git add announce/2023/mfsa-<xx>.yml`
+- `git add announce/2024/mfsa-<xx>.yml`
 - `git commit -m “Advisories for iOS Release Foo”`
 - Create a PR with those changes, tagging @tritter for review.
 
