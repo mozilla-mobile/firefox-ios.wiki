@@ -11,8 +11,8 @@ Form: https://github.com/mozilla/data-review/blob/main/request.md
 Tag one of the following mobile Data Stewards 
 
 - Daniela Arcese (iOS)
+- Roux Buciu (iOS)
 - Roger Yang (Android)
-- Elise Richards (Android)
 
 ❗ Any changes to the Adjust implementation must also go through a data review
 
