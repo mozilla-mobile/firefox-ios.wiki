@@ -13,16 +13,15 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
     - Run the script [update_version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/update_version.sh) in the `main` branch
     - Create a commit named `Set version to [nightly_version].0` for this change. 	
     - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge in `main`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/14732)
-3. Update the `Current PR Target` in the channel topic of [#firefox-ios-dev](https://mozilla.slack.com/archives/C05C9RET70F)
-4. Notify the dev team that they can start the new Nightly development cycle per the steps given in the next section ⬇️
-5. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
-6. Pin the Application Services version in the release branch:
+3. Notify the dev team that they can start the new Nightly development cycle per the steps given in the next section ⬇️
+4. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
+5. Pin the Application Services version in the release branch:
     - In [Client.xcodeproj/project.pbxproj](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client.xcodeproj/project.pbxproj) set the `rust-components-swift` `version` to [major-version].0.0
     - In [Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) set the `rust-components-swift.git` `revision` to the commit hash for the swift release and `version` to [major-version].0.0
         - The commit hash is found in the corresponding swift release in [rust-components-swift/releases](https://github.com/mozilla/rust-components-swift/releases)
     - Create a commit named `Upgrades appservices to [major-version].0` for this change.
     - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge to `releases/v[beta_version]`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/15313)
-7. Change the branch in the scheduled beta build to `release/v[beta_version]`:
+6. Change the branch in the scheduled beta build to `release/v[beta_version]`:
     - View the [firefox-ios app](https://app.bitrise.io/app/6c06d3a40422d10f) in BitRise.
     - Expand the `Scheduled` list.
     - Click the three dotted line button on the right to update the configuration for `SPM_Deploy_Prod_Beta`.
@@ -34,9 +33,9 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
     - Click the three dotted line button again and click `Start schedule` to enable the schedule.
         - The workflow will then trigger based on the schedule. 
         - Ensure it is enabled by confirming that the branch name turned blue and a calendar icon appeared  on the schedule.
-9. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
-10. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
-11. Add the Internal Group to the TestFlight build to start the iOS review.
+7. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
+8. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
+. Add the Internal Group to the TestFlight build to start the iOS review.
 
 ## [Dev team] Handle release Branch support tasks
 1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Target` topic in the #firefox-ios-dev channel.
