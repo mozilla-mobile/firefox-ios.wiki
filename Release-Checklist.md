@@ -38,9 +38,11 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
     - Click the three dotted line button again and click `Start schedule` to enable the schedule.
         - The workflow will then trigger based on the schedule. 
         - Ensure it is enabled by confirming that the branch name turned blue and a calendar icon appeared  on the schedule.
-7. Trigger the Firefox-iOS `SPM_Deploy_Prod_Beta` Bitrise build workflow for the `release/v[beta_version]` branch
-8. Verify the Bitrise build for Firefox-iOS passed, and the app was pushed to TestFlight
+7. Trigger the firefox-ios `SPM_Deploy_Prod_Beta` Bitrise build workflow for Firefox iOS from the `release/v[beta_version]` branch
+8. Verify the Bitrise build for Firefox iOS passed, and the app was pushed to TestFlight
 . Add the Internal Group to the TestFlight build to start the iOS review.
+9. Trigger the firefox-ios `focus_SPM_Beta` Bitrise build workflow for Focus iOS from the `release/v[beta_version]` branch
+10. Verify the Bitrise build for Focus iOS passed, and the app was pushed to TestFlight
 
 ## [Dev team] Handle release Branch support tasks
 1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Target` topic in the #firefox-ios-dev channel.
