@@ -11,7 +11,7 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 `[beta_version]` should follow the Firefox Beta release number. See [Firefox Release Calendar](https://whattrainisitnow.com/calendar/). 
 2. In `main` update the version from `[previous_nightly_version]` to `[nightly_version]`:
     - Run the script [update_version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/update_version.sh) in the `main` branch to update the Firefox iOs version.
-    - Run the [set-version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/focus-ios/focus-ios-tests/tools/set-version.sh) in the `main` branch to update the Firefox iOS version.
+    - Run the script [set-version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/focus-ios/focus-ios-tests/tools/set-version.sh) in the `main` branch to update the Firefox iOS version.
     - Create a commit named `Set version to [nightly_version].0` for this change. 	
     - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge in `main`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/14732)
     - Alternatively, use the [ios-version-bump.py](https://github.com/mozilla/Relman/blob/main/ios-version-bump.py) script to update the Firefox iOS and Focus iOS in `main` branch.
