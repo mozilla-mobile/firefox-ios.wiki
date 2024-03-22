@@ -88,7 +88,9 @@ Key takeaways, summarized:
 - Our Redux `Action` protocol now requires that actions always have an associated window UUID
 - Similarly, `ScreenState`s should typically include a window UUID along with their other state properties
 - Actions should, with a few exceptions, always include either an `ActionContext` object or one of its concrete subclasses as their associated value. (For an example, see `TabPanelAction.swift`)
-- Reducers and Middlewares should compare the UUID of the Action and the incoming ScreenState before modifying the state, since an action in one window should usually only affect the screen state for its window. This can be custom-handled as needed, in areas where we want to update global state etc. But ultimately it is the responsibility of reducers and middlewares to be sure they are processing actions correctly and taking the window UUIDs into consideration when needed.
+- Reducers and Middlewares need to use care to only perform actions relevant for the windowUUID included by the dispatched action
+- Reducers are processed once for every currently active screen state, which means at the beginning of most reducers we can simply check if the action UUID matches the state window UUID that is being reduced (in most cases, if it does not, we should ignore the action since it is not for the current window)
+- Middlewares, by comparison, are only processed once per action (regardless of how many active screens/windows there might be). This means special care must be used by middlewares to take the action UUID into consideration and perform any related updates accordingly.
 
 ## Testing
 In Redux architecture, middlewares is the only type of object allowed to perform side-effects, so it's the only place where the testability can be challenging. To improve testability, the middleware should use as few external dependencies as possible. If it starts to use too many, consider splitting into smaller middleware, this will also protect you against race conditions and other problems, will help with tests and make the middleware more reusable.
