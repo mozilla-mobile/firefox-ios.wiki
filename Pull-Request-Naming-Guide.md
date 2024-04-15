@@ -30,6 +30,8 @@ Revert | Reverting a previous commit.
 
 Following the keyword is the issue number - this is the issue the ticket addresses. It is formatted as: `FXIOS-XXXX` where XXXX is the ticket number from JIRA. Note: we should use the format prefix `FXIOS-`. We use the JIRA number as a standard because JIRA is the source of truth. While contributors might use the GitHub number for issue, when we merge their tickets, we should still enter the appropriate JIRA ticket ID.
 
+> Contributor Note: Given that contributors don't have access to JIRA ticket numbers, it's fine to leave your Issue Number as `FXIOS-XXXX` or as `FXIOS-YYYY`, where `YYYY` is the GitHub ticket number, and a reviewer will update the required information when going over the PR. Alternatively, for those who are proactive, you can hover over the "Issue is synchronized with JIRA task" in the GitHub issue and you'll see the link with the JIRA number. Either way is acceptable.
+
 ### Short Summary
 
 This is a short summary of what your commit is doing.
