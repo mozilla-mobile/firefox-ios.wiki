@@ -23,6 +23,7 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 
 ### Architecture & Code Style
 - [Architecture & Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture-&-Code-Style)
+- [Comments](https://github.com/mozilla-mobile/firefox-ios/wiki/Comments)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
 
