@@ -20,11 +20,12 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 ### Working With GitHub
 - [Feature Branch Workflow](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Branch-Workflow)
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
-
-### Architecture & Code Style
-- [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture)
+### Code Style
 - [Comments](https://github.com/mozilla-mobile/firefox-ios/wiki/Comments)
 - [Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Style)
+
+### Architecture
+- [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
 
