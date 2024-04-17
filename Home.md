@@ -20,12 +20,9 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 ### Working With GitHub
 - [Feature Branch Workflow](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Branch-Workflow)
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
-### Code Style
-- [Comments](https://github.com/mozilla-mobile/firefox-ios/wiki/Comments)
-- [Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Style)
 
-### Architecture
-- [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture)
+### Architecture & Code Style
+- [Architecture & Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture-&-Code-Style)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
 
@@ -69,6 +66,9 @@ The documentation found here is best thought of as an informative mental map of 
 - [Sync Integration Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Sync-Integration-Tests)
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
 - [Performance Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Performance-Tests)
+
+### CI system - Bitrise
+- [Bitrise retry](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
 
 ### Telemetry
 - [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
