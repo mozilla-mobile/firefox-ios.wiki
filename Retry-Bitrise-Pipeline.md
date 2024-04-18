@@ -10,7 +10,7 @@ Bitrise grants us the ability to identify common causes of errors and permits re
 
 This section illustrates the common failures that could occur at different stages in the pipeline and how we could investigate those failures. Every PR must pass Bitrise before merging. 
 
-## build_applications
+## `build_applications`
 
 This stage performs the following:
 * Builds the app (Firefox or Focus)
@@ -18,7 +18,7 @@ This stage performs the following:
 * Finds warnings
 * Runs unit tests
 Here is an example pipeline that fails at build_applications and no workflows from run_tests are run.
-(picture here)
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/1.png)
 
 ### Investigating the Failure
 
@@ -26,9 +26,11 @@ This stage could fail due to one of the steps or Bitrise related issues.
 
 You can determine the cause of the failure by opening the logs:
 1. Click the workflow’s name (firefox_configure_build or focus_configure_build). 
-1. Open the Tests tab for any unit test failures.
-1. Click Build Log for information for build failures, Swiftlint failures and any Bitrise errors.
-The same steps could be applied for focus_configure_build.
+1. Open the _Tests_ tab for any unit test failures.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/2.png)
+1. Click _Build Log_ for information for build failures, Swiftlint failures and any Bitrise errors.
+The same steps could be applied for focus_configure_build.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/3.png)
 
 ### Common workflow remediation
 
@@ -68,14 +70,18 @@ run_tests consists of the XCUITest in the Smoke Tests suite running in parallel.
 
 ### How to remediate the failures?
 
-1. Click the failed workflow’s name under run_tests from the pipeline’s page.
-1. Identify the test’s name.
+1. Click the failed workflow’s name under run_tests from the pipeline’s page.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/4.png)
+1. Identify the test’s name.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/5.png)
 1. Run the particular test using command line command locally.
    ```
    xcodebuild test -target Client -scheme Fennec -destination 'platform=iOS Simulator,name=<device>,OS=<version>' -only-testing:XCUITests/<file>/<test> -test-plan Smoketest<number>
    ```
    For this example, the file would be `CreditCardsTest`s and the test would be `testAutofillCreditCardsToggleOnOff`.
-1. For more information on the test failure reported by Bitrise, you may check the Build log. Scroll down to read the relevant section of the log.
+1. For more information on the test failure reported by Bitrise, you may check the Build log. Scroll down to read the relevant section of the log.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/6.png). 
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/7.png)
 1. If the smoke test passes locally on your computer, please [rebuild the unsuccessful workflow](????) instead of rebuilding the whole pipeline.
 
 In the event that the issue persists, please ping @mobiletest on Slack if you are unsure.
@@ -88,21 +94,25 @@ We can re-run the failing pipeline or workflow without committing a change to th
 
 If one of the workflows for smoke tests fails, you may run just the failed workflow. (See [Test Retries](???) for an explanation on how we handle intermittently failing tests.)
 1. Open the pipeline’s page on Bitrise.
-1. Open the Rebuild dropdown menu and select Rebuild unsuccessful Workflows.
+1. Open the Rebuild dropdown menu and select _Rebuild unsuccessful Workflows_.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/8.png)
 1. Open [Bitrise Firefox iOS](https://app.bitrise.io/app/6c06d3a40422d10f) page. Locate the _Manual Approval Builds_ section.
 1. Click _Approve and run Build_ button for your PR.
 
-⛔Important: Please do not re-run any part of the builds via Github. These links from Github do not invoke Bitrise properly.
+⛔Important: Please do not re-run any part of the builds via Github. These links from Github do not invoke Bitrise properly.  
+![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/9.png)
 
 ## Retrigger the complete pipeline
 
 If the pipeline fails on build_applications or earlier, you may retrigger the whole pipeline. An example use would be when a unit test fails intermittently.
 1. Open the pipeline’s page on Bitrise.
-1. Open the _Rebuild_ dropdown menu and select Rebuild entire Pipeline.
+1. Open the _Rebuild_ dropdown menu and select Rebuild entire Pipeline.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/10.png)
 1. Go back to [Bitrise Firefox iOS](https://app.bitrise.io/app/6c06d3a40422d10f) page. Locate the _Manual Approval Builds section.
-Click Approve and run Build button for your PR.
+Click _Approve and run Build_ button for your PR.
 
-⛔Important: Please do not re-run any part of the builds via Github. These links do not invoke Bitrise properly.
+⛔Important: Please do not re-run any part of the builds via Github. These links do not invoke Bitrise properly.  
+![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/12.png)
 
 # Tips and Tricks
 
@@ -118,6 +128,8 @@ It’s possible for the failing smoke tests to pass on retry because the smoke t
 
 **Note that only Bitrise is needed to be green ✅ before the PR lands.** Bitrise reports to Github as red ❌ if a smoke test did not pass initially. In the following example report from Github, this PR is ready to land.
 
+![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/13.png)
+
 ## Enable Manual Approval Builds Button
 
 If the Manual approval builds button does not appear or does not work for some reason, you may close and reopen the PR or fetch the changes from main to the branch.
@@ -125,8 +137,10 @@ If the Manual approval builds button does not appear or does not work for some r
 ### Close and Reopen PR
 
 1. Go to the PR’s page on Github.
-1. Write a brief comment and click Close pull request.
-1. Write a brief comment and click Reopen pull request.
+1. Write a brief comment and click Close pull request.  
+![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/14.png)
+1. Write a brief comment and click Reopen pull request.  
+![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/15.png)
 1. Go to [Bitrise Firefox iOS](https://app.bitrise.io/app/6c06d3a40422d10f) page on Bitrise. Scroll down to the list of running and recent pipelines to ensure that the pipeline is running.
 
 ### Fetch changes from main
@@ -135,4 +149,5 @@ If the Manual approval builds button does not appear or does not work for some r
 1. `cd` to the Firefox iOS repository.
 1. Merge the latest changes from main to your branch.
 1. Go to the [Bitrise Firefox iOS](https://app.bitrise.io/app/6c06d3a40422d10f) page on Bitrise.
-1. Scroll down to the list of running and recent pipelines to ensure that the pipeline is running.
+1. Scroll down to the list of running and recent pipelines to ensure that the pipeline is running.  
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/16.png)
