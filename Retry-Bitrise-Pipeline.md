@@ -8,7 +8,7 @@ Bitrise grants us the ability to identify common causes of errors and permits re
 
 # What does a workflow failure look like?
 
-This section illustrates the common failures that could occur at different stages in the pipeline and how we could investigate those failures. Every PR must pass Bitrise before merging. 
+This section illustrates the common failures that could occur at different stages in the pipeline and how we could investigate those failures. Every PR must pass Bitrise before merging.
 
 ## `build_applications`
 
@@ -60,7 +60,7 @@ $ xcodebuild build-for-testing -project Client.xcodeproj -scheme Fennec -configu
    $ xcodebuild test -target Client -scheme Fennec -destination 'platform=iOS Simulator,name=<device>,OS=<version>' -test-iterations 100 -only-testing:<test>
    ```
 
-If the unrelated unit tests fail intermittently, please retrigger the pipeline (see [Retrigger the complete pipeline](???)).
+If the unrelated unit tests fail intermittently, please retrigger the pipeline (see [Retrigger the complete pipeline](#retrigger)).
 
 For any issues that are not covered above, please message @mobiletest on Slack.
 
@@ -82,7 +82,7 @@ run_tests consists of the XCUITest in the Smoke Tests suite running in parallel.
 1. For more information on the test failure reported by Bitrise, you may check the Build log. Scroll down to read the relevant section of the log.  
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/6.png). 
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/7.png)
-1. If the smoke test passes locally on your computer, please [rebuild the unsuccessful workflow](????) instead of rebuilding the whole pipeline.
+1. If the smoke test passes locally on your computer, please [rebuild the unsuccessful workflow](#rebuild) instead of rebuilding the whole pipeline.
 
 In the event that the issue persists, please ping @mobiletest on Slack if you are unsure.
 
@@ -90,9 +90,9 @@ In the event that the issue persists, please ping @mobiletest on Slack if you ar
 
 We can re-run the failing pipeline or workflow without committing a change to the branch.
 
-## Rebuild only unsuccessful workflows from Bitrise
+## <a id="rebuild"></a> Rebuild only unsuccessful workflows from Bitrise
 
-If one of the workflows for smoke tests fails, you may run just the failed workflow. (See [Test Retries](???) for an explanation on how we handle intermittently failing tests.)
+If one of the workflows for smoke tests fails, you may run just the failed workflow. (See [Test Retries](#retries) for an explanation on how we handle intermittently failing tests.)
 1. Open the pipeline’s page on Bitrise.
 1. Open the Rebuild dropdown menu and select _Rebuild unsuccessful Workflows_.  
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/8.png)
@@ -102,7 +102,7 @@ If one of the workflows for smoke tests fails, you may run just the failed workf
 ⛔Important: Please do not re-run any part of the builds via Github. These links from Github do not invoke Bitrise properly.  
 ![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/9.png)
 
-## Retrigger the complete pipeline
+## <a id="retrigger"></a> Retrigger the complete pipeline
 
 If the pipeline fails on build_applications or earlier, you may retrigger the whole pipeline. An example use would be when a unit test fails intermittently.
 1. Open the pipeline’s page on Bitrise.
@@ -122,7 +122,7 @@ If the Bitrise pipeline fails before the stages are run, there may be a syntax e
 1. Install bitrise using brew: `brew update && brew install bitrise`.
 1. Run bitrise validate bitrise.yml.
 
-## Test Retries
+## <a id="retries"></a> Test Retries
 
 It’s possible for the failing smoke tests to pass on retry because the smoke tests have a limit of 3 retries. In other words, if a smoke test fails initially, the test runner gives the smoke test another chance to pass. If the smoke test fails even after the retries, please debug the failing test locally.
 
