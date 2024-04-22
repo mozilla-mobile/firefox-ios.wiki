@@ -17,6 +17,7 @@ This stage performs the following:
 * Identifies lint issues
 * Finds warnings
 * Runs unit tests
+
 Here is an example pipeline that fails at build_applications and no workflows from run_tests are run.
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/1.png)
 
