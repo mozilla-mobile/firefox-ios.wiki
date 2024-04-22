@@ -125,11 +125,21 @@ If the Bitrise pipeline fails before the stages are run, there may be a syntax e
 
 ## <a id="retries"></a> Test Retries
 
-It’s possible for the failing smoke tests to pass on retry because the smoke tests have a limit of 3 retries. In other words, if a smoke test fails initially, the test runner gives the smoke test another chance to pass. If the smoke test fails even after the retries, please debug the failing test locally.
+UI tests could be flaky due to its complexity, the nature of the framework and the external assets outside our control.
 
-**Note that only Bitrise is needed to be green ✅ before the PR lands.** Bitrise reports to Github as red ❌ if a smoke test did not pass initially. In the following example report from Github, this PR is ready to land.
+In order to prevent flaky issues, we have set up a re-try mechanism.
+
+If a test fails, it runs again up to 3 times. Once it passes, Bitrise general check will be green ✅ and the PR unblocked to be merged.
+
+NOTE that the github check when there is a re-try is not updated and remains red however, the test run in Bitrise is green as well as the general check.
 
 ![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/13.png)
+
+If the UI test fails 3 out of 3 times, both the test run check is red and the bitrise general check. This will block the PR to be merged.
+
+At this point, it will be necessary to debug the test and understand why the changes in the PR are causing its failure.
+
+Please feel free to contact @mobiletest whenever you are in this situation and you are unsure about what to do.
 
 ## Enable Manual Approval Builds Button
 
