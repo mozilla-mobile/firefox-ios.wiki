@@ -68,7 +68,8 @@ The documentation found here is best thought of as an informative mental map of 
 - [Performance Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Performance-Tests)
 
 ### CI system - Bitrise
-- [Bitrise retry](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
+- [Bitrise General Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
+- [Bitrise Builds & Pipelines - How to Rebuild](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
 
 ### Telemetry
 - [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
