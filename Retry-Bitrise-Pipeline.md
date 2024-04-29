@@ -118,7 +118,7 @@ If the pipeline fails on `build_applications` or earlier, you may retrigger the 
 1. Open the _Rebuild_ dropdown menu and select _Rebuild entire Pipeline_.  
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/10.png)
 1. Go back to [Bitrise Firefox iOS](https://app.bitrise.io/app/6c06d3a40422d10f) page. Locate the _Manual Approval Builds section.
-Click _Approve and run Build_ button for your PR.
+1. Click _Approve and run Build_ button for your PR.
 
 ⛔Important: Please do not re-run any part of the builds via Github. These links do not invoke Bitrise properly.  
 ![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/12.png)
