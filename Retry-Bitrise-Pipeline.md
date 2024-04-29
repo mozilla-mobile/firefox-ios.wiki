@@ -1,6 +1,6 @@
 # Summary
 
-The purpose of this document is to show anyone who works within Bitrise to do the following common tasks:
+The purpose of this document is to show anyone who works within Bitrise to do the following **common tasks**:
 * identify issues reported, 
 * (re)trigger builds 
 * unblock common issues. 
@@ -10,7 +10,7 @@ Bitrise grants us the ability to identify common causes of errors and permits re
 
 This section illustrates the common failures that could occur at different stages in the pipeline and how we could investigate those failures. Every PR must pass Bitrise before merging.
 
-## `build_applications`
+## build_applications
 
 This stage performs the following:
 * Builds the app (Firefox or Focus)
@@ -26,24 +26,28 @@ Here is an example pipeline that fails at build_applications and no workflows fr
 This stage could fail due to one of the steps or Bitrise related issues.
 
 You can determine the cause of the failure by opening the logs:
-1. Click the workflow’s name (firefox_configure_build or focus_configure_build). 
+1. Click the workflow’s name (`firefox_configure_build` or `focus_configure_build`). 
 1. Open the _Tests_ tab for any unit test failures.  
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/2.png)
 1. Click _Build Log_ for information for build failures, Swiftlint failures and any Bitrise errors.
 The same steps could be applied for focus_configure_build.  
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/3.png)
 
+The same steps could be applied for `focus_configure_build`.
+
 ### Common workflow remediation
 
 #### Build Errors
 
-Ensure the supported version of Xcode is installed and invoked. See [README](https://github.com/mozilla-mobile/firefox-ios/blob/main/README.md) of the repository for the currently supported version.
-```
-$ xcodebuild -version
-Build the app using the command line.
-$ cd firefox-ios/
-$ xcodebuild build-for-testing -project Client.xcodeproj -scheme Fennec -configuration Fennec -sdk iphonesimulator -destination 'platform=iOS Simulator,name=<device>,OS=<iOS version>'
-```
+1. Ensure the supported version of Xcode is installed and invoked. See [README](https://github.com/mozilla-mobile/firefox-ios/blob/main/README.md) of the repository for the currently supported version.
+   ```
+   $ xcodebuild -version
+   ```
+1. Build the app using the command line.
+   ```
+   $ cd firefox-ios/
+   $ xcodebuild build-for-testing -project Client.xcodeproj -scheme Fennec -configuration Fennec -sdk iphonesimulator -destination 'platform=iOS Simulator,name=<device>,OS=<iOS version>'
+   ```
 
 #### Swiftlint/Warnings
 
@@ -67,7 +71,7 @@ For any issues that are not covered above, please message @mobiletest on Slack.
 
 ## run_tests workflow
 
-run_tests consists of the XCUITest in the Smoke Tests suite running in parallel. The smoke tests consist of the key functionalities of the app.
+`run_tests` consists of the XCUITest in the Smoke Tests suite running in parallel. The smoke tests consist of the key functionalities of the app.
 
 ### How to remediate the failures?
 
@@ -75,6 +79,10 @@ run_tests consists of the XCUITest in the Smoke Tests suite running in parallel.
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/4.png)
 1. Identify the test’s name.  
 ![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/5.png)
+1. You could also click the _View Test Reports_ button to open up the Test Reports. From there you can get more detailed information about the error.
+(3 screenshots here)
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/6.png)
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/6.png)
 1. Run the particular test using command line command locally.
    ```
    xcodebuild test -target Client -scheme Fennec -destination 'platform=iOS Simulator,name=<device>,OS=<version>' -only-testing:XCUITests/<file>/<test> -test-plan Smoketest<number>
