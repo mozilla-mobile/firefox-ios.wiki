@@ -139,7 +139,7 @@ In order to prevent flaky issues, we have set up a re-try mechanism.
 
 If a test fails, it runs again up to 3 times. Once it passes, Bitrise general check will be green ✅ and the PR unblocked to be merged.
 
-NOTE that the github check when there is a re-try is not updated and remains red however, the test run in Bitrise is green as well as the general check.
+NOTE that the github check when there is a re-try is not updated and remains red. However, the test run in Bitrise is green as well as the general check.
 
 ![Screenshot from Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-retry-doc-img/13.png)
 
