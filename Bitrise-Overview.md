@@ -81,7 +81,7 @@ These workflows could also be triggered manually from the Bitrise page.
 
 # Bitrise Insights
 
-Bitrise reports the trends of the pipelines such as build time, build count, failure rate, duration and usage.
+[Bitrise Insights](https://app.bitrise.io/insights/095364a9afb324b2/overview?interval=daily&duration=P90D) reports the trends of the pipelines such as build time, build count, failure rate, duration and usage.
 
 ![Screenshot of Bitrise Insights](https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/5.png)
 
