@@ -56,11 +56,11 @@ This Bitrise pipeline performs the following in **stages** in order. Each stage 
 
 Here is an example of a successful Bitrise pipeline.
 
-!(Screenshot of a Bitrise pipeline)[https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/2.png]
+![Screenshot of a Bitrise pipeline](https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/2.png)
 
 The test results are reported back to the pull request from Github. You can find the test results near the bottom of the Github pull request. 
 
-!(Screenshot of Bitrise reports to Github)[https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/3.png]
+![Screenshot of Bitrise reports to Github](https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/3.png)
 
 A green ✅ pipeline means that there is no obvious errors in the change and the PR is ready to be merged. A red ❌ pipeline may block the PR to be merged to main. For tips on diagnosing issues from a pipeline, please see “Retry Bitrise Pipelines”.
 
