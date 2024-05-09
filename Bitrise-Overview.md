@@ -1,34 +1,93 @@
-## General information
-[Bitrise](https://www.bitrise.io/) is a CI and CD for mobile apps. It is easy to set up and comes with nice features for testing purposes. It allows running tests on both simulator and real devices. The real device testing can be done using Firebase test lab or your own device. For simulators and Firebase test lab devices it is possible to configure the tests to run in parallel.
+# Overview
 
-In general everything is well documented in [Bitrise](https://devcenter.bitrise.io/) documentation site. As a high level summary, the way Bitrise is configured is by defining [Workflows](https://devcenter.bitrise.io/getting-started/getting-started-workflows/) and [Steps](https://devcenter.bitrise.io/getting-started/getting-started-steps/) into each Workflow to execute the desired tasks. One app may have more than one Workflow. There is the possibility to define [triggers](https://devcenter.bitrise.io/builds/triggering-builds/triggering-builds/) to launch each Workflow. Also, the Steps for each Workflow can be launched or not depending on certain conditions defined. There are some Steps already defined, easy to use just by adding them from the Workflow editor. But, you can always add a step as a script, and so you can configure it as you want. Predefined steps can be modified too.
+[Bitrise](https://bitrise.io/) is a CI/CD tool used in the Firefox and Focus iOS development. Its main usage is for the iOS developers to do some basic checks on pull requests automatically before the pull requests are merged. The release management also leverages Bitrise to release the app to the appropriate channels. Mobile Test Engineering uses Bitrise to launch various performance and crash tests on a schedule. Bitrise also reports the results, provides the logs for the pipelines and analyzes the trends.
 
-Tests results can be seen under Artifacts or Devices tab depending on where the tests run. If regular tests run on the simulator on a real device, they run as part of Bitrise and tests are shown under Devices.
+Our [Bitrise page](https://app.bitrise.io/app/6c06d3a40422d10f) contains the information on the status of the builds.
 
-![screen shot 2019-01-23 at 18 34 22](https://user-images.githubusercontent.com/1897507/51673195-66681580-1f9b-11e9-9471-404ac1cf8409.png)
+![Screenshot from Bitrise](https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/1.png)
 
-If tests run in parallel on simulator or real devices the results are shown as an HTML file under Artifacts tab.
+Many operations from this page require authentication. All internal Firefox iOS developers should have access to this page. Please contact Mobile Test Engineering for the permission.
 
-![screen shot 2019-01-23 at 18 33 34](https://user-images.githubusercontent.com/1897507/51673230-7a137c00-1f9b-11e9-8ee3-a771f79941d1.png)
+# Bitrise builds
 
-## Current configuration
-There are different workflows running on different events. On push or PR events we are using the [new pipelines feature](https://blog.bitrise.io/post/build-pipelines-efficient-ci-cd-workflows-with-parallelization) on Bitrise. With this configuration we build the app and then run the unit tests and UI smoke test in parallel. For more details about [this configuration](https://github.com/mozilla-mobile/firefox-ios/blob/ab7d82776b14b0a7898c791ac5f5841cf0309a7a/bitrise.yml#L5) look at the bitrise.yml file.
+The Bitrise CI/CD build configurations are found in [bitrise.yml](https://github.com/mozilla-mobile/firefox-ios/blob/main/bitrise.yml). The configuration file is version-controlled so we can rollback if a change is undesirable. It defines when and what is run in the builds. In addition, it specifies the build machines to be used
 
-Tests executions can be seen going to the [general dashboard](https://app.bitrise.io/app/6c06d3a40422d10f#/builds) or visiting the Slack channel #firefox-ios-alerts where every time a build finishes there is a notification with the status.
+A build consists of steps, workflows and stages that are organized in pipelines.
 
-### Scheduled builds
-There are also scheduled build that run on different days. For example, the `RunAllXCUITests` workflow for iPhone and iPad. And the `RunSmokeXCUITestiPad`. In addition to those pipelines/workflows, there are these builds that we use for our screenshots tool.
+* A **step** defines a single build task. It can be a script or an invocation of a predefined [Bitrise Step](https://github.com/bitrise-steplib). An example step in our case is to compile the app’s source code with the appropriate parameters.
+* A **workflow** contains one or more steps. The steps in a workflow run in order. We can define the dependencies between different workflows. We also use a workflow to set some environment variables for use in other workflows.
+* A **stage** contains one or more workflows. All workflows from a stage must pass before the next stage starts: The stages run sequentially. Different workflows can be configured to run in parallel in a stage.
+* A **pipeline** contains one or more stages. The pipeline’s triggers are defined in bitrise.yml. See Use Cases for a selected list of those triggers.
 
-#### `L10nBuild`
-Build that manages the L10nScreenshotsTest workflows
+We have been using the build machines hosted by Bitrise. The build machines are virtual environments with fresh installations of the software including specific versions of macOS, iOS simulators and Xcode. Such a clean environment reduces the chances of builds and tests failing outside of our control. 
 
-#### `L10nScreenshotsTest`
-This workflow runs the screenshots test to get the screenshots for each locale. The builds that run these workflows are triggered and managed by Taskcluster. Thanks to it the work to run the screenshots is split into different builds. Each build runs the tests for 6 locales and report them back to Task cluster.
+# Bitirse triggers
 
+Bitrise triggers pipelines to do basic checks on every pull request opened, to check for sanity on every push in main or release branches and to perform some regularly scheduled tasks. In addition, Bitrise keeps track of pass/fail history and timings for further inspection.
 
+🛑 Please create branches directly from `main`. The triggers don’t work for pull requests from forks.
 
+## Github Events: Pull requests (PRs) and Push
 
+One of the following actions triggers the **pipeline** `pipeline_build_and_test`:
 
+* A member of the Firefox iOS team opens a PR
+* A member of the Firefox iOS team approves an external contributor’s PR to build on Bitrise
+    * 🛑 A PR opened by external contributors will not start a Bitrise pipeline automatically. A member of the team must approve the build on the Bitrise page to prevent abuse.
+* A PR is merged to `main`, release or epic branches
 
+This Bitrise pipeline performs the following in **stages** in order. Each stage consists of workflows to build and run tests. Note that `pre_configuration` consists of a workflow that determines if Firefox or Focus related workflows are run in later stages.
 
+* `pre_configuration`
+  * Determine if the Firefox or Focus related workflows are run
+* `build_applications`
+  * For Firefox:
+    * Build Firefox
+    * Run unit tests
+    * Run Swiftlint
+    * Get number of warnings
+  * For Focus:
+    * Build Focus
+* `run_tests`
+    * For Firefox:
+        * Runs all smoke tests in 4 **workflows** running in parallel
+    * For Focus:
+        * Run all unit tests and smoke tests in 3 **workflows** running in parallel 
 
+Here is an example of a successful Bitrise pipeline.
+
+!(Screenshot of a Bitrise pipeline)[https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/2.png]
+
+The test results are reported back to the pull request from Github. You can find the test results near the bottom of the Github pull request. 
+
+!(Screenshot of Bitrise reports to Github)[https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/3.png]
+
+A green ✅ pipeline means that there is no obvious errors in the change and the PR is ready to be merged. A red ❌ pipeline may block the PR to be merged to main. For tips on diagnosing issues from a pipeline, please see “Retry Bitrise Pipelines”.
+
+## Scheduled Workflows
+
+We have some regularly scheduled builds running on Bitrise for some repetitive tasks. Here are some of those **workflows**:
+
+* `L10nBuild`: Grab a set of predefined screenshots of the Firefox iOS app for different locales.
+* `Archive_and_Run_Robo_Test`: Invoke Google Firebase Test Labs to run a Robo test. Robo test is used to crawl the app randomly to find bugs and crashes.
+* `Firebase_Performance_Test`: Invoke Google Firebase Test Labs to run performance tests on multiple physical iOS devices hosted by Google.
+* `Bitrise_Performance_Test`: Measure Firefox iOS app’s performance with a set of predefined databases loaded.
+* `focus_SPM_Beta`, `focus_SPM_Nightly`, `focus_release`: Release Focus to the different channels.
+* `SPM_Deploy_Prod_Beta`, `SPM_Deploy_Beta_Only`, `SPM_Nightly_Beta_Only`: Release Firefox to the different channels.
+
+These workflows could also be triggered manually from the Bitrise page.
+
+![Screenshot of "Start/schedule build" button from Bitrise page](https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/4.png)
+
+# Bitrise Insights
+
+Bitrise reports the trends of the pipelines such as build time, build count, failure rate, duration and usage.
+
+![Screenshot of Bitrise Insights](https://storage.googleapis.com/mobile_test_assets/public/bitrise-overview-doc-img/5.png)
+
+# References
+
+* [Firefox iOS Bitrise page](https://app.bitrise.io/app/6c06d3a40422d10f)
+* [Bitrise documentation](https://devcenter.bitrise.io/)
+* [Bitrise step library](https://github.com/bitrise-steplib)
+* [Retry Bitrise Pipeline](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
