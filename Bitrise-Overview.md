@@ -21,7 +21,7 @@ A build consists of steps, workflows and stages that are organized in pipelines.
 
 We have been using the build machines hosted by Bitrise. The build machines are virtual environments with fresh installations of the software including specific versions of macOS, iOS simulators and Xcode. Such a clean environment reduces the chances of builds and tests failing outside of our control. 
 
-# Bitirse triggers
+# Bitrise triggers
 
 Bitrise triggers pipelines to do basic checks on every pull request opened, to check for sanity on every push in main or release branches and to perform some regularly scheduled tasks. In addition, Bitrise keeps track of pass/fail history and timings for further inspection.
 
