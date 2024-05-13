@@ -7,7 +7,7 @@ These are instructions for preparing a release branch in firefox-ios and startin
 
 We'll be taking a snapshot of the current `main`, and preparing a release candidate from it. See [Firefox Release Calendar](https://whattrainisitnow.com/calendar/).
 
-1. Create a branch name with the format `releases/v[beta_version]` off of the `main` branch (for example, `releases/v114`) through the GitHub UI.
+1. Create a branch name with the format `release/v[beta_version]` off of the `main` branch (for example, `release/v114`) through the GitHub UI.
 `[beta_version]` should follow the Firefox Beta release number. See [Firefox Release Calendar](https://whattrainisitnow.com/calendar/). 
 2. In `main` update the version from `[previous_nightly_version]` to `[nightly_version]`:
     - Run the script [update_version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/update_version.sh) in the `main` branch to update the Firefox iOs version.
@@ -25,7 +25,7 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
     - In [focus-ios/Blockzilla.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved](https://github.com/mozilla-mobile/focus-ios/blob/main/focus-ios/Blockzilla.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) set the `rust-components-swift.git` `revision` to the commit hash for the swift release and `version` to [major-version].0.0
        - The commit hash is found in the corresponding swift release in [rust-components-swift/releases](https://github.com/mozilla/rust-components-swift/releases)
     - Create a commit named `Bump - Update SPM to rust-components [major-version].0.0.0` for this change.
-    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge to `releases/v[beta_version]`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/19274)
+    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge to `release/v[beta_version]`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/19274)
 6. Change the branch in the scheduled beta build to `release/v[beta_version]`:
     - View the [firefox-ios app](https://app.bitrise.io/app/6c06d3a40422d10f) in BitRise.
     - Expand the `Scheduled` list.
