@@ -115,6 +115,14 @@ If fixes are required - first merge to main, then use Mergify to uplift the chan
 * After backport is available, add the label `weekly-release` and comment for release management that the work is meant to be merged for `vXXX.X`
 * Although devs typically merge normal backports, these specific backports should be handle by release management.
 
+### Weekly Release Workflow Example
+
+Say we have released v126 and we want a bugfix to go into v126.1, which is the next weekly release
+1. Create a backport targetting the weekly-release, comment `@Mergifyio backport release/v126` (the latest major release)
+2. When that backport PR is created by mergify, go there and add `weekly-release` to the label field and leave a comment for release management that the work is meant to be merged for `V126.1`
+3. Return to your Jira ticket and set the fix version to `weekly-release`
+
+
 ## [Release management] Go Live day
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
 1. Publish Firefox iOS to the App Store.
