@@ -50,43 +50,6 @@ We'll be taking a snapshot of the current `main`, and preparing a release candid
 3. Update the PI request. Release management won't update the PI request with comments on what was back ported, so make sure you update the PI request with the latest information as well. Note that builds are preplanned each week to happen on Tuesday, Thursday and Sunday.
 4. Update Security Advisories if needed (see Security Advisories [page](https://github.com/mozilla-mobile/firefox-ios/wiki/Security-Advisories).
 
-### Notes for Rapid releases
-- For back port on rapid releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev just makes sure the back port is in a mergeable state, tagging the PR with the `weekly-release` label. The dev will be told to create the back port either by product or release management.
-
-#### Matrix of decision
-Given that main is v3, beta is v2, and release stable is v1;
-| What?  | Product Manager will | Dev will  | Relman will | 
-| ------------- | ------------- | ------------- | ------------- |
-| Need to merge a feature/fix to v3  | X  | Merge PR to main  | X  |
-| Need to merge a feature/fix to v2  | X | Merge PR to main, create backport and merge PR to v2  | Ensure PR was merged to main & v2   |
-| Need to merge a feature/fix to v1 (pre-release or dot release)  | Tag with ‘weekly release’ in jira, notify the developer to create the backports  | Merge PR to main, create backport PR to v2 & v1 (you can use mergify with a single command) | Ensure both backports are created & merge them, add  <release tag> to the jira ticket  |
-| Something is already tagged “Weekly release” (this is always for a v1 release)  | X  | Merge PR to main, create backport PR to v2 & v1   | Notify developers to create the backports, ensure both backports are created, & merge them at the appropriate time for the dot release (Decide which dot release .1, .2, etc.) |
-
-- What if I forget to backport one of the branches?
-
-    Relman will monitor anything going to the release branches (v1 & v2) and ensure the backport is created. They will either create it or ping you to create it.
-
-- What if I forget to backport a release feature?
-
-    If the PR is tagged by the Product Manager/Dev, Relman will monitor their corresponding release and ping about any tagged PRs with no backport. They will either create it, ping you to create it, or remove the tag.
-
-- What branch are weekly releases for?
-
-     Weekly releases are always for the stable release. (In this case v1)# 
-
-- How do I backport?
-    
-     You can backport to one or more branches by using the mergify command.
-     > @Mergifyio backport <branch name> <branch name 2>
-
-- Do I need to set someone from relman as a reviewer on my backport for a weekly release (v1)?
-     
-     No.  Relman already looks at the PRs that are targeting the release branch. The PR is most likely expected since it is targeting a weekly release and there is a corresponding Jira ticket. If the PR is not expected, Relman will reach out to ask about it.
-
-- I created a backport to a release branch for a weekly release (v1), why is my backport PR still open?
-    
-     Relman generally merge PRs closer to the build and release date for a weekly dot release. In the event of an urgent unscheduled release to fix a severe issue, it is preferable to have no other changes already in the release branch that would risk getting a release out.
-
 # Hard Freeze Tasks
 ## [Release management] Preparing hard freeze
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
@@ -122,6 +85,42 @@ Say we have released v126 and we want a bugfix to go into v126.1, which is the n
 2. When that backport PR is created by mergify, go there and add `weekly-release` to the label field and leave a comment for release management that the work is meant to be merged for `V126.1`
 3. Return to your Jira ticket and set the fix version to `weekly-release`
 
+### Notes for Rapid releases (weekly releases)
+- For back port on rapid releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev just makes sure the back port is in a mergeable state, tagging the PR with the `weekly-release` label. The dev will be told to create the back port either by product or release management.
+
+#### Matrix of decision
+Given that main is v3, beta is v2, and release stable is v1;
+| What?  | Product Manager will | Dev will  | Relman will | 
+| ------------- | ------------- | ------------- | ------------- |
+| Need to merge a feature/fix to v3  | X  | Merge PR to main  | X  |
+| Need to merge a feature/fix to v2  | X | Merge PR to main, create backport and merge PR to v2  | Ensure PR was merged to main & v2   |
+| Need to merge a feature/fix to v1 (pre-release or dot release)  | Tag with ‘weekly release’ in jira, notify the developer to create the backports  | Merge PR to main, create backport PR to v2 & v1 (you can use mergify with a single command) | Ensure both backports are created & merge them, add  <release tag> to the jira ticket  |
+| Something is already tagged “Weekly release” (this is always for a v1 release)  | X  | Merge PR to main, create backport PR to v2 & v1   | Notify developers to create the backports, ensure both backports are created, & merge them at the appropriate time for the dot release (Decide which dot release .1, .2, etc.) |
+
+- What if I forget to backport one of the branches?
+
+    Relman will monitor anything going to the release branches (v1 & v2) and ensure the backport is created. They will either create it or ping you to create it.
+
+- What if I forget to backport a release feature?
+
+    If the PR is tagged by the Product Manager/Dev, Relman will monitor their corresponding release and ping about any tagged PRs with no backport. They will either create it, ping you to create it, or remove the tag.
+
+- What branch are weekly releases for?
+
+     Weekly releases are always for the stable release. (In this case v1)# 
+
+- How do I backport?
+    
+     You can backport to one or more branches by using the mergify command.
+     > @Mergifyio backport <branch name> <branch name 2>
+
+- Do I need to set someone from relman as a reviewer on my backport for a weekly release (v1)?
+     
+     No.  Relman already looks at the PRs that are targeting the release branch. The PR is most likely expected since it is targeting a weekly release and there is a corresponding Jira ticket. If the PR is not expected, Relman will reach out to ask about it.
+
+- I created a backport to a release branch for a weekly release (v1), why is my backport PR still open?
+    
+     Relman generally merge PRs closer to the build and release date for a weekly dot release. In the event of an urgent unscheduled release to fix a severe issue, it is preferable to have no other changes already in the release branch that would risk getting a release out.
 
 ## [Release management] Go Live day
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
