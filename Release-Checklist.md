@@ -85,8 +85,8 @@ Say we have released v126 and we want a bugfix to go into v126.1, which is the n
 2. When that backport PR is created by mergify, go there and add `weekly-release` to the label field and leave a comment for release management that the work is meant to be merged for `V126.1`
 3. Return to your Jira ticket and set the fix version to `weekly-release`
 
-### Notes for Rapid releases (weekly releases)
-- For back port on rapid releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev just makes sure the back port is in a mergeable state, tagging the PR with the `weekly-release` label. The dev will be told to create the back port either by product or release management.
+### Notes for Weekly Releases
+- For back port on weekly releases, the dev creates the back port, but the release management will take care to merge it when the time is right. The dev just makes sure the back port is in a mergeable state, tagging the PR with the `weekly-release` label. The dev will be told to create the back port either by product or release management.
 
 #### Matrix of decision
 Given that main is v3, beta is v2, and release stable is v1;
