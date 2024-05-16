@@ -1,5 +1,5 @@
 # Overview
-This page documents the process to create security advisories for Firefox for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/).
+This page documents the process to create security advisories for **Firefox** for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/). (Note that the automated script mentioned below currently does not search for Focus tickets; Focus security advisories will need to be created manually.)
 
 The general process, omitting getting access and first time setup is to:
 - Check for advisories for current release version. This is where we make sure the bugzilla ticket has the required information and tagged properly.
