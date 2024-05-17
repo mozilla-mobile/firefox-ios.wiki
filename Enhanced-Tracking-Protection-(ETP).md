@@ -18,10 +18,10 @@ Standard mode is what is selected by default. The difference between the two is 
 ## How do we generate the WebKit files
 Here’s how the process currently work to get the block lists generated so Webkit knows what to block. Remember, when you first setup the Firefox for iOS repository, you must run the `sh bootstrap.sh` script. This script also starts the content blocking generation through the [`content_blocker_update.sh`](https://github.com/mozilla-mobile/firefox-ios/blob/main/content_blocker_update.sh) script.
 
-Note that the script is as of January 4th 2023 in an intermediary state since we're in the process of automating the file generation. As of now we clone the [Shavar repository](https://github.com/mozilla-services/shavar-prod-lists) on a specific hash to get the version 107 files. This needs to be updated to be automated, a solution is currently being investigate on what this would look like. The current script gets the version 107 files from the [Shavar creation repository](https://github.com/mozilla-services/shavar-list-creation). Once we have the files, we launch [the content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/ContentBlocker/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) script that will generate the WebKit format tracker files for us.
+Note that the script is as of January 4th 2023 in an intermediary state since we're in the process of automating the file generation. As of now we clone the [Shavar repository](https://github.com/mozilla-services/shavar-prod-lists) on a specific hash to get the version 107 files. This needs to be updated to be automated, a solution is currently being investigate on what this would look like. The current script gets the version 107 files from the [Shavar creation repository](https://github.com/mozilla-services/shavar-list-creation). Once we have the files, we launch [the content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/BrowserKit/Sources/ContentBlockingGenerator/ContentBlockerGenerator.swift) script that will generate the WebKit format tracker files for us.
 
 ### What the script takes as input and outputs
-[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/ContentBlocker/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) takes as an input the following Shavar files:
+[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/BrowserKit/Sources/ContentBlockingGenerator/ContentBlockerGenerator.swift) takes as an input the following Shavar files:
 - ads-track-digest256.json
 - analytics-track-digest256.json
 - base-cryptomining-track-digest256.json
@@ -75,7 +75,7 @@ The different files represents the different tracker categories blocked by the a
 In other words, each resources owned by this company should be whitelisted when visiting this entity properties.
 
 ### Content blocker script
-[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/ContentBlocker/ContentBlockerGenerator/Sources/ContentBlockerGenerator/ContentBlockerGenerator.swift) has a few steps to be able to generate the file:
+[The content blocker generator](https://github.com/mozilla-mobile/firefox-ios/blob/main/BrowserKit/Sources/ContentBlockingGenerator/ContentBlockerGenerator.swift) has a few steps to be able to generate the file:
 1. The file manager first make sure the output folder is created
 2. The parser ingest and prepare the entity list so we can whitelist (or create `unless-domain`) properly for each trackers in the different file categories.
 3. It generates the block lists and block cookies lists using the different Shavar files.
