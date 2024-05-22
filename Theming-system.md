@@ -88,9 +88,7 @@ struct SampleView: View, ThemeApplicable {
 
 Firefox on iPadOS now supports multiple browser windows. In order for new UI (and its related theme updates) to work across multiple windows, there are few considerations to keep in mind.
 
-The general theme settings (Light-vs-Dark, System-vs-Manual etc.) apply to all iPad windows app-wide. However, the visual UI changes for private vs non-private browsing are also handled via the `ThemeManager`. Because private browsing is a "per-window" feature (any individual window can enter private browsing separately from another), it means that your when UI is updated for a change in theme, it now needs to know which window it belongs to.
-
-Previously (before multi-window), there was only a single global theme for the entire app. Any view could simply check this global state to determine what the current theme was, without knowing anything about the view hierarchy it was in or the `UIWindow` it belonged to. This is no longer the case with multi-window; views now need to know which window they belong to, in order to be themed properly.
+The general theme settings (Light-vs-Dark, System-vs-Manual etc.) apply to all iPad windows app-wide. However, the visual UI changes for private vs non-private browsing are also handled via the `ThemeManager`. Because private browsing is a "per-window" feature (any individual window can enter private browsing separately from another), it means that when your UI is updated for a theme change, it now needs to know which window it belongs to.
 
 **In general, most new UI should not require any special changes to work across multiple windows.** However, there are a few important things to know:
 
