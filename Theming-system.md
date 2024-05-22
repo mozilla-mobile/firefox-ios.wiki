@@ -92,7 +92,7 @@ The general theme settings (Light-vs-Dark, System-vs-Manual etc.) apply to all i
 
 Previously (before multi-window), there was only a single global theme for the entire app. Any view could simply check this global state to determine what the current theme was, without knowing anything about the view hierarchy it was in or the `UIWindow` it belonged to. This is no longer the case with multi-window; views now need to know which window they belong to, in order to be themed properly.
 
-**In general, most new UI should not require any special changes to work across multiple windows.** 
+**In general, most new UI should not require any special changes to work across multiple windows.** However, there are a few important things to know:
 
 - In order for a view and its subviews to be updated correctly by `listenForThemeChange` (and `updateThemeApplicableSubviews`, which will in turn call `applyTheme()`), the views need to know which window (UUID) they will be presented in.
 - This UUID is supplied via the `currentWindowUUID` property, defined by the `ThemeUUIDIdentifiable` protocol.
