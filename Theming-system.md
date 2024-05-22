@@ -20,7 +20,7 @@ The `ThemeManager` manages and saves the current theme. By default it's set to b
 From a developer perspective, theming is applied with view controllers. View controllers hold references to views which are theme. No other classes else than view controllers should be `Themeable` and listen to theme changes.
 
 1. First step in applying the theming system is to make your view controller follow the `Themeable` protocol. Preferably the `themeManager` and `notificationCenter` variables needs to be `init` injection, so they're easier to integrate with unit tests.
-2. You should then in `viewDidLoad` have a call to `listenForThemeChange(view)`. This will make sure your view controller's `applyTheme` method will be called when there's a theme change inside the application. 
+2. You should then in `viewDidLoad` have a call to `listenForThemeChange(view)`. This will make sure your view controller's `applyTheme` method will be called when there's a theme change inside the application. _(Note: some additional considerations are needed to support your view's themeing in a multi-window iPad environment. See section below on Multi-window.)_
 3. Make your views hold inside this VC follow the `ThemeApplicable` protocol. This protocol has a `applyTheme(theme:)` method that will be called automatically from the view controller when a theme change happens. This will not be called on cell/view creation, though so you need to make sure it's called once at init/configuration time, but if we change the theme while the view is already existing the theme should be changed automatically.
 4. Use `applyTheme(theme:)` to setup any labels, buttons, background view, spinners, borders, shadows colors. 
 
@@ -83,6 +83,23 @@ struct SampleView: View, ThemeApplicable {
     }
 }
 ```
+
+## Supporting Multiple iPad Windows
+
+Firefox on iPadOS now supports multiple browser windows. In order for new UI (and its related theme updates) to work across multiple windows, there are few considerations to keep in mind.
+
+The general theme settings (Light-vs-Dark, System-vs-Manual etc.) apply to all iPad windows app-wide. However, the visual UI changes for private vs non-private browsing are also handled via the `ThemeManager`. Because private browsing is a "per-window" feature (any individual window can enter private browsing separately from another), it means that your when UI is updated for a change in theme, it now needs to know which window it belongs to.
+
+Previously (before multi-window), there was only a single global theme for the entire app. Any view could simply check this global state to determine what the current theme was, without knowing anything about the view hierarchy it was in or the `UIWindow` it belonged to. This is no longer the case with multi-window; views now need to know which window they belong to, in order to be themed properly.
+
+**In general, most new UI should not require any special changes to work across multiple windows.** 
+
+- In order for a view and its subviews to be updated correctly by `listenForThemeChange` (and `updateThemeApplicableSubviews`, which will in turn call `applyTheme()`), the views need to know which window (UUID) they will be presented in.
+- This UUID is supplied via the `currentWindowUUID` property, defined by the `ThemeUUIDIdentifiable` protocol.
+- Support for this is provided automatically for all `UIView`s via an extension (`UIView+ThemeUUIDIdentifiable.swift`), but it requires that the view is installed in a `UIWindow`. (It does not have to be visible, just part of the view hierarchy.)
+- In cases where your view may not always be installed in a `UIWindow` at the time of a theme update, you should consider conforming the view to `InjectedThemeUUIDIdentifiable` and ensuring that the view has its associated window UUID set directly.
+
+The key takeaway is that your top-level view that you provide to `listenForThemeChange()` will need to be installed in a `UIWindow` in order to take advantage of the automatic theme updating mechanisms, **OR** the view will need to conform to `InjectedThemeUUIDIdentifiable` so that it can provide its window UUID via `windowUUID` property.
 
 ## Migrating from legacy theming to the new theming system
 - Remove any conformance to `LegacyNotificationThemeable`
