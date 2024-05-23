@@ -92,12 +92,12 @@ The general theme settings (Light-vs-Dark, System-vs-Manual etc.) apply to all i
 
 **In general, most new UI should not require any special changes to work across multiple windows.** However, there are a few important things to know:
 
-- In order for a view and its subviews to be updated correctly by `listenForThemeChange` (and `updateThemeApplicableSubviews`, which will in turn call `applyTheme()`), the views need to know which window (UUID) they will be presented in.
-- This UUID is supplied via the `currentWindowUUID` property, defined by the `ThemeUUIDIdentifiable` protocol.
+- In order for a view to be updated correctly by `listenForThemeChange` (and `updateThemeApplicableSubviews`, which in turn calls `applyTheme()`), the views need to know which window (UUID) they will be presented in.
+- This UUID is supplied via the `currentWindowUUID` property defined by the `ThemeUUIDIdentifiable` protocol.
 - Support for this is provided automatically for all `UIView`s via an extension (`UIView+ThemeUUIDIdentifiable.swift`), but it requires that the view is installed in a `UIWindow`. (It does not have to be visible, just part of the view hierarchy.)
-- In cases where your view may not always be installed in a `UIWindow` at the time of a theme update, you should consider conforming the view to `InjectedThemeUUIDIdentifiable` and ensuring that the view has its associated window UUID set directly.
-
-The key takeaway is that your top-level view that you provide to `listenForThemeChange()` will need to be installed in a `UIWindow` in order to take advantage of the automatic theme updating mechanisms, **OR** the view will need to conform to `InjectedThemeUUIDIdentifiable` so that it can provide its window UUID via `windowUUID` property.
+- In cases where your view may not be installed in a `UIWindow` at the time of a theme change, the UUID will be obtained in one of two other ways:
+    - The view controller that subscribes the view to `listenForThemeChange` will be queried via its `currentWindowUUID` property
+    - or the view itself may adopt the `InjectedThemeUUIDIdentifiable` protocol to provide an explicit UUID (typically injected)
 
 ## Migrating from legacy theming to the new theming system
 - Remove any conformance to `LegacyNotificationThemeable`
