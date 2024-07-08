@@ -51,6 +51,8 @@ Sample: https://github.com/mozilla-mobile/firefox-ios/pull/7023
 
 c) Finally, make PR with the apt changes mentioned in a) and b) 
 
+Note: Any changes such as adding extra keys still require a data request form.
+
 ## Renewing data
 Every 6 months, the product team will review all telemetry and answer:
 - Is it still necessary to collect this data?
