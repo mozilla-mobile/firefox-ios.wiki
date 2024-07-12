@@ -10,7 +10,7 @@ Coordinators are a specialized type of delegate that lets us remove the job of a
 There are different ways of implementing the coordinator pattern inside an application. Common solutions to pitfalls were investigated in the document [here](https://docs.google.com/document/d/12nf0PozSNspT2Dgizc-1ib8091uAvs78yB7cIY8GjPw/edit?usp=sharing). The recommended solution after investigation is the Router pattern, which is a class that wraps a `UINavigationController` to pass it around between coordinators.
 
 ## What should a Router do
-The [Router](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Coordinators/Router/Router.swift) is a class that wraps a UINavigationController to pass it around between coordinators. We extend a Router class to conform to `UINavigationControllerDelegate`, so the router can handle all the events for the navigation controller. It wraps and delegate the responsibility for what to do on the back button event back to the coordinator that pushed this coordinator in the first place.
+The [Router](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/Client/Coordinators/Router/Router.swift) is a class that wraps a UINavigationController to pass it around between coordinators. We extend a Router class to conform to `UINavigationControllerDelegate`, so the router can handle all the events for the navigation controller. It wraps and delegate the responsibility for what to do on the back button event back to the coordinator that pushed this coordinator in the first place.
 
 ## What should a Coordinator do
 To ensure we don’t end up with massive coordinators and properly remove tight coupling between view controllers, we should follow some principles.
