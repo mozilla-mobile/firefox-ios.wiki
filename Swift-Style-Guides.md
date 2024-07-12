@@ -7,3 +7,4 @@ Some rules we've worked out we all like:
  * Type inference: `.white` is better than `UIColor.white`.
  * Only use `self` if required.
  * Always use an explicit `return`. As a team, we voted against enabling [implicit_return](https://realm.github.io/SwiftLint/implicit_return.html) for swiftlint.
+* Use `final` for classes that are not designed to be subclassed. This allows for compiler optimizations and clarifies the intent regarding the class's use and inheritance. It's a good practice to default to `final` and only remove it when you explicitly need subclassing. [More on this here](https://github.com/swiftlang/swift/blob/main/docs/OptimizationTips.rst#advice-use-final-when-you-know-the-declaration-does-not-need-to-be-overridden).
