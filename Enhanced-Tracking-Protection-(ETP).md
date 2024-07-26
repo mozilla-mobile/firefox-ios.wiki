@@ -13,7 +13,7 @@ From there, you can open the `Protection Settings` where you can select either t
 
 ![Screen Shot 2023-01-04 at 10 19 06 AM](https://user-images.githubusercontent.com/11338480/210587848-9481de80-21b2-485e-ba2e-ce3cd72032a1.png)
 
-Standard mode is what is selected by default. The difference between the two is mostly that we third-party block cookies in standard mode for social, advertisers and analytics trackers but we block all for those same trackers in strict mode. In both protection level we block all cryptominers and fingerprinters. This will be explained more in debt later.
+Standard mode is what is selected by default. The difference between the two is mostly that we third-party block cookies in standard mode for social, advertisers and analytics trackers but we block all for those same trackers in strict mode. In both protection levels we block all cryptominers and fingerprinters. This will be explained more in depth later.
 
 ## How do we generate the WebKit files
 Here’s how the process currently work to get the block lists generated so Webkit knows what to block. Remember, when you first setup the Firefox for iOS repository, you must run the `sh bootstrap.sh` script. This script also starts the content blocking generation through the [`content_blocker_update.sh`](https://github.com/mozilla-mobile/firefox-ios/blob/main/content_blocker_update.sh) script.
