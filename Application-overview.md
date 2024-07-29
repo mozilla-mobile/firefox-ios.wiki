@@ -116,7 +116,7 @@ In code you might see this as FxA which means Firefox Accounts. With an account 
 ![Screenshot 2023-10-18 at 1 35 47 PM](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/40ae522d-952b-4dbc-9561-1da77bd63f2a)
 
 ### Microsurvey
-Can be accessed via the debug menu under Feature Flags in the secret menu (not in production). See more details about the feature here.
+Can be accessed via the debug menu under Feature Flags in the secret menu (not in production). See more details about the feature [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Microsurvey-Overview).
 
 | Debug Setting | Microsurvey |
 | --- | --- |
