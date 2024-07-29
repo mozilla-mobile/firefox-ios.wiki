@@ -114,3 +114,10 @@ Can be accessed by clicking on the lock icon in the URL bar, or from the setting
 In code you might see this as FxA which means Firefox Accounts. With an account you can sync tabs, passwords and send links to your other devices and whatnot. You can sign in from the settings and tabs tray synced tabs page.
 
 ![Screenshot 2023-10-18 at 1 35 47 PM](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/40ae522d-952b-4dbc-9561-1da77bd63f2a)
+
+### Microsurvey
+Can be accessed via the debug menu under Feature Flags in the secret menu (not in production). See more details about the feature here.
+
+| Debug Setting | Microsurvey |
+| --- | --- |
+|![simulator_screenshot_0B813803-D6D8-4F26-AECE-824C4F5CC974](https://github.com/user-attachments/assets/5a3d2a9f-12cb-4361-b7c0-1aca33ed5591) | ![simulator_screenshot_40A03955-FD50-4DBD-B3AC-0CEEC0E2582B](https://github.com/user-attachments/assets/ee6ad903-bd65-4196-9a93-d6372a598ac1) |
