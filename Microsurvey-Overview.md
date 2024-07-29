@@ -207,4 +207,4 @@ The State should contain the following:
 The Middleware is mainly responsible for sending telemetry through `MicrosurveyTelemetry`.
 
 ## Reference
-* [Microsurveys PRs](https://github.com/mozilla-mobile/firefox-ios/pulls?q=is:pr+is:closed+%5BMicrosurvey%5D)
+* [Microsurveys PRs](https://github.com/mozilla-mobile/firefox-ios/pulls?q=is:pr+is:closed+in:title+%5BMicrosurvey%5D+)
