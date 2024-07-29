@@ -14,8 +14,8 @@ The prompt is shown until the user completes the survey, closes the survey or re
 <img src="https://github.com/user-attachments/assets/1821d1d3-2f4d-40e9-bbad-67dac48b37a6" width="300">
 
 1. This title of the prompt which can be customized, but also has a fallback string.
-2. The continue button starts the survey and shows the survey sheet. It can be customized, but also has a fallback string.
-3. The close button dismisses the survey and it won't be shown again.
+2. The close button dismisses the survey and it won't be shown again.
+3. The continue button starts the survey and shows the survey sheet. It can be customized, but also has a fallback string.
 
 ### Survey (Modal / Bottom Sheet)
 The survey sheet is shown after the user clicks on the button in the prompt. It is a modal that starts at medium detent (50%) on iPhone and large detent (100%) on iPad. The user will be able to view and fill out the survey.
