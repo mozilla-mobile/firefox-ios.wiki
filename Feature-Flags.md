@@ -57,6 +57,7 @@ To add a feature to Nimbus, please read [Nimbus Feature](https://github.com/mozi
     type: Boolean
     default: false
 ```
+After the changes have been made, be sure to build the application
 
 ### Adding a simple boolean feature flag in the app
 
