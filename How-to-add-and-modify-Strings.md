@@ -9,7 +9,7 @@ Note that strings shouldn't be reused in multiple places in the application. Dep
 1. Create or find the proper `struct` to add those strings in. If there's no `struct` that fits in, create one related to the feature or section this string will be under following the guidelines explained above.
 1. Create the new `MZLocalizedString` under this `struct` making sure it [follows the documentation](https://github.com/mozilla-mobile/firefox-ios/blob/1a6c2e234f1a79385b91cbfcac5ff8d811064964/Client/Frontend/Strings.swift#L17-L27). Particularly make sure that:
    - The `key` has a clear explicit name following the structure of where it is located, ended with the version the string was included in (this version is for the build the strings are going into, not their release). This is to ensure that we can easily modify that string if needed later on, as well as monitoring string import PRs easily.
-   - The `tableName` is defined and not nil.
+   - The `tableName` is defined and not nil. Generally, the `tabelName` value should be the upper level struct of the feature. So, for example, if a string is used in `.Settings.Wallpapers.StringName` the `tableName` would be `Settings`.
    - The `value` is defined and not nil.
    - The `comment` follows [the l10n guidelines](https://mozilla-l10n.github.io/documentation/localization/dev_best_practices.html#make-strings-properly-localizable).
 1. Once all new strings are added, open a PR on Firefox for iOS.
