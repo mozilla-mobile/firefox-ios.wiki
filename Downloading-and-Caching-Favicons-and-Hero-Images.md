@@ -24,6 +24,14 @@ The **URL Cache** and **Image Cache** both generally use keys prefixed by the sh
 
 More rarely, favicon URLs and images are keyed by the full `faviconURL` path. For example, with `DefaultSuggestedSites`, the pinned Google tile, and sponsored top sites. This can only happen when a `SiteImageModel` is passed a `faviconURL` at initialization time, which then bypasses the requirement to obtain a `faviconURL` either from the **URL Cache** or scraping the associated `siteURL`.
 
+### Cache Expiration
+
+In order to keep favicon URLs and images up to date, items in both the **URL Cache** and **Image Cache** eventually expire. Note there's a known issue where downloading a favicon image could fail because of a client-side issue (e.g. mobile phone dropped internet connection) and thus a letter favicon placeholder is cached and returned. This won't be "fixed" (i.e. the real favicon image downloaded) until that letter favicon image expires in the **Image Cache**. This is currently an acceptable middle ground but there's room to develop more sophisticated handling of errors.
+
+Items in the **URL Cache** expire **after 30 days**. This is set with `daysToExpiration = 30` in `DefaultFaviconURLCache.CacheConstants` in `FaviconURLCache.swift`.
+
+The **Image Cache** is backed by [Kingfisher](https://github.com/onevcat/Kingfisher). Items in the **Image Cache** expire using the default [Kingfisher expiration time](https://swiftpackageindex.com/onevcat/kingfisher/master/documentation/kingfisher/commontasks_cache#Set-the-default-expiration-for-cache) **of one week**, as no additional options are passed on instantiation in `DefaultSiteImageCache`, which simply leverages the `ImageCache.default` from Kingfisher.
+
 ### Process of obtaining and caching a favicon URL and image
 
 This is the general process for obtaining a favicon image for the `FaviconImageView` once it is assigned a website URL (`siteURL`). Note that obtaining a hero image is very similar.
