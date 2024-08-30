@@ -9,7 +9,7 @@ Favicons and hero images are downloaded and displayed in many places throughout 
 
 Also refer to [How do Top Sites (Shortcuts) Work?](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F) for a rundown of the logic governing the top site tiles on the homepage.
 
-## General Logic Flow
+## Implementation Details
 
 ### Terms
 
@@ -41,12 +41,18 @@ This is the general process for obtaining a favicon image for the `FaviconImageV
 
 ![2024-08-29 Favicon Logic Flow](https://github.com/user-attachments/assets/ad2dd724-f5b3-46f2-9bc8-55d129e09ca3)
 
-### Obtaining faviconURLs from webpages the user has loaded
+### Caching `faviconURL`s from webpages the user has already loaded
 
-In progress.
+Inside `MetadataParserHelper.swift`, there is code which runs when a `Tab` loads a new webpage. This method fetches metadata about the page. When `tab.metadata` is updated with the new metadata, a `didSet` call triggers an update of the `Tab`'s `faviconURL` property. This update will subsequently trigger a call to `cacheFaviconURL`, which updates the **URL CACHE** with a `faviconURL` for that website.
+
+The intention behind this is to save on scraping webpages for a `faviconURL` in the future. 
+
+It should be noted the JavaScript library we're using for this is currently deprecated and archived. It also often appears to return `favicon.ico` URLs rather than searching for a higher quality URL.
 
 ## Architectural Breakdown
 
-This diagram visualizes the classes, protocols, and methods currently involved in a favicon image request (as of August 2024).
+This diagram visualizes the classes, protocols, and methods currently involved in a favicon image request (as of August 2024). The primary access point is via the `FaviconImageView` on the top left. The process designated by the pink arrows (top right) illustrates caching `faviconURL`s from webpages the user has already loaded.
+
+It is suggested that we refactor this code in the future to simplify some of the complexity. As well, there is a known bug for which we currently have a stopgap solution in the `DefaultSiteImageHandler`. We currently use a static queue as a workaround for the fact that many UITableViewCell refreshes on the homepage trigger the initialization of several instances of `DefaultSiteImageHandler`, which in turn each trigger new network calls to fetch favicon URLs and images (when not in cache yet). More documentation of the issue exists inside `SiteImageHandler.swift` (also see [FXIOS-9830](https://mozilla-hub.atlassian.net/browse/FXIOS-9830) and [FXIOS-9427](https://mozilla-hub.atlassian.net/browse/FXIOS-9427), and some discussion on [this PR](https://github.com/mozilla-mobile/firefox-ios/pull/21587)).
 
 ![2024-08-29 Favicon Refactor](https://github.com/user-attachments/assets/eeca3cab-cd41-494f-ada3-124b899c0d9e)
