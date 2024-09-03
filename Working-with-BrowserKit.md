@@ -9,3 +9,33 @@ Any code that is logically tied to the existing libraries should be included in 
 For single classes or lightweight utilities that are intended to be shared across libraries, it often makes the most sense to add them to the Common library. Creating an entire library for such components would introduce unnecessary overhead.
 
 When building out a new feature or refactoring code in the existing codebase, any large block of self-contained code would likely make sense to put in a new library within BrowserKit.
+
+## Technical Notes
+### Adding a new Swift Package to a BrowserKit target
+
+Here are the steps for an example package, [SVGKit](https://github.com/SVGKit/SVGKit):
+1. Open the BrowserKit > Package file
+2. Add your new package dependency under the `dependencies` array
+
+```
+dependencies: [
+    ...
+    .package(
+        url: "https://github.com/SVGKit/SVGKit.git",
+        exact: "3.0.0"),
+],
+```
+
+3. Add your new dependency to the appropriate target's dependencies array
+
+```
+targets: [
+        ...
+        .target(
+            name: "SiteImageView",
+            dependencies: ["Fuzi", "Kingfisher", "Common", "SVGKit"],
+            swiftSettings: [.unsafeFlags(["-enable-testing"])]),
+        ...
+]
+```
+
