@@ -78,7 +78,7 @@ The documentation found here is best thought of as an informative mental map of 
 
 ### Redux
 - [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
-- [How to implement]()
+- [How to implement](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-%E2%80%90-How-to-Implement)
 
 ### Telemetry
 - [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
