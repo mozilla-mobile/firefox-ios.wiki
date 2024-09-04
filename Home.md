@@ -36,8 +36,24 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 
 Here you'll find articles discussing various engineering related topics.
 
-### Feature Overviews
+### Accessibility
+- [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
 
+### Application Services
+- [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
+- [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
+
+### CI system - Bitrise
+- [Bitrise General Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
+- [Bitrise Builds & Pipelines - How to Rebuild](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
+
+### Crash Reporting
+
+Part of our team rituals is the reviewing of our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry for crash reporting.
+
+- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry)
+
+### Feature Overviews
 The documentation found here is best thought of as an informative mental map of the feature discussed, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
 
 - [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
@@ -46,20 +62,35 @@ The documentation found here is best thought of as an informative mental map of 
 - [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
-### Theming
-- [Theming](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
-
-### Accessibility
-- [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
-
 ### Localization
 - [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
 - [Import and Export with Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
+
+### Logging
+- [Logging Strategy](https://github.com/mozilla-mobile/firefox-ios/wiki/Logging-Strategy)
+- [How to get your device logs](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-device-logs)
+- [How to get your device database](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-browser-DB-off-the-device)
+
+### Nimbus
+- [What's a Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-&-Experiments)
+- [Nimbus Features](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features)
+- [Feature Flags](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Flags)
+
+### Redux
+- [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
+- [How to implement]()
+
+### Telemetry
+- [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
+- [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
 
 ### Testing
 - [Why and how to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests)
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
 - [Firefox iOS Test Types](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-Test-Types)
+
+### Theming
+- [Theming](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
 
 #### UI tests
 - [Writing your first XCUI test](https://github.com/mozilla-mobile/firefox-ios/wiki/Writing-a-first-XCUI-test-from-the-scratch)
@@ -68,31 +99,3 @@ The documentation found here is best thought of as an informative mental map of 
 - [Sync Integration Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Sync-Integration-Tests)
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
 - [Performance Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Performance-Tests)
-
-### CI system - Bitrise
-- [Bitrise General Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
-- [Bitrise Builds & Pipelines - How to Rebuild](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
-
-### Telemetry
-- [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
-- [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
-
-### Logging
-- [Logging Strategy](https://github.com/mozilla-mobile/firefox-ios/wiki/Logging-Strategy)
-- [How to get your device logs](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-device-logs)
-- [How to get your device database](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-browser-DB-off-the-device)
-
-### Crash Reporting
-
-Part of our team rituals is the reviewing of our crash logs in our weekly iOS engineering meetings. We take a look at Organizer and keep track of crashes that show up, that increase in severity, and that remain stable. Aside from that, we also use Sentry for crash reporting.
-
-- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry)
-
-### Application Services
-- [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
-- [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
-
-### Nimbus
-- [What's a Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-&-Experiments)
-- [Nimbus Features](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features)
-- [Feature Flags](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Flags)
