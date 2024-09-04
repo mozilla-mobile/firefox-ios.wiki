@@ -24,7 +24,7 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 ### Architecture & Code Style
 - [Architecture & Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture-&-Code-Style)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
-- [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
+- [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki#Redux)
 
 ### Build & Release Pipeline
 - [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist)
