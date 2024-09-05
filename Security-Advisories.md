@@ -13,7 +13,7 @@ Security advisories should be published (submitted to the private repro, as disc
 ## Firefox vs. Focus
 The process for Firefox and Focus tickets is largely identical, however some of our scripts are not setup properly to check Bugzilla Focus tickets due to differences in the fields on the tickets. Until this is resolved, you will want to double-check for Focus tickets and you may need to create the YAML file manually.
 
-# Setup
+# First-time Setup
 ### Access and roles
 To be able to do a security advisories, you'll need specific accesses and roles. 
 - You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your [GitHub Settings](https://github.com/settings/organizations).
