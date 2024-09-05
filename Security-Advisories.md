@@ -74,8 +74,8 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
     - Be sure to avoid special characters in the advisory markup text. The above script should check for any inaccuracies and warn you if the advisory text contains invalid characters.
 
 ### Add and commit the file
-- Create a new branch for your changes
-- Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS vXXX`)
+- Create a new branch for your changes (e.g. `<your_initials>/firefox-130`)
+- Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS v130`)
 - Create a PR with the new file, tagging @tritter and/or @dveditz for review
     - Be sure to target the `advXXX` branch for the given release version (for example, `adv130` for v130).
 
