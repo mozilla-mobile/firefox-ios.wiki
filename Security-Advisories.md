@@ -1,10 +1,11 @@
 # Overview
-This page documents the process to create security advisories for **Firefox** for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/). 
+This page documents the process to create security advisories for **Firefox** and **Focus** for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/). 
 
 The general process, omitting getting access and first time setup is to:
-- Check for advisories for current release version. This is where we make sure the Bugzilla ticket has the required information and tagged properly.
-- Generate advisories to be sent on the security advisories repository. 
-- Publish advisories once the release was done.
+- Check for advisories (resolved bugs) for current release versions
+    - This is where we make sure the Bugzilla ticket has the required information and tagged properly.
+- Generate the YAML file for the advisory
+- Create a PR on the private repo
 
 # Publish Date
 Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. Release candidate dates (along with other important milestones for each release) can be found on the [iOS calendar](https://calendar.google.com/calendar/embed?src=mozilla.com_l3s2f5mcupmd3mm7i4p5kpkhno%40group.calendar.google.com).
