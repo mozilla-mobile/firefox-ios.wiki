@@ -7,7 +7,7 @@ The general process, omitting getting access and first time setup is to:
 - Publish advisories once the release was done.
 
 # Publish Date
-Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. 
+Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. Release candidate dates (along with other important milestones for each release) can be found on the [iOS calendar](https://calendar.google.com/calendar/embed?src=mozilla.com_l3s2f5mcupmd3mm7i4p5kpkhno%40group.calendar.google.com).
 
 # Access and roles
 To be able to do a security advisories, you'll need specific accesses and roles. 
