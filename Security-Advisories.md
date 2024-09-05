@@ -11,7 +11,7 @@ Security advisories should be published (submitted to the private repro, as disc
 
 # Access and roles
 To be able to do a security advisories, you'll need specific accesses and roles. 
-- You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your Github Profile.
+- You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your [GitHub Settings](https://github.com/settings/organizations).
 - Add your GitHub identity verified on [PeopleMo](https://people.mozilla.org/). You can add your GitHub identity directly on your PeopleMo profile page.
 - As of 2024/02, message @tritter on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
 
