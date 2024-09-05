@@ -6,6 +6,9 @@ The general process, omitting getting access and first time setup is to:
 - Generate advisories to be sent on the security advisories repository. 
 - Publish advisories once the release was done.
 
+# Publish Date
+Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. 
+
 # Access and roles
 To be able to do a security advisories, you'll need specific accesses and roles. 
 - You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your Github Profile.
@@ -63,7 +66,9 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 - Create a new branch for your changes
 - `git add announce/2024/mfsa-<xx>.yml`
 - `git commit -m “Advisories for iOS Release Foo”`
-- Create a PR with those changes, tagging @tritter for review.
+- Create a PR (targeting `advXXX` branch) with those changes, tagging @tritter for review.
+
+Be sure to target the _adv*_ branch for the given release version (for example, `adv130` for v130).
 
 ### Await Apple approval of App
 Once the release has been made, the next step can be done which is to publish the advisories.
