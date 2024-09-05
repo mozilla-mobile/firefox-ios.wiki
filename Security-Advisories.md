@@ -75,14 +75,9 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 - Create a new branch for your changes
 - `git add announce/2024/mfsa-<xx>.yml`
 - `git commit -m “Advisories for iOS Release Foo”`
-- Create a PR (targeting `advXXX` branch) with those changes, tagging @tritter for review.
+- Create a PR (targeting `advXXX` branch) with those changes, tagging @tritter and/or @dveditz for review.
 
 Note: be sure to target the _adv*_ branch for the given release version (for example, `adv130` for v130).
 
-### Await Apple approval of App
-Once the release has been made, the next step can be done which is to publish the advisories.
-
-# Publish Advisory
-When Apple has approved the app, and you are ready to release it to users, go to #release-coordination on Slack
-Link to your specific commit in foundation-security-advisories-private and ask for the advisory to be made public. 
-Tag @tritter @dveditz for visibility
+# Publication
+Generally for iOS no further action should be needed. Once the private repo PR with the iOS advisories is merged, the release management team will handle the process of publishing the public announcement. If for some reason the advisory was created outside the normal release cycle schedule, you can ping #release-coordination to ask for the advisory to be made public (tag @tritter @dveditz for visibility).
