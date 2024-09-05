@@ -1,5 +1,5 @@
 # Overview
-This page documents the process to create security advisories for **Firefox** for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/). (Note that the automated script mentioned below currently does not search for Focus tickets; Focus security advisories will need to be created manually.)
+This page documents the process to create security advisories for **Firefox** for iOS. If you're looking for what the advisories actually are; please go to this [webpage](https://www.mozilla.org/en-US/security/advisories/). 
 
 The general process, omitting getting access and first time setup is to:
 - Check for advisories for current release version. This is where we make sure the bugzilla ticket has the required information and tagged properly.
@@ -9,19 +9,20 @@ The general process, omitting getting access and first time setup is to:
 # Publish Date
 Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. Release candidate dates (along with other important milestones for each release) can be found on the [iOS calendar](https://calendar.google.com/calendar/embed?src=mozilla.com_l3s2f5mcupmd3mm7i4p5kpkhno%40group.calendar.google.com).
 
-# Access and roles
+# Setup
+### Access and roles
 To be able to do a security advisories, you'll need specific accesses and roles. 
 - You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your [GitHub Settings](https://github.com/settings/organizations).
 - Add your GitHub identity verified on [PeopleMo](https://people.mozilla.org/). You can add your GitHub identity directly on your PeopleMo profile page.
 - As of 2024/02, message @tritter on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
 
-# Setup
+### Github Repo
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
 - git clone https://github.com/tomrittervg/secadv.git
 - cd secadv && cp apikey-example.py apikey.py
 - Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py by keeping the leading and trailing ".
 
-## Python virtual environment
+### Python virtual environment
 Running security advisories script requires a python script. This is done easily by installing requirements in a virtual environment. There's more than one way to do this, but here's one:
 - Install virtual environment with `pip3 install virtualenv`. If you have issues in your path and virtualenv is not found, you can try to uninstall and reinstall again with sudo.
 - Navigate to the root of the secadv project
@@ -30,7 +31,9 @@ Running security advisories script requires a python script. This is done easily
 - Install project requirements with `pip install requests`
 - Each time you wanna run the security advisories you'll have to activate the virtual environment first
 
-# Checking for Advisories
+# Creating & Publishing Advisories
+
+### Checking for Bugzilla tickets
 - Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
 - Navigate to the root of the secadv project
 - Activate your virtual environment with `source secadv-env/bin/activate`
@@ -38,17 +41,20 @@ Running security advisories script requires a python script. This is done easily
     - Example for v99.0 `./ios_advisories.py 99`
     - Example for v99.1 `./ios_advisories.py 99.1`
 
-## Missing advisory.txt
+### Resolving missing advisory.txt
 - Create this file following the [documentation](https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories)
 - Attach it to the bug
-- Ask in #release-coordination for a CVE (Common Vulnerabilities and Exposures) number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
 
-# Generate Advisory
+### Resolving missing CVEs
+- If needed, ask in #release-coordination for a CVE (Common Vulnerabilities and Exposures) number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
+
+### Generate Advisory
 - Navigate to the root of the foundation-security-advisories-private project
+- Be sure to pull the latest changes from remote
 - Create virtual environment for this repository as it was done for secadv project
 - Install project requirements with `pip install -r requirements.txt`
 
-### Generate the new advisory:
+### Create the YML file
 - Find the latest .yml file present in the announcement folder `ls announce/YEAR`
 - Navigate to the root of the secadv project and activate the virtual environment
 - Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`. This will output the python results inside the yml file.
@@ -68,7 +74,7 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 - `git commit -m “Advisories for iOS Release Foo”`
 - Create a PR (targeting `advXXX` branch) with those changes, tagging @tritter for review.
 
-Be sure to target the _adv*_ branch for the given release version (for example, `adv130` for v130).
+Note: be sure to target the _adv*_ branch for the given release version (for example, `adv130` for v130).
 
 ### Await Apple approval of App
 Once the release has been made, the next step can be done which is to publish the advisories.
