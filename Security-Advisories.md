@@ -7,7 +7,7 @@ The general process, omitting getting access and first time setup is to:
 - Generate the YAML file for the advisory
 - Create a PR on the private repo
 
-# Publish Date
+## Publishing Schedule
 Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. Release candidate dates (along with other important milestones for each release) can be found on the [iOS calendar](https://calendar.google.com/calendar/embed?src=mozilla.com_l3s2f5mcupmd3mm7i4p5kpkhno%40group.calendar.google.com).
 
 ## Firefox vs. Focus
