@@ -70,16 +70,13 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
 - `cd ../foundation-security-advisories-private`
 - `./check_advisories.py --all`
-
-Be sure to avoid special characters in the advisory markup text. The above script should check for any inaccuracies and warn you if the advisory text contains invalid characters.
+    - Be sure to avoid special characters in the advisory markup text. The above script should check for any inaccuracies and warn you if the advisory text contains invalid characters.
 
 ### Add and commit the file
 - Create a new branch for your changes
-- `git add announce/2024/mfsa-<xx>.yml`
-- `git commit -m “Advisories for iOS Release Foo”`
-- Create a PR (targeting `advXXX` branch) with those changes, tagging @tritter and/or @dveditz for review.
-
-Note: be sure to target the _adv*_ branch for the given release version (for example, `adv130` for v130).
+- Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS vXXX`)
+- Create a PR with the new file, tagging @tritter and/or @dveditz for review
+    - Be sure to target the `advXXX` branch for the given release version (for example, `adv130` for v130).
 
 # Publication
 Generally for iOS no further action should be needed. Once the private repo PR with the iOS advisories is merged, the release management team will handle the process of publishing the public announcement. If for some reason the advisory was created outside the normal release cycle schedule, you can ping #release-coordination to ask for the advisory to be made public (tag @tritter @dveditz for visibility).
