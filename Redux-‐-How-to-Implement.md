@@ -1,7 +1,7 @@
 # How to add a new Redux component
 
 ### Introduction
-So you want to add a Redux action and are unsure of what to do. Well, you've come to the right place, if the right place is filled with terrible jokes. For a more comprehensive discussion of Redux in our application, feast your eyes on this [bad boy](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux) of a writeup. _This_ page will only be concerned with the nitty gritty details of how to become the greatest Redux-master the world has ever known... for your particular feature.
+So you want to add a Redux action and are unsure how to go aboot it. Well, you've come to the right place, if the right place is filled with terrible jokes. For a more comprehensive discussion of Redux in our application, feast your eyes on this [bad boy](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux) of a writeup. _This_ page will only be concerned with the nitty gritty details of how to become the greatest Redux-master the world has ever known... for your particular feature.
 
 ### Process Overview
 To add a new Redux component, you'll need to do the following things:
