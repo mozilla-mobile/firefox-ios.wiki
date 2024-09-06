@@ -25,7 +25,7 @@ final class ExampleAction: Action {
 }
 
 enum ExampleActionType: ActionType {
-    case castMagicMissile
+    case anExmapleActionForExample
 }
 ```
 
@@ -34,14 +34,14 @@ enum ExampleActionType: ActionType {
 ```swift
 import Redux
 
-struct MainMenuState: ScreenState, Equatable {
+struct ExampleState: ScreenState, Equatable {
     var windowUUID: WindowUUID
-    var shouldDismiss: Bool
+    var exampleProperty: Bool
 
     init(appState: AppState, uuid: WindowUUID) {
-        guard let mainMenuState = store.state.screenState(
-            MainMenuState.self,
-            for: .mainMenu,
+        guard let exampleState = store.state.screenState(
+            ExampleState.self,
+            for: .exampleFeature,
             window: uuid
         ) else {
             self.init(windowUUID: uuid)
@@ -49,39 +49,39 @@ struct MainMenuState: ScreenState, Equatable {
         }
 
         self.init(
-            windowUUID: mainMenuState.windowUUID,
-            shouldDismiss: mainMenuState.shouldDismiss
+            windowUUID: exampleState.windowUUID,
+            exampleProperty: exampleState.exampleProperty
         )
     }
 
     init(windowUUID: WindowUUID) {
         self.init(
             windowUUID: windowUUID,
-            shouldDismiss: false
+            exampleProperty: false
         )
     }
 
     private init(
         windowUUID: WindowUUID,
-        shouldDismiss: Bool
+        exampleProperty: Bool
     ) {
         self.windowUUID = windowUUID
-        self.shouldDismiss = shouldDismiss
+        self.exampleProperty = exampleProperty
     }
 
     static let reducer: Reducer<Self> = { state, action in
         guard action.windowUUID == .unavailable || action.windowUUID == state.windowUUID else { return state }
 
         switch action.actionType {
-        case MainMenuMiddlewareActionType.dismissMenu:
-            return MainMenuState(
+        case ExampleActionType.anExmapleActionForExample:
+            return ExampleState(
                 windowUUID: state.windowUUID,
-                shouldDismiss: true
+                exampleProperty: true
             )
         default:
-            return MainMenuState(
+            return ExampleState(
                 windowUUID: state.windowUUID,
-                shouldDismiss: false
+                exampleProperty: false
             )
         }
     }
@@ -112,7 +112,7 @@ class ExampleViewController: UIViewController, StoreSubscriber {
             ScreenAction(
                 windowUUID: windowUUID,
                 actionType: ScreenActionType.showScreen,
-                screen: .exampleScreen
+                screen: .exampleFeature
             )
         )
 
@@ -129,7 +129,7 @@ class ExampleViewController: UIViewController, StoreSubscriber {
             ScreenAction(
                 windowUUID: windowUUID,
                 actionType: ScreenActionType.closeScreen,
-                screen: .exampleScreen
+                screen: .exampleFeature
             )
         )
     }
@@ -137,6 +137,76 @@ class ExampleViewController: UIViewController, StoreSubscriber {
     func newState(state: ExampleState) {
         menuState = state
         // do stuff here
+    }
+}
+```
+
+### AppScreen
+Add your feature to the `AppScreen` enum. Note that, generally, you can think of features as things that come on screen at some point, hence the terminology. But this is not exhaustive. Basically, at some point you need to register your feature with Redux, and this is how you define the feature to register.
+
+```swift
+enum AppScreen {
+    ....
+    case exampleFeature
+    ....
+}
+```
+
+### ActiveScreenState && ActiveScreenStates
+You'll have to add your feature to the `AppScreenState` & `ActiveScreenStates` enums.
+```swift
+enum AppScreenState: Equatable {
+    ...
+    case exampleFeature(ExampleState)
+    ...
+
+    static let reducer: Reducer<Self> = { state, action in
+        switch state {
+        ...
+        case .exampleFeature(let state):
+            return .exampleFeature(ExampleState.reducer(state, action))
+        ...
+        
+        }
+    }
+
+    var associatedAppScreen: AppScreen {
+        switch self {
+        ...
+        case .exampleFeature: return .exampleFeature
+        ...
+        }
+    }
+
+    var windowUUID: WindowUUID? {
+        switch self {
+        ...
+        case .exampleFeature(let state): return state.windowUUID
+        ...
+        }
+    }
+}
+```
+
+### ActiveScreenStates
+You'll also have to add your feature to `ActiveScreenStates`s `updateActiveScreens` function so it knows what to return.
+```swift
+    private static func updateActiveScreens(action: Action, screens: [AppScreenState]) -> [AppScreenState] {
+      
+        switch action.actionType {
+        ...
+        case ScreenActionType.showScreen:
+            let uuid = action.windowUUID
+            switch action.screen {
+            ...
+            case .exampleFeature:
+                screens.append(.exampleFeature(ExampleState(windowUUID: uuid)))
+            ...
+        default:
+            return screens
+        }
+
+        return screens
     }
 }
 ```
@@ -176,3 +246,4 @@ final class MainMenuMiddleware {
     }
 }
 ```
+
