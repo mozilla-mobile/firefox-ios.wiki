@@ -211,39 +211,57 @@ You'll also have to add your feature to `ActiveScreenStates`s `updateActiveScree
 }
 ```
 
+### AppState
+You'll also need to add your feature in the `screenState`'s return in the `AppState` file.
+```swift
+    func screenState<S: ScreenState>(_ s: S.Type,
+                                     for screen: AppScreen,
+                                     window: WindowUUID?) -> S? {
+        return activeScreens.screens
+            .compactMap {
+                switch ($0, screen) {
+                ...
+                case (.exampleFeature(let state), .exampleFeature): return state as? S
+                ...
+                }
+```
+
 ## Middlewares (Optional)
+To implement a middleware, you'll declare it in the following way.
 
 ```swift
 import Redux
-import ToolbarKit
 
-final class MainMenuMiddleware {
+final class ExampleMiddleware {
     private let logger: Logger
-    private let telemetry = MainMenuTelemetry()
+    private let telemetry = ExampleTelemetry()
 
     init(logger: Logger = DefaultLogger.shared) {
         self.logger = logger
     }
 
-    lazy var mainMenuProvider: Middleware<AppState> = { state, action in
+    lazy var exampleProvider: Middleware<AppState> = { state, action in
         switch action.actionType {
-        case MainMenuActionType.mainMenuDidAppear:
-            self.telemetry.mainMenuViewed()
-        case MainMenuActionType.closeMenu:
-            self.dismissMenu(windowUUID: action.windowUUID)
+        case ExampleActionType.anExampleActionForExample:
+            self.telemetry.exampleActionActioned()
         default:
             break
         }
     }
-
-    // MARK: - Action Helpers
-    private func dismissMenu(windowUUID: WindowUUID) {
-        let action = MainMenuAction(
-            windowUUID: windowUUID,
-            actionType: MainMenuMiddlewareActionType.dismissMenu
-        )
-        store.dispatch(action)
-    }
 }
 ```
+
+### Middleware Connections
+Once more in the `AppState` file, you'll need to come down and add your middleware to the middlewares portion of the store.
+```swift
+let store = Store(state: AppState(),
+                  reducer: AppState.reducer,
+                  middlewares: [
+                    ...,
+                    ExampleMiddleware().exampleProvider,
+                    ...
+                  ]
+```
+
+
 
