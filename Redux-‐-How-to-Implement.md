@@ -25,12 +25,154 @@ final class ExampleAction: Action {
 }
 
 enum ExampleActionType: ActionType {
-    case respond to an action
+    case castMagicMissile
 }
 ```
 
 ## States
 
+```swift
+import Redux
+
+struct MainMenuState: ScreenState, Equatable {
+    var windowUUID: WindowUUID
+    var shouldDismiss: Bool
+
+    init(appState: AppState, uuid: WindowUUID) {
+        guard let mainMenuState = store.state.screenState(
+            MainMenuState.self,
+            for: .mainMenu,
+            window: uuid
+        ) else {
+            self.init(windowUUID: uuid)
+            return
+        }
+
+        self.init(
+            windowUUID: mainMenuState.windowUUID,
+            shouldDismiss: mainMenuState.shouldDismiss
+        )
+    }
+
+    init(windowUUID: WindowUUID) {
+        self.init(
+            windowUUID: windowUUID,
+            shouldDismiss: false
+        )
+    }
+
+    private init(
+        windowUUID: WindowUUID,
+        shouldDismiss: Bool
+    ) {
+        self.windowUUID = windowUUID
+        self.shouldDismiss = shouldDismiss
+    }
+
+    static let reducer: Reducer<Self> = { state, action in
+        guard action.windowUUID == .unavailable || action.windowUUID == state.windowUUID else { return state }
+
+        switch action.actionType {
+        case MainMenuMiddlewareActionType.dismissMenu:
+            return MainMenuState(
+                windowUUID: state.windowUUID,
+                shouldDismiss: true
+            )
+        default:
+            return MainMenuState(
+                windowUUID: state.windowUUID,
+                shouldDismiss: false
+            )
+        }
+    }
+}
+```
+
 ## Connections
 
+### The View Controller
+```swift
+import Redux
+class ExampleViewController: UIViewController, StoreSubscriber {
+    typealias SubscriberStateType = ExampleState
+
+    private var exampleState: ExampleState
+
+    init() {
+        subscribeToRedux()
+    }
+
+    deinit {
+        unsubscribeFromRedux()
+    }
+
+    // MARK: - Redux
+    func subscribeToRedux() {
+        store.dispatch(
+            ScreenAction(
+                windowUUID: windowUUID,
+                actionType: ScreenActionType.showScreen,
+                screen: .exampleScreen
+            )
+        )
+
+        let uuid = windowUUID
+        store.subscribe(self, transform: {
+            return $0.select({ appState in
+                return ExampleState(appState: appState, uuid: uuid)
+            })
+        })
+    }
+
+    func unsubscribeFromRedux() {
+        store.dispatch(
+            ScreenAction(
+                windowUUID: windowUUID,
+                actionType: ScreenActionType.closeScreen,
+                screen: .exampleScreen
+            )
+        )
+    }
+
+    func newState(state: ExampleState) {
+        menuState = state
+        // do stuff here
+    }
+}
+```
+
 ## Middlewares (Optional)
+
+```swift
+import Redux
+import ToolbarKit
+
+final class MainMenuMiddleware {
+    private let logger: Logger
+    private let telemetry = MainMenuTelemetry()
+
+    init(logger: Logger = DefaultLogger.shared) {
+        self.logger = logger
+    }
+
+    lazy var mainMenuProvider: Middleware<AppState> = { state, action in
+        switch action.actionType {
+        case MainMenuActionType.mainMenuDidAppear:
+            self.telemetry.mainMenuViewed()
+        case MainMenuActionType.closeMenu:
+            self.dismissMenu(windowUUID: action.windowUUID)
+        default:
+            break
+        }
+    }
+
+    // MARK: - Action Helpers
+    private func dismissMenu(windowUUID: WindowUUID) {
+        let action = MainMenuAction(
+            windowUUID: windowUUID,
+            actionType: MainMenuMiddlewareActionType.dismissMenu
+        )
+        store.dispatch(action)
+    }
+}
+```
