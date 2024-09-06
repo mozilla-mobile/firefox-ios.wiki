@@ -1,7 +1,7 @@
 # How to Add Redux to a new place
 
 ### Introduction
-So you want to add a Redux action and are unsure of what to do. Well, you've come to the right place! For a more comprehensive discussion of Redux in our application, take a look at this [bad boy](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux). This page will only be concerned with the nitty gritty details of how to become the greatest Redux-master the world has every known... for your particular feature.
+So you want to add a Redux action and are unsure of what to do. Well, you've come to the right place! For a more comprehensive discussion of Redux in our application, take a look at this [bad boy](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux). This page will only be concerned with the nitty gritty details of how to become the greatest Redux-master the world has ever known... for your particular feature.
 
 ### Process Overview
 To add a new Redux component, you'll need to do the following things:
@@ -13,10 +13,11 @@ To add a new Redux component, you'll need to do the following things:
 
 Below, you'll find templates for the work that needs doing.
 
+### A note on mental models re: states
+Generally, you can think of features as things that come on screen at some point that the user sees and interacts with. But, lore-wise, a Redux component doesn't need to be a thing that's visually presented to a user. Redux is kinda like the Force, invisible, but surrounding and binding everything together. You can see the Force when Jedi does a Force Jump, for example; but you might not see it when they're meditating. Features are kind of like Force powers. So, at some point, you need to register your feature with the Redux system for it to work. For the rest of these examples, we're gonna assume that your feature is a screen that is presented to the user.
+
 ## Actions
-
-The action 
-
+The action is basically the thing that you will dispatch to tell whomever's listening for that action that it's been... well, you know, actioned. Actions can have properties if you need to pass things along. This one will be a simple action, with an associated action type. We create separate action classes and action types simple to keep things neatly organized. They could be part of a single giant class and enum, but that would be unwieldy, like some of the ridiculously oversized swords you find in video-games.
 ```swift
 final class ExampleAction: Action {
     override init(windowUUID: WindowUUID, actionType: any ActionType) {
@@ -30,7 +31,7 @@ enum ExampleActionType: ActionType {
 ```
 
 ## States
-
+You'll need to create a state which is meant to be updatable as things are happening in your app. To do this, you'll have to conform to the `ScreenState` protocol and implement the correct initializers, and the corresponding reducer for your state. The reducer is basically the thing that's like, "Hay girl hay!!! I hear what you're saying, and I know exactly what to do." And then it does that thing and returns the new state.
 ```swift
 import Redux
 
@@ -89,10 +90,14 @@ struct ExampleState: ScreenState, Equatable {
 ```
 
 ## Connections
+So you've create a state. Heck yes! But the app doesn't know what to do with it. So, like a cute little mushroom in the forest, you must reach out with your code tendrils and make the connections that will make everything work.
 
 ### The View Controller
+As mentioned before, your feature need not be a screen. But you have to register to redux somewhere. As a screen, you'll conform to `StoreSubscriber`
+
 ```swift
 import Redux
+
 class ExampleViewController: UIViewController, StoreSubscriber {
     typealias SubscriberStateType = ExampleState
 
@@ -135,14 +140,23 @@ class ExampleViewController: UIViewController, StoreSubscriber {
     }
 
     func newState(state: ExampleState) {
-        menuState = state
-        // do stuff here
+        exampleState = state
+        // do stuff with your new state here
+    }
+
+    private func exampleFunctionThatWillDispatchTheExampleActionForThisExample() {
+        store.dispatch(
+            ExampleAction(
+                windowUUID: windowUUID,
+                actionType: ExampleActionType.anExampleActionForExample
+            )
+        )
     }
 }
 ```
 
 ### AppScreen
-Add your feature to the `AppScreen` enum. Note that, generally, you can think of features as things that come on screen at some point, hence the terminology. But this is not exhaustive. Basically, at some point you need to register your feature with Redux, and this is how you define the feature to register.
+Add your feature to the `AppScreen` enum so that Redux can identify your feature. Basically, this is your license plate, and you don't wanna drive without one or... ok, so this metaphor broke, because your car will totally work without a licence plate. But Redux won't. So just add your feature here.
 
 ```swift
 enum AppScreen {
@@ -152,8 +166,8 @@ enum AppScreen {
 }
 ```
 
-### ActiveScreenState && ActiveScreenStates
-You'll have to add your feature to the `AppScreenState` & `ActiveScreenStates` enums.
+### ActiveScreenState
+You'll have to add your feature to the `AppScreenState` enums.
 ```swift
 enum AppScreenState: Equatable {
     ...
@@ -227,14 +241,16 @@ You'll also need to add your feature in the `screenState`'s return in the `AppSt
 ```
 
 ## Middlewares (Optional)
-To implement a middleware, you'll declare it in the following way.
+Ah the middleware. Not like Middle Earth, but, equally likeable because it can do fancy things like interacting with the outside world to have side-effects. To implement a middleware, you'll declare it in the following way.
+
+You'll also want to give the middleware a provider. This is basically like a reducer. But the middleware thinks it's fancy, so it calls it another name. Programming!
 
 ```swift
 import Redux
 
 final class ExampleMiddleware {
     private let logger: Logger
-    private let telemetry = ExampleTelemetry()
+    private let telemetry = ExampleTelemetry() // you might think of passing this in as a dependency for more programming brownie points
 
     init(logger: Logger = DefaultLogger.shared) {
         self.logger = logger
@@ -263,5 +279,4 @@ let store = Store(state: AppState(),
                   ]
 ```
 
-
-
+And now, your journey is complete. If you enjoyed the ride, please tap the like button with grace and humility and only consider the subscribe button if you're willing to continue your journey of self reflection and growth as a developer... and maybe, even, as a human being.
