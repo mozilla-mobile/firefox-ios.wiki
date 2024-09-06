@@ -1,7 +1,7 @@
 # How to Add Redux to a new place
 
 ### Introduction
-So you want to add a Redux action and are unsure of what to do. Well, you've come to the right place! For a more comprehensive discussion of Redux in our application, take a look at this [bad boy](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux). This page will only be concerned with the nitty gritty details of how to become the greatest Redux-master the world has ever known... for your particular feature.
+So you want to add a Redux action and are unsure of what to do. Well, you've come to the right place, if the right place is filled with terrible jokes. For a more comprehensive discussion of Redux in our application, feast your eyes on this [bad boy](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux) of a writeup. _This_ page will only be concerned with the nitty gritty details of how to become the greatest Redux-master the world has ever known... for your particular feature.
 
 ### Process Overview
 To add a new Redux component, you'll need to do the following things:
@@ -14,10 +14,10 @@ To add a new Redux component, you'll need to do the following things:
 Below, you'll find templates for the work that needs doing.
 
 ### A note on mental models re: states
-Generally, you can think of features as things that come on screen at some point that the user sees and interacts with. But, lore-wise, a Redux component doesn't need to be a thing that's visually presented to a user. Redux is kinda like the Force, invisible, but surrounding and binding everything together. You can see the Force when Jedi does a Force Jump, for example; but you might not see it when they're meditating. Features are kind of like Force powers. So, at some point, you need to register your feature with the Redux system for it to work. For the rest of these examples, we're gonna assume that your feature is a screen that is presented to the user.
+Generally, you can think of features as things that come on screen at some point that the user sees and interacts with. But, lore-wise, a Redux component doesn't need to be a thing that's visually presented to a user. Redux is kinda like the Force, invisible, but surrounding and binding everything together. You can see the Force when Jedi does a Force Jump, for example; but you might not see it when they're Force meditating. Features are kind of like Force powers. Some of them visible, some of them operating behind the scenes. But, at some point, you need to register your feature with the Redux system for it to work. For the rest of these examples, we're gonna assume that your feature is a screen that is presented to the user to make things easier to understand.
 
 ## Actions
-The action is basically the thing that you will dispatch to tell whomever's listening for that action that it's been... well, you know, actioned. Actions can have properties if you need to pass things along. This one will be a simple action, with an associated action type. We create separate action classes and action types simple to keep things neatly organized. They could be part of a single giant class and enum, but that would be unwieldy, like some of the ridiculously oversized swords you find in video-games.
+The action is basically the thing that you will dispatch to tell whomever's listening for that action that it's been... well, ya know, actioned. Actions can have properties if you need to pass things along. This one will be a simple action, with an associated action type. We create separate action classes and action types simple to keep things neatly organized. They could be part of a single giant class and enum, but that would be unwieldy, like some of the ridiculously oversized swords you find in video-games.
 ```swift
 final class ExampleAction: Action {
     override init(windowUUID: WindowUUID, actionType: any ActionType) {
