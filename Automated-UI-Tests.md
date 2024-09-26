@@ -65,6 +65,44 @@ From here many more options are available for testing.
 
 Further work to be able to get different prepopulated data, like Logins DB is [ongoing](https://bugzilla.mozilla.org/show_bug.cgi?id=1438110)
 
+### Experiments / Feature flags
+Testing with a specific experiment enabled is possible by loading an experiment file using launchArguments. This can be done for a whole test class or for a single test.
+
+First a json file with the experiment data for the test needs to be created and saved in the folder `firefox-ios/Client/Nimbus/TestData`. The data for the experiment can be extrapolated from the experiments found in `firefox-ios/nimbus-features`. For the json the feature name is not needed - only the variables and their values are important here. For example for a UITests that should test with a disabled site reporting feature the following json would be saved for the feature `general-app-features` :
+
+```
+{
+  "report-site-issue": {
+	  "status": false
+	}
+}
+```
+
+To load the experiment during testing there is two options:
+1. Load it only for a specific test
+2. Load it in a test class so all tests in this class use the same experiment
+
+#### Experiment for a specific test
+This only works if the function `setUpApp()` doesn't launch the app as the experiment has to loaded using launch arguments before the app lauches. Each test case will have to call `app.launch()` in this case. Before that the test data file and the experiment feature name have to be set in the launch arguments:
+```
+var launchArgs = app.launchArguments + ["\(LaunchArguments.LoadExperiment)reportSiteIssueOff"]
+launchArgs = launchArgs + ["\(LaunchArguments.ExperimentFeatureName)general-app-features"]
+app.launchArguments = launchArgs
+app.launch()
+```
+
+#### Experiment for a test class
+In order to use the same experiment for all tests in a test class the experiment will be set up during setup of the test class (in `setUpApp()`). Here the test data file and the experiment feature name have to be set in the launch arguments. Only after that is done the app can be launched by calling  `app.launch()`.
+
+```
+override func setUpApp() {
+	var launchArgs = app.launchArguments + ["\(LaunchArguments.LoadExperiment)reportSiteIssueOff"]
+	launchArgs = launchArgs + ["\(LaunchArguments.ExperimentFeatureName)general-app-features"]
+	app.launchArguments = launchArgs
+	app.launch()
+}
+```
+
 ### Change initial state
 In order to be able to change the initial state of the app is possible to use arguments when launching the app. There are already some defined [here](https://github.com/mozilla-mobile/firefox-ios/blob/master/Shared/LaunchArguments.swift).
 Using these arguments allows us to, for example, skip the intro or clear profile. Check how the defined ones [work](https://github.com/mozilla-mobile/firefox-ios/blob/master/Client/Application/TestAppDelegate.swift). In addition to those, more arguments can be added for example to start the app with a different setting by default, using one of the already defined [PrefsKeys](https://github.com/mozilla-mobile/firefox-ios/blob/9e0c46607a5f6c24f64fc59d01dd9742e0c3419e/Shared/Prefs.swift) or adding a new one.  
