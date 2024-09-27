@@ -90,7 +90,7 @@ func testViewModel_WithMockService() {
     XCTAssertEqual(viewModel.data.count, 0)  // Test logic using mock service
 }
 ```
-Avoid:
+### Avoid:
 Testing real APIs, databases, or other external dependencies in unit tests (this belongs in integration tests).
 
 ```
