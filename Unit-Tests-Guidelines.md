@@ -1,4 +1,4 @@
-Unit tests help ensure that individual pieces of code work correctly, improve reliability, and allow safe refactoring. The following guidelines cover common practices to follow while writing unit tests in our project. Please visit our other unit test here prior to reading this one as it gives a more foundational overview.
+Unit tests help ensure that individual pieces of code work correctly, improve reliability, and allow safe refactoring. The following guidelines cover common practices to follow while writing unit tests in our project. Please visit our other [unit test wiki](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests) prior to reading this one as it gives a more foundational overview.
 
 ## 1. Setup/Teardown
 Proper setup and teardown methods ensure that each test starts with a clean environment and doesn't affect other tests.
@@ -71,7 +71,7 @@ XCTAssertEqual(optionalVal!.description, "Hello")
 ```
 
 ## 4. Mocking External Dependencies
-When testing units that interact with external services, databases, or APIs, mocks or stubs should be used to simulate these interactions. See more in our other unit test wiki.
+When testing units that interact with external services, databases, or APIs, mocks or stubs should be used to simulate these interactions. See [more](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests) in our other unit test wiki.
 
 ### Do:
 Mock external services or APIs to isolate the code under test.
