@@ -34,7 +34,7 @@ Use specific assertions to make tests readable and add meaningful failure messag
 XCTAssertEqual(user.age, 30)
 XCTAssertTrue(isValid)
 
-let unwrappedValue = optionalValue!
+let unwrappedValue = try XCTUnwrap(optionalValue)
 XCTAssertEqual(unwrappedValue, "expected value")
 ```
 ### Avoid:
@@ -44,7 +44,7 @@ Using generic assertions like XCTAssertTrue without meaningful messages or conte
 XCTAssertTrue(user.age == 30)
 XCTAssertEqual(isValid, true)
 
-let unwrappedValue = try XCTUnwrap(optionalValue)
+let unwrappedValue = optionalValue!
 XCTAssertEqual(unwrappedValue, "expected value")
 ```
 
