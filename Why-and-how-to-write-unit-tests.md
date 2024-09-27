@@ -89,8 +89,8 @@ Each test method runs in a separate instance of it's `XCTestCase` subclass. Thes
     }
 
     override func tearDown() {
-        super.tearDown()
         subject = nil
+        super.tearDown()
     }
 ```
 
@@ -169,8 +169,8 @@ final class SnowMachineTests: XCTestCase {
     }
 
     override func tearDown() {
-        super.tearDown()
         weather = nil
+        super.tearDown()
     }
 
     func testSnowCreationWhenColdTemperatureThenHalfSnowCreated() {
