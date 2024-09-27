@@ -85,7 +85,11 @@ The documentation found here is best thought of as an informative mental map of 
 - [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
 
 ### Testing
+#### Unit tests
 - [Why and how to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests)
+- [Unit Test Guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Tests-Guidelines)
+
+#### Other
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
 - [Firefox iOS Test Types](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-Test-Types)
 
