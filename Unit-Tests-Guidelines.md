@@ -1,5 +1,23 @@
 Unit tests help ensure that individual pieces of code work correctly, improve reliability, and allow safe refactoring. The following guidelines cover common practices to follow while writing unit tests in our project. Please visit our other [unit test wiki](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests) prior to reading this one as it gives a more foundational overview.
 
+# General checklist
+When creating a PR or writing tests, here are some questions to ask yourself and guidelines to follow:
+
+**Created a View Controller class?**
+At a minimum check for memory leaks
+
+**Created a Coordinator class?**
+At a minimum check for router presentation calls
+
+**Created Redux architecture?** 
+Add state tests, middleware tests, dependencies that lives in the middleware
+
+**Fixed a bug?** 
+Write tests for it that fails without your change and passes with your change (depending on the urgency, case by case basis)
+
+**Have you used Xcode Tooling to confirm if you are merging in valuable tests?** Run tests repeatedly, check code coverage (see more about [xcode testing tools](https://cyndichin.github.io/blog/xcodetestingtools)).
+
+# Guidelines
 ## 1. Setup/Teardown
 Proper setup and teardown methods ensure that each test starts with a clean environment and doesn't affect other tests.
 
