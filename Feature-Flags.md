@@ -138,3 +138,18 @@ At this point, your work is done and you now have a feature flag that can be che
 ```swift
 lazy var bibimbapMenuVersion: BibimbapMenuVersion? = featureFlags.getCustomState(for: .bibimbapMenuVersion)
 ```
+
+## Feature Flags Debug Menu
+In order to test your feature flag using the app, we now have a `Feature Flags` section in our secret settings (tap on the version number in settings 5 times). Scroll down until you see the `Feature Flags` cell and tap on it. This setting is only available for developer / beta builds and is hidden from production. The view contains a top portion where you can toggle certain features flags on and off and the bottom contains the current values that the app has.
+
+| Debug Menu | Feature Flags Section |
+| --- | --- |
+|![simulator_screenshot_C795C119-96B3-4DBF-B00B-5C0A2464AF4D](https://github.com/user-attachments/assets/523a69b6-dbe4-4d57-a9bf-0cece2affba3) | ![simulator_screenshot_1A1253CC-54F5-405E-B51C-91E457F55DCC](https://github.com/user-attachments/assets/27058da6-a25a-4442-9eff-bb883994a7f6) |
+
+**How to add a new toggle**
+1. Add the feature flag case to `debugKey` for `NimbusFeatureFlagID` and ensure that it returns a string using `rawValue + PrefsKeys.FeatureFlags.DebugSuffixKey`. Cases return a `debugKey` that is `nil` by default.
+2. Create a new `FeatureFlagsBoolSetting` specific to the feature flag case you want to toggle in `FeatureFlagsDebugViewController `.
+3. Add the new setting to `SettingSection` in `FeatureFlagsDebugViewController`.
+4. Run the app and navigate to the feature flag debug setting. Confirm that you can now see your new feature flag toggle setting and it works appropriately.
+
+Proposal PR: https://github.com/mozilla-mobile/firefox-ios/pulls?q=is%3Apr+debug+menu+is%3Aclosed+
