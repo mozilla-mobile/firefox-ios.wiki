@@ -26,7 +26,7 @@ final class ExampleAction: Action {
 }
 
 enum ExampleActionType: ActionType {
-    case anExmapleActionForExample
+    case anExampleActionForExample
 }
 ```
 
