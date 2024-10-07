@@ -5,44 +5,9 @@ These are instructions for preparing a release branch in firefox-ios and startin
 ## [Release management] Creating a new release branch
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
 
-We'll be taking a snapshot of the current `main`, and preparing a release candidate from it. See [Firefox Release Calendar](https://whattrainisitnow.com/calendar/).
+This is documented under Release Management/Release Process Checklist Documentation, see firefox-ios steps under [Beta Merge Day steps](https://wiki.mozilla.org/Release_Management/Release_Process_Checklist_Documentation#The_following_tasks_need_to_be_performed_on_Merge_Day_at_the_start_of_the_Beta_cycle)
 
-1. Create a branch name with the format `release/v[beta_version]` off of the `main` branch (for example, `release/v114`) through the GitHub UI.
-`[beta_version]` should follow the Firefox Beta release number. See [Firefox Release Calendar](https://whattrainisitnow.com/calendar/). 
-2. In `main` update the version from `[previous_nightly_version]` to `[nightly_version]`:
-    - Run the script [update_version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/update_version.sh) in the `main` branch to update the Firefox iOs version.
-    - Run the script [set-version.sh](https://github.com/mozilla-mobile/firefox-ios/blob/main/focus-ios/focus-ios-tests/tools/set-version.sh) in the `main` branch to update the Firefox iOS version.
-    - Create a commit named `Bump - Set version to [nightly_version].0` for this change. 	
-    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge in `main`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/19273)
-    - Alternatively, use the [ios-version-bump.py](https://github.com/mozilla/Relman/blob/main/ios-version-bump.py) script to update the Firefox iOS and Focus iOS version in `main` branch.
-3. Notify the dev team that they can start the new Nightly development cycle per the steps given in the next section ⬇️
-4. Trigger the `Firefox: import translations` GitHub action with `release/v[beta_version]` as the target branch. Normally triggered on Soft freeze day, mid-way through the beta cycle, and on Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
-5. Pin the Application Services version in the release branch for both Firefox iOS and Focus iOS:
-    - In [firefox-ios/Client.xcodeproj/project.pbxproj](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/Client.xcodeproj/project.pbxproj) set the `rust-components-swift` `version` to [major-version].0.0
-    - In [firefox-ios/Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/Client.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) set the `rust-components-swift.git` `revision` to the commit hash for the swift release and `version` to [major-version].0.0
-        - The commit hash is found in the corresponding swift release in [rust-components-swift/releases](https://github.com/mozilla/rust-components-swift/releases)
-    - In [focus-ios/Blockzilla.xcodeproj/project.pbxproj](https://github.com/mozilla-mobile/firefox-ios/blob/main/focus-ios/Blockzilla.xcodeproj/project.pbxproj) set the `rust-components-swift` `version` to [major-version].0.0
-    - In [focus-ios/Blockzilla.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved](https://github.com/mozilla-mobile/focus-ios/blob/main/focus-ios/Blockzilla.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved) set the `rust-components-swift.git` `revision` to the commit hash for the swift release and `version` to [major-version].0.0
-       - The commit hash is found in the corresponding swift release in [rust-components-swift/releases](https://github.com/mozilla/rust-components-swift/releases)
-    - Create a commit named `Bump - Update SPM to rust-components [major-version].0.0.0` for this change.
-    - Create a pull request following our [PR naming guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide) and merge to `release/v[beta_version]`. See [example PR](https://github.com/mozilla-mobile/firefox-ios/pull/19274)
-6. Change the branch in the scheduled beta build to `release/v[beta_version]`:
-    - View the [firefox-ios app](https://app.bitrise.io/app/6c06d3a40422d10f) in BitRise.
-    - Expand the `Scheduled` list.
-    - Click the three dotted line button on the right to update the configuration for `SPM_Deploy_Prod_Beta`.
-    - Select `Edit configuration`.
-    - Change the `Branch` to `release/v[beta_version]`.
-    - The Days should already be selected (Tues, Thu, Sun).
-    - Save by clicking `Schedule Build` button at the button.
-    - Set the time for 9:00 PM UTC.
-    - Click the three dotted line button again and click `Start schedule` to enable the schedule.
-        - The workflow will then trigger based on the schedule. 
-        - Ensure it is enabled by confirming that the branch name turned blue and a calendar icon appeared  on the schedule.
-7. Trigger the firefox-ios `SPM_Deploy_Prod_Beta` Bitrise build workflow for Firefox iOS from the `release/v[beta_version]` branch
-8. Verify the Bitrise build for Firefox iOS passed, and the app was pushed to TestFlight
-. Add the Internal Group to the TestFlight build to start the iOS review.
-9. Trigger the firefox-ios `focus_SPM_Beta` Bitrise build workflow for Focus iOS from the `release/v[beta_version]` branch
-10. Verify the Bitrise build for Focus iOS passed, and the app was pushed to TestFlight
+
 
 ## [Dev team] Handle release Branch support tasks
 1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Target` topic in the #firefox-ios-dev channel.
