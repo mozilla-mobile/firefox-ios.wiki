@@ -1,31 +1,22 @@
 # Overview
 These are instructions for preparing a release branch in firefox-ios and starting the next Nightly development cycle. This will cover which steps release management covers for both Firefox iOS and Focus iOS, and which steps developers should cover. Note that the gap between the soft freeze and hard freeze is typically three weeks.
 
-# Soft Freeze Tasks
+# Soft Freeze Tasks - Beta Merge Day
 ## [Release management] Creating a new release branch
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
 
 This is documented under Release Management/Release Process Checklist Documentation, see firefox-ios steps under [Beta Merge Day steps](https://wiki.mozilla.org/Release_Management/Release_Process_Checklist_Documentation#The_following_tasks_need_to_be_performed_on_Merge_Day_at_the_start_of_the_Beta_cycle)
-
-
 
 ## [Dev team] Handle release Branch support tasks
 1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Target` topic in the #firefox-ios-dev channel.
 2. Back ports bug fixes commits towards the release branch. Make sure to mark any tickets you [back port](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist/_edit#back-port) with the proper `fix version` field in the Jira ticket, and mention any particularities QA need to be careful about when testing. 
 3. Update Security Advisories if needed (see Security Advisories [page](https://github.com/mozilla-mobile/firefox-ios/wiki/Security-Advisories).
 
-# Hard Freeze Tasks
+# Hard Freeze Tasks - RC Week
 ## [Release management] Preparing hard freeze
 > This part is 100% covered by the Release Management team. The dev team should not perform these steps.
-1. Check if there are any missing back ports from the previous release.
-2. Check if there are any pending PRs.
-3. Sync with the iOS team for Hard Freeze.
-4. Trigger the string import GitHub action. Normally triggered on Soft freeze day and Hard freeze day. See documentation [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process#github-action-import-process).
-5. Verify that Firefox iOS release is available in TestFlight.
-6. Monitor for QA manual testing sign off for Firefox iOS.
-7. Add the External Beta Testers group to the TestFlight Build.
-8. Gather release notes.
-9. Submit Firefox iOS in the App Store for review.
+
+This is documented under Release Management/Release Process Checklist Documentation, see [ RC week for iOS]( https://wiki.mozilla.org/Release_Management/Release_Process_Checklist_Documentation#The_following_tasks_need_to_be_performed_at_the_start_of_RC_week_.28week_before_go-live.29_for_iOS)  
 
 ## [Dev team] Supporting the release tasks
 1. Fix Release Blockers raised by the QA team. As QA regression tests, they'll open GitHub issues. Watch for new issues and ask Product which could be release blockers. After QA is done testing, you'll get a test report email indicating if the build is green/red. If it's red, there will be a list of critical issues that need to be addressed and back ported. See section about [back ports](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist/_edit#back-port) for more information.
@@ -86,8 +77,3 @@ Given that main is v3, beta is v2, and release stable is v1;
     
      Relman generally merge PRs closer to the build and release date for a weekly dot release. In the event of an urgent unscheduled release to fix a severe issue, it is preferable to have no other changes already in the release branch that would risk getting a release out.
 
-## [Release management] Go Live day
-> This part is 100% covered by the Release Management team. The dev team should not perform these steps.
-1. Publish Firefox iOS to the App Store.
-2. Tag the Firefox iOS release in GitHub.
-3. Bump the Firefox iOS version in the release branch to `XXX.1`
