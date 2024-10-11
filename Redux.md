@@ -8,23 +8,23 @@ The base of Redux architecture is that information always only flows in one dire
 
 ## Components
 
-### Actions
-It is a declarative way of describing a state change. **Actions** don’t contain any code, they are consumed by the store and forwarded to reducers. Reducers will handle the actions by implementing a different state change for each action. **Actions** Are used to express intended state changes and don’t contain functions. Instead, they provide information about the intended state change. For example, the user to be deleted in a `DeleteUser` action. 
+### State
+**State** is an immutable data structure (should always be a struct). You have only one data structure that defines the entire application state, including the UI state and any model state you use in your app. The overall app state can contain smaller state structs which describe how a subset of the application should work (e.g. `TabsPanelState`).
 
-### Middlewares
-Middleares are responsible for producing state side effects or use dependencies. A good example of middleware are API calls, access storage, or log events to Firebase. Every time an action is dispatched it should go through all middlewares together with a state. Based on that the middleware can (but doesn’t have to) dispatch a new action(s) asynchronously.
+### Actions
+**Actions** are a declarative way of describing a state change. They don’t contain any business logic. They are simple models which provide information about the intended state change (for example, the user to be deleted in a `DeleteUser` action).
 
 ### Reducers
-Provide pure functions, that based on the current action and the current app state, create a new app state. Reducers are the only place in which you should modify the application state. Reducers take the current application state and an action then return the new transformed application state. The best practice is to provide many small reducers that each handle a subset of your application state.
+**Reducers** provide pure functions which take in an **action** and the current app **state** and then return the new transformed app **state**. Reducers are the only place in which you should modify the app state. Best practice is to provide many small reducers that each handle a subset of your app's state.
 
-### State
-**State** is a data structure (should always be a struct). You have only one data structure that defines the entire application state including the UI state and any model state you use in your app.
+### Middlewares
+**Middlewares** are responsible for producing state side effects or leveraging dependencies. Good examples of logic that belongs in a middleware are API calls, storage access, or logging events to Firebase. Every time an action is dispatched, it should go through all middlewares alongside a state. While processing an action, the middleware can (but doesn’t have to) asynchronously dispatch one or more new actions.
 
 ### Store
-Stores your entire app state in the form of a single data structure. This state can only be modified by dispatching **Actions** to the store. The store then searches through the reducers looking for reducers that can handle the current action, after a new state is produced by the reducer the store sends the same action through the Middlewares looking for those who can handle that action. Whenever the state of the store changes, the store will notify all observers.
+The **store** contains your entire app's state in the form of a single data structure. Whenever the state of the store changes, the store will notify all its subscribers. The app state can only be modified by dispatching **actions** to the store. The store then searches through the **reducers** for a reducer which can handle the current action. Once a new state is produced by the reducer, the store then sends the same action through the **middlewares**, looking for those which handle that action.
 
 ### Store Subscribers
-Store subscribers are types that are interested in receiving state updates from a store. Whenever the store updates its state it will notify all subscribers by calling the `newState` function on each. Ideally, most subscribers should only be interested in a tiny portion of the overall app state. It’s important to allow the possibility of subscribing only to the portion of the app state as important for the subscriber.
+**Store subscribers** are objects that are interested in receiving state updates from the **store**. Whenever the store updates its state, it will notify all subscribers by calling the `newState` function on each subscriber. Ideally, most subscribers should only be interested in a tiny portion of the overall app state. Therefore, it is important that a subscriber be allowed to subscribe to only a subset of the overall app state.
 
 ## App integration
 ### Redux implementation
