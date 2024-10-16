@@ -77,4 +77,5 @@ _Context: One example is our Tabs middleware is already at 1k lines, which means
 Don't optimize unless you run into performance issues. If we need to solve this problem, bring it up to the team and can discuss whether we want to add to our system a way to only dispatch newState to observers where the state has changed.
 
 **`newState` method is being triggered for state changes relating to actions outside of the ones I care about, so we’re getting a bunch of `newState` calls with identical input states, which leads to repetitiveness (eg. screen keeps appearing, animation keeps triggering)**
+
 Check whether you are resetting the state properly in cases that are not associated with the specific action you care about. Ensure that in the reducer we should always clear transient data in the default states. Therefore, we should not be using `return state` and instead declare a new state with the default values, then anytime the reducer fires for any other reason the state of the field will be reset.
