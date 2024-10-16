@@ -12,6 +12,7 @@ We are adopting Redux on the team to utilize the benefits of structuring informa
 ### State
 * Views get its data through the state and states should be fairly simple. The reducer should not contain complex logic and simply should return the state for the view
 * A new state is returned by dispatching action to a store, which is calculated by the reducer
+* In the reducer, we should not have any `return state` and instead return a new state configured with the proper default values
 
 ### Actions
 * New actions should be created as classes and in it's own separate class file. For each action, there are associated action types. 
