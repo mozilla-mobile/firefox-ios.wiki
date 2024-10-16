@@ -57,6 +57,14 @@ i.e. `GeneralActionType.show` lives in the view and `GeneralMiddlewareActionType
 A dispatched action can update state in multiple places. However, we should only fire an event if needed. Therefore, we don't need to always fire an event from the middleware unless we are waiting for a response in the middleware to update the state. For example, if we're capturing telemetry, then we only need to dispatch an action to the middleware and not to be handled in the reducer.
 Here is a place where we were dispatching unnecessary actions and removed it in the [PR](https://github.com/mozilla-mobile/firefox-ios/pull/21811/files).
 
+**In the middleware that's fetching the information, I try to unwrap the optional info object? Which option should I choose?**
+
+* _**Option 1:** in the middleware that's fetching the information, unwrap the optional info object and: a) if it exists, then dispatch the appropriate action, or b) if it doesn't exist, log a warning and dispatch an error type action for my view to handle._
+
+* _**Option 2:** pass the object around through actions till the place it would need to be used, and try to unwrap it where I need it, and, if it's nil, log an error there, and try to gracefully recover by handling the data appropriately?_
+
+Choose Option 1. 
+
 **What's the preferred pattern when a middleware starts to get too big?**
 
 Let's try to split the middleware up based on responsibilities.
