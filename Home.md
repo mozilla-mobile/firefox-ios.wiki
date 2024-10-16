@@ -22,7 +22,6 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
 
 ### Architecture & Code Style
-- [Architecture & Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture-&-Code-Style)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki#Redux)
 
