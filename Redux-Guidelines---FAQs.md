@@ -47,7 +47,7 @@ enum ExampleActionType: ActionType {
 ```
 
 **AVOID:**
-```
+```swift
 final class ExampleAction: Action {
     override init(windowUUID: WindowUUID, actionType: any ActionType) {
         super.init(windowUUID: windowUUID, actionType: actionType)
