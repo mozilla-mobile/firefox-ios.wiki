@@ -70,7 +70,6 @@ See Reference PR: [Remove unnecessary actions dispatches in middleware](https://
 ## Tips
 **Naming Convention**
 * When creating action types, lean towards using user and API action names over state changed action names. We want our actions to read clearly on what action was taken and not the consequence of the action. The view should not know the consequences.
-* Lean towards User actions / API actions vs. State changed actions (didWebviewLoad vs. backButtonStateChanged) maybe showButton; hideButton?
 
 **DO:**
 ```swift
