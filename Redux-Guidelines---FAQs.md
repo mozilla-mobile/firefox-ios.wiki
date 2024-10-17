@@ -14,12 +14,12 @@ We are adopting Redux on the team to utilize the benefits of structuring informa
 * A new state is returned by dispatching an action to the store, which is calculated by the reducer. We should always be returning a new state in the reducer, we should not have any `return state` and instead return a new state configured with the proper default values.
 
 **DO:**
-```
+```swift
 guard action.windowUUID == .unavailable || action.windowUUID == state.windowUUID else { return ExampleState() }
 ```
 
 **AVOID:**
-```
+```swift
 guard action.windowUUID == .unavailable || action.windowUUID == state.windowUUID else { return state }
 ```
 ### Actions
@@ -27,7 +27,7 @@ guard action.windowUUID == .unavailable || action.windowUUID == state.windowUUID
 * Payload for actions are created as properties on the action classes. They should be properties and not an associated value on the enum case.
 
 **DO:**
-```
+```swift
 final class ExampleAction: Action {
     var buttonPayload: String?
  
@@ -73,14 +73,14 @@ See Reference PR: [Remove unnecessary actions dispatches in middleware](https://
 * Lean towards User actions / API actions vs. State changed actions (didWebviewLoad vs. backButtonStateChanged) maybe showButton; hideButton?
 
 **DO:**
-```
+```swift
 enum ExampleActionType: ActionType {
     case tapOnButton
 }
 ```
 
 **AVOID:**
-```
+```swift
 enum ExampleActionType: ActionType {
     case updateView
 }
@@ -102,7 +102,7 @@ enum ExampleActionType: ActionType {
 * We want to explicitly call to reducers to handle the update of the state instead of passing in the previous state.
 
 **DO:**
-```
+```swift
 case ExampleActionType.tapOnButton:
     return ExampleState(
         windowUUID: state.windowUUID,
@@ -111,7 +111,7 @@ case ExampleActionType.tapOnButton:
 ```
 
 **AVOID:**
-```
+```swift
 case ExampleActionType.tapOnButton:
     return ExampleState(
         windowUUID: state.windowUUID,
