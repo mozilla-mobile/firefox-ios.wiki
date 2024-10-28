@@ -60,6 +60,9 @@ Running security advisories script requires a python script. This is done easily
 
 ### Create the YML file
 - Find the latest .yml file present in the announcement folder `ls announce/YEAR`
+    - **Important note**: this process for identifying which MFSA file number to use is currently in flux. Right now we have other teams which will create branches (though not necessarily PRs) which "reserve" MFSA file numbers. Those files will not always be reflected immediately in the private repo's latest `master` branch.
+    - The current advice from Tom for dealing with this potential conflict is:
+        - _"If it's less than a week before release reach out to me or whoever is on advisory duty to figure out what number to use so you don't step on each other.  The day before release there will probably be a branch adv-NNN in the private repo with that release's advisories."_
 - Navigate to the root of the secadv project and activate the virtual environment
 - Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`. This will output the python results inside the yml file.
 
