@@ -7,9 +7,11 @@ In order to verify what data is being sent through Glean, you can use the glean 
 * Add your tag to the end of this Glean debug deeplinking url: "firefox://glean?logPings=true&debugViewTag=" 
     * With the above tag, the final url would look like this: "firefox://glean?logPings=true&debugViewTag=Kayla-Glean-Test"
 * If you don't see the pings, try to use the following to confirm:
-- Metrics Ping - > `firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=metrics`
-- Events Ping -> `firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=events`
-- Baseline Ping -> `firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=baseline`
+```
+- Metrics Ping - > firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=metrics
+- Events Ping -> firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=events
+- Baseline Ping -> firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=baseline
+```
 * Open safari on either the simulator that has firefox installed with the build you are trying to test, or on a device that has the version of firefox you are trying to test installed
 * Paste the deeplink url into the safari navigation bar and it should prompt you to open firefox, accept this prompt
 * Use firefox to do things that would result in Glean data being sent
