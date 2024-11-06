@@ -4,7 +4,7 @@ This documentation aims at explaining how to ask for review whenever new Telemet
 
 a) Request Data Review
  
-Fill out the following form and request a data review for the event(s). The form can be attached in the same Issue / PR. Best to do it in the Issue as it can take anywhere from few hours to 2 days for the review. 
+Fill out the following form and request a data review for the event(s). The form can be attached in the same PR.
 
 Form: https://github.com/mozilla/data-review/blob/main/request.md
 
