@@ -70,6 +70,7 @@ See Reference PR: [Remove unnecessary actions dispatches in middleware](https://
 ## Tips
 **Naming Convention**
 * When creating action types, lean towards using user and API action names over state changed action names. We want our actions to read clearly on what action was taken and not the consequence of the action. The view should not know the consequences.
+* Rule of thumb: Actions should be named after the event that triggered them and not the desired outcome.
 
 **DO:**
 ```swift
