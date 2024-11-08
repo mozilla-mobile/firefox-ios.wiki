@@ -35,8 +35,9 @@ Please note that in this simple example, we only have one type of action and act
 ## States
 You'll need to create a state which is meant to be updatable as things are happening in your app. To do this, you'll have to conform to the `ScreenState` protocol and implement the correct initializers, and the corresponding reducer for your state. The reducer is basically the thing that's like, "Hay girl hay!!! I hear what you're saying, and I know exactly what to do." And then it does that thing and returns the new state.
 
-By conforming to `ScreenState` it'll be mandatory to implement the `defaultState(from state:)` method which is meant to provide a copy of the current state by clearing any previous transient data. We refer as transient data any state's property that has default value in the initializer and so they need to be restored in case of default action.
-Make sure to use this method anywhere that a specific action is not present so any else case or default action case.
+By conforming to `ScreenState`, the `defaultState(from state:)` method must be implemented. This method provides a copy of the current state, resetting any transient data to their default values. Transient data includes any state properties that have default values in the initializer and should be restored when a default action is performed.
+
+Ensure this method is used in any case where a specific action is not present, such as in `else` cases or `default` cases in switch statements.
 
 ```swift
 import Redux
