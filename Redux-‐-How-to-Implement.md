@@ -34,12 +34,17 @@ Please note that in this simple example, we only have one type of action and act
 
 ## States
 You'll need to create a state which is meant to be updatable as things are happening in your app. To do this, you'll have to conform to the `ScreenState` protocol and implement the correct initializers, and the corresponding reducer for your state. The reducer is basically the thing that's like, "Hay girl hay!!! I hear what you're saying, and I know exactly what to do." And then it does that thing and returns the new state.
+
+By conforming to `ScreenState` it'll be mandatory to implement the `defaultState(from state:)` method which is meant to provide a copy of the current state by clearing any previous transient data. We refer as transient data any state's property that has default value in the initializer and so they need to be restored in case of default action.
+Make sure to use this method anywhere that a specific action is not present so any else case or default action case.
+
 ```swift
 import Redux
 
 struct ExampleState: ScreenState, Equatable {
     var windowUUID: WindowUUID
     var exampleProperty: Bool
+    var exampleTransientProperty: Bool
 
     init(appState: AppState, uuid: WindowUUID) {
         guard let exampleState = store.state.screenState(
@@ -57,37 +62,36 @@ struct ExampleState: ScreenState, Equatable {
         )
     }
 
-    init(windowUUID: WindowUUID) {
-        self.init(
-            windowUUID: windowUUID,
-            exampleProperty: false
-        )
-    }
-
-    private init(
-        windowUUID: WindowUUID,
-        exampleProperty: Bool
-    ) {
+    init(windowUUID: WindowUUID,
+         exampleProperty: Bool,
+         exampleTransientProperty: Bool = false) {
         self.windowUUID = windowUUID
         self.exampleProperty = exampleProperty
+        self.exampleTransientProperty = exampleTransientProperty
     }
 
     static let reducer: Reducer<Self> = { state, action in
-        guard action.windowUUID == .unavailable || action.windowUUID == state.windowUUID else { return state }
+        guard action.windowUUID == .unavailable || action.windowUUID == state.windowUUID else { return defaultState(from: state) }
 
         switch action.actionType {
         case ExampleActionType.anExmapleActionForExample:
             return ExampleState(
                 windowUUID: state.windowUUID,
-                exampleProperty: true
+                exampleProperty: true,
+                exampleTransientProperty: true
             )
         default:
-            return ExampleState(
-                windowUUID: state.windowUUID,
-                exampleProperty: false
-            )
+            return defaultState(from: state)
         }
     }
+
+   static func defaultState(from state: ExampleState) -> ExampleState {
+        // exampleTransientProperty is not passed here since it will be restored to default value
+        return ExampleState(
+                windowUUID: state.windowUUID,
+                exampleProperty: state.exampleProperty
+        )
+   }
 }
 ```
 
