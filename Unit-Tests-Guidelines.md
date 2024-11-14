@@ -144,3 +144,57 @@ class MyTest: XCTestCase, StoreTestUtility {
 
 ### Avoid:
 Not using the protocol and not having the compile errors where we require the store to be reset. By not resetting the store, there may be side effects for other tests that rely on the store and other middlewares. Our tests should be isolated and therefore, cleanup the state of the store to be what it was originally.
+
+### Mocking the Store
+When testing interactions with the store, you often don't need the actual store. If you just want to confirm that your code is calling the store as expected you can use `MockStoreForMiddleware`.
+
+`MockStoreForMiddleware` allows you to test that your middleware is dispatching the actions you expect when you expect them.
+```
+class MockStoreForMiddleware<State: StateType>: DefaultDispatchStore {
+    var dispatchCalled: (numberOfTimes: Int, withActions: [Redux.Action]) = (0, [])
+    var dispatchCalledCompletion: (()-> Void)?
+    ...
+    func dispatch(_ action: Redux.Action) {
+        var dispatchActions = dispatchCalled.withActions
+        dispatchActions.append(action)
+
+         = (dispatchCalled.numberOfTimes + 1, dispatchActions)
+        dispatchCalledCompletion()
+    }
+}
+```
+**dispatchCalled** is used to validate the number of times dispatch was called and the actions it was called with.
+
+**dispatchCalledCompletion** is a hook in to the completion of the dispatch call. This allows you to validate asynchronous middleware code correctly dispatches actions in the store.
+
+In `StoreTestUtility` you can use `setupTestingStore(with mockStore: any DefaultDispatchStore<AppState>)` to set up a mock store. You will still want to reset the testing store in the teardown by calling `resetTestingStore`
+
+Example test using `MockStoreForMiddleware`:
+```
+    func exampleTest() {
+        let subject = ExampleMiddleware()
+        let action = ExampleAction(windowUUID: .XCTestDefaultUUID, actionType: ExampleActionType.typeUnderTest)
+        let expectation = XCTestExpectation(description: "Example action typeUnderTest dispatched")
+
+        mockStore.dispatchCalledCompletion = {
+            expectation.fulfill()
+        }
+
+        subject.functionUnderTest()
+
+        wait(for: [expectation])
+
+        guard let actionCalled = mockStore.dispatchCalled.withActions.first as? ExampleAction,
+              case ExampleActionType.typeUnderTest = actionCalled.actionType else {
+            XCTFail("Unexpected action type dispatched, \(String(describing: mockStore.dispatchCalled.withActions.first))")
+            return
+        }
+
+        XCTAssertEqual(mockStore.dispatchCalled.numberOfTimes, 1)
+        XCTAssertEqual(actionCalled.typeUnderTest.count, 3)
+    }
+```
+
+#### What else?
+* It doesn't end with testing dispatch! You can validate any store functionality you want! ✨
+* You can expand the existing mock if needed or add a new mock to fit your needs, just follow a similar pattern.
