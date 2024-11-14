@@ -158,7 +158,7 @@ class MockStoreForMiddleware<State: StateType>: DefaultDispatchStore {
         var dispatchActions = dispatchCalled.withActions
         dispatchActions.append(action)
 
-         = (dispatchCalled.numberOfTimes + 1, dispatchActions)
+        dispatchCalled = (dispatchCalled.numberOfTimes + 1, dispatchActions)
         dispatchCalledCompletion()
     }
 }
