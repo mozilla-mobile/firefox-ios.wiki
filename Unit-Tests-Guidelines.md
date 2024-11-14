@@ -167,7 +167,7 @@ class MockStoreForMiddleware<State: StateType>: DefaultDispatchStore {
 
 **dispatchCalledCompletion** is a hook in to the completion of the dispatch call. This allows you to validate asynchronous middleware code correctly dispatches actions in the store.
 
-In `StoreTestUtility` you can use `setupTestingStore(with mockStore: any DefaultDispatchStore<AppState>)` to set up a mock store. You will still want to reset the testing store in the teardown by calling `resetTestingStore`
+In `StoreTestUtilityHelper` you can use `setupTestingStore(with mockStore: any DefaultDispatchStore<AppState>)` to set up a mock store. You will still want to reset the testing store in the teardown by calling `resetTestingStore`
 
 Example test using `MockStoreForMiddleware`:
 ```
