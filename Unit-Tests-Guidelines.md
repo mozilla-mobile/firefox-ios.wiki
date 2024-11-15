@@ -151,8 +151,8 @@ When testing interactions with the store, you often don't need the actual store.
 `MockStoreForMiddleware` allows you to test that your middleware is dispatching the actions you expect when you expect them.
 ```
 class MockStoreForMiddleware<State: StateType>: DefaultDispatchStore {
-    var dispatchCalled: (numberOfTimes: Int, withActions: [Redux.Action]) = (0, [])
-    var dispatchCalledCompletion: (()-> Void)?
+    var dispatchedActions: [Redux.Action] = []
+    var dispatchCalled: (()-> Void)?
     ...
     func dispatch(_ action: Redux.Action) {
         var dispatchActions = dispatchCalled.withActions
@@ -163,9 +163,9 @@ class MockStoreForMiddleware<State: StateType>: DefaultDispatchStore {
     }
 }
 ```
-**dispatchCalled** is used to validate the number of times dispatch was called and the actions it was called with.
+**dispatchedActions** records all actions dispatched to the mock store. Check this property to ensure that your middleware correctly dispatches the right action(s), and the right count of actions, in response to a given action.
 
-**dispatchCalledCompletion** is a hook in to the completion of the dispatch call. This allows you to validate asynchronous middleware code correctly dispatches actions in the store.
+**dispatchCalled** is called every time an action is dispatched to the mock store. Used to confirm that a dispatched action completed. This is useful when the middleware is making an asynchronous call and we want to wait for an expectation to be fulfilled.
 
 In `StoreTestUtilityHelper` you can use `setupTestingStore(with mockStore: any DefaultDispatchStore<AppState>)` to set up a mock store. You will still want to reset the testing store in the teardown by calling `resetTestingStore`
 
@@ -184,13 +184,11 @@ Example test using `MockStoreForMiddleware`:
 
         wait(for: [expectation])
 
-        guard let actionCalled = mockStore.dispatchCalled.withActions.first as? ExampleAction,
-              case ExampleActionType.typeUnderTest = actionCalled.actionType else {
-            XCTFail("Unexpected action type dispatched, \(String(describing: mockStore.dispatchCalled.withActions.first))")
-            return
-        }
+        let actionCalled = try XCTUnwrap(mockStore.dispatchedActions.first as? ExampleAction)
+        let actionType = try XCTUnwrap(actionCalled.actionType as? ExampleActionType)
 
-        XCTAssertEqual(mockStore.dispatchCalled.numberOfTimes, 1)
+        XCTAssertEqual(mockStore.dispatchedActions.count, 1)
+        XCTAssertEqual(actionType, ExampleAction.ExampleAction) 
         XCTAssertEqual(actionCalled.typeUnderTest.count, 3)
     }
 ```
