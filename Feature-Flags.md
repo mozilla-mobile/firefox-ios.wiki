@@ -96,8 +96,8 @@ Say you wanted a flag that had more than two options. In our example, there is a
 1. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagID` enum.
 2. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagWithCustomOptionsID` enum.
 3. Add this new case to the `NimbusFlaggableFeature` struct.
-  a. If the user will have a setting to interact with for the feature, you should add this such that it returns a `PrefsKeys.FeatureFlags` key, which you will have to also add.
-  b. If the user doesn't have a setting for the feature, you should add it to the `return nil` part of the switch statement.
+  * If the user will have a setting to interact with for the feature, you should add this such that it returns a `PrefsKeys.FeatureFlags` key, which you will have to also add.
+  * If the user doesn't have a setting for the feature, you should add it to the `return nil` part of the switch statement.
 4. In the `FlaggableFeatureOptions` file, create an enum for your feature flag, inheriting from String and `FlaggableFeatureOptions`.
 ```swift
 enum BibimbapMenuVersion: String, FlaggableFeatureOptions {
