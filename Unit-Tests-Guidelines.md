@@ -66,7 +66,7 @@ let unwrappedValue = optionalValue!
 XCTAssertEqual(unwrappedValue, "expected value")
 ```
 
-### 3. Forced Unwrapping
+## 3. Forced Unwrapping
 Swift’s forced unwrapping (!) can lead to runtime crashes which can disturb our workflow when running test suites.
 
 ### Do:
