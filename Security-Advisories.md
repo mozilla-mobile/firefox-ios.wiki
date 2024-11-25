@@ -57,6 +57,7 @@ Running security advisories script requires a python script. This is done easily
 - Be sure to pull the latest changes from remote
 - Create virtual environment for this repository as it was done for secadv project
 - Install project requirements with `pip install -r requirements.txt`
+- Install local dependencies with `pip install ./`
 
 ### Create the YML file
 - Find the latest .yml file present in the announcement folder `ls announce/YEAR`
@@ -71,15 +72,16 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 ### Double check the file
 - `less ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`
 - Update the date in the file (labeled with 'FIXME'), or else check_advisories.py will fail. This date needs to be the date of the release.  If you don't have the date you can put a placeholder until you have it. When you have the final date you can commit it.
+- Update the MFSA number in the comment at the top of the file to match the number in the file name
 - Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
-- `cd ../foundation-security-advisories-private`
+- `cd ../foundation-security-advisories-private/foundation_security_advisories`
 - `./check_advisories.py --all`
     - Be sure to avoid special characters in the advisory markup text. The above script should check for any inaccuracies and warn you if the advisory text contains invalid characters.
 
 ### Add and commit the file
 - Create a new branch for your changes (e.g. `<your_initials>/firefox-130`)
 - Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS v130`)
-- Create a PR with the new file, tagging @tritter and/or @dveditz for review
+- Create a PR with the new file, tagging @tritter and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
     - Be sure to target the `advXXX` branch for the given release version (for example, `adv130` for v130).
 
 # Publication
