@@ -4,7 +4,8 @@ We're using Redux to solve race conditions in our project. View controllers are 
 ## Architecture
 The base of Redux architecture is that information always only flows in one direction. We don’t have communication between individual view controllers or individual delegator callback blocks. Information flow is structured and set in one very specific way. It is important that actions are dispatched on a single thread and that new states are processed sequentially. There should be only one global thread-safe instance of a store.
 
-![Redux](https://github.com/mozilla-mobile/firefox-ios/assets/18538058/bbe52f26-787a-4146-8929-58dc653a4896)
+![Redux](https://github.com/user-attachments/assets/8eda3882-fd68-4864-9bf4-07dafebcdab5)
+
 
 ## Components
 
