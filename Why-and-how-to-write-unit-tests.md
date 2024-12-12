@@ -66,7 +66,7 @@ Keep test code simple by avoiding conditional branches. Choose assertions that e
 Choose appropriate assertions to check if the test is passing or failing. Examples include `XCTAssertFalse`, `XCTAssertTrue`, `XCTAssertNil`, `XCTAssertNotNil`, `XCTAssertEqual`, etc.
 
 #### 9. Lifecycle Management
-Understand XCTest's test lifecycle. Utilize `setUp` and `tearDown` methods to create and nullify any stored properties in XCTestCase subclasses. More in the [next section](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#lifecycle) about lifecycle.
+Understand XCTest's test lifecycle. Utilize `setUp` and `tearDown` methods to create and nullify necessary stored properties in XCTestCase subclasses. More in the [next section](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests#lifecycle) about lifecycle.
 
 #### 10. Quick, Consistent, Unambiguous Feedback:
 Ensure that each unit test provides quick, consistent, and unambiguous feedback. Quick feedback enables running thousands of tests, consistent results given the same code, and clear 
@@ -75,22 +75,38 @@ Ensure that each unit test provides quick, consistent, and unambiguous feedback.
 Stay updated on unit testing best practices. Embrace a mindset of continuous improvement, adapting your testing strategies as needed.
 
 ### Lifecycle
+There's more to tests than assertions. When does `XCTest` create and run the tests? To avoid flaky tests, we aim to run each test in a virtual clean room. This ensures minimal leftovers from previous tests or manual runs.
 
-There's more to tests than assertions. When does `XCTest` create and run the tests? To avoid flaky tests, we want to run each test in a virtual _clean room_. There should be no leftovers from previous tests or from manual runs.
-
-Each test method runs in a separate instance of it's `XCTestCase` subclass. These instances live inside a collection of all tests, which the test runner is iterating over. So all tests cases exists before test execution and are never deallocated until the test runner terminates. This means it's important to use `setUp` and `tearDown` methods to respectively create and nullify any stored properties in our `XCTestCase` subclasses. The preferred method is to use unwrapped optional:
+Each test method runs in a separate instance of its `XCTestCase` subclass. These instances exist within a collection of all tests, which the test runner iterates over. All test cases are instantiated before test execution and remain in memory until the test runner terminates. Therefore, it's important to use the `setUp` and `tearDown` methods to initialize and clean up properties in our `XCTestCase` subclasses. This is particularly important for instances with global access, such as singletons or static variables. The preferred approach is to use unwrapped optionals:
 
 ```
-    private var subject: SubjectClass!
+    private var badSingleton: SingletonClass!
 
     override func setUp() {
         super.setUp()
-        subject = SubjectClass()
+        badSingleton = SingletonClass()
     }
 
     override func tearDown() {
-        subject = nil
+        badSingleton = nil
         super.tearDown()
+    }
+```
+
+It was agreed that using `setUp` and `tearDown` to nullify properties can be avoided for lightweight mock objects. However, be mindful of this approach for properties that aren't lightweight or, as exemplified above, for any properties with a global impact.
+
+For creating our subject, the current preferred method is to declare a `createSubject` method. This approach helps in tracking down unwanted memory leaks with `trackForMemoryLeaks`.
+
+```
+    func testExampleSubject() {
+        let subject = createSubject(someProperty: true)
+        // Do test on the subject
+    } 
+
+    func createSubject(someProperty: Bool) -> ExampleSubject {
+        let subject = ExampleSubject(someProperty: someProperty)
+        trackForMemoryLeaks(subject)
+        return subject
     }
 ```
 
