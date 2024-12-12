@@ -120,7 +120,33 @@ func testViewModel_WithRealService() {
 }
 ```
 
-## 5. Testing with the Store
+## 5. Testing with DispatchQueue
+Flaky unit tests can often result from asynchronous code. When testing asynchronous code, `XCTestExpectation` might take longer to be fulfilled than anticipated on the CI pipeline, leading to test failures. One way to make tests more reliable is by converting them to synchronous tests using a `DispatchQueueInterface`. This approach is mostly used in the case of calls to `DispatchQueue`, such as `DispatchQueue.main.async`, but it can also accommodate custom queues. Below are the steps to implement this method:
+
+#### Step 1: Modify Production Code
+In your production code, replace the concrete `DispatchQueue` type with a `DispatchQueueInterface`. Use dependency injection to pass in the appropriate queue. For example, you can define the queue as a parameter with a default value, like `DispatchQueue.main`, ensuring that the production code functionality remains unchanged.
+```
+Class Example {
+    public func exampleFunction(queue: DispatchQueueInterface = DispatchQueue.main) {
+        queue.async {
+            // Do async work on the main queue
+        }
+    } 
+}  
+```
+
+#### Step 2: Mock the Dispatch Queue in Tests
+In your tests, pass a `MockDispatchQueue` to replace the default `DispatchQueue.main`. Since `MockDispatchQueue` does not execute asynchronous code, the test will run quickly and reliably.
+```
+    let mockQueue = MockDispatchQueue()
+    func testExample() {
+        let subject = Example()
+        subject.exampleFunction(queue: mockQueue)
+        // Assert test results
+    }
+```
+
+## 6. Testing with the Store
 When testing components that interact with the Redux global store, tests should ensure that the setup and teardown of the store are correctly handled.
 
 ### Do:
