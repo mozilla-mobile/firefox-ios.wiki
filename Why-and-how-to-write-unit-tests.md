@@ -77,7 +77,7 @@ Stay updated on unit testing best practices. Embrace a mindset of continuous imp
 ### Lifecycle
 There's more to tests than assertions. When does `XCTest` create and run the tests? To avoid flaky tests, we aim to run each test in a virtual clean room. This ensures minimal leftovers from previous tests or manual runs.
 
-Each test method runs in a separate instance of its `XCTestCase` subclass. These instances exist within a collection of all tests, which the test runner iterates over. All test cases are instantiated before test execution and remain in memory until the test runner terminates. Therefore, it's important to use the `setUp` and `tearDown` methods to initialize and clean up properties in our `XCTestCase` subclasses. This is particularly important for instances with global access, such as singletons or static variables. The preferred approach is to use unwrapped optionals:
+Each test method runs in a separate instance of its `XCTestCase` subclass. These instances exist within a collection of all tests, which the test runner iterates over. All test cases are instantiated before test execution and remain in memory until the test runner terminates. Therefore, it's important to use the `setUp` and `tearDown` methods to initialize and clean up properties in our `XCTestCase` subclasses. This is particularly important for instances with global access, especially for singletons or globally scoped properties (like static variables). The `tearDown` will nullify properties to help break retain cycles and release memory explicitly for reference types. For such cases, the preferred approach is to use unwrapped optionals:
 
 ```
     private var badSingleton: SingletonClass!
@@ -95,7 +95,7 @@ Each test method runs in a separate instance of its `XCTestCase` subclass. These
 
 It was agreed that using `setUp` and `tearDown` to nullify properties can be avoided for lightweight mock objects. However, be mindful of this approach for properties that aren't lightweight or, as exemplified above, for any properties with a global impact.
 
-For creating our subject, the current preferred method is to declare a `createSubject` method. This approach helps in tracking down unwanted memory leaks with `trackForMemoryLeaks`.
+For creating our subject, the current preferred method is to declare a `createSubject` method. This approach helps in tracking down unwanted memory leaks with `trackForMemoryLeaks`. If your subject under test is a `Struct`, this won't be as useful as this `trackForMemoryLeaks` can only be used with instances that are passed by reference. 
 
 ```
     func testExampleSubject() {
@@ -107,6 +107,13 @@ For creating our subject, the current preferred method is to declare a `createSu
         let subject = ExampleSubject(someProperty: someProperty)
         trackForMemoryLeaks(subject)
         return subject
+    }
+
+    /// This is defined as an extension under XCTestCaseExtensions.swift
+    func trackForMemoryLeaks(_ instance: AnyObject, file: StaticString = #file, line: UInt = #line) {
+        addTeardownBlock { [weak instance] in
+            XCTAssertNil(instance, "Instance should have been deallocated, Potential memory leak.", file: file, line: line)
+        }
     }
 ```
 
