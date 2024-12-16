@@ -153,3 +153,69 @@ In order to test your feature flag using the app, we now have a `Feature Flags` 
 4. Run the app and navigate to the feature flag debug setting. Confirm that you can now see your new feature flag toggle setting and it works appropriately.
 
 Proposal PR: https://github.com/mozilla-mobile/firefox-ios/pulls?q=is%3Apr+debug+menu+is%3Aclosed+
+
+## Unit Testing with Feature Flags
+
+We should test that our business logic around feature flags is correct (as we should expect different outcomes when a flag is enabled than when it is disabled).
+
+First of all, you should call the following in your `setUp()` method whenever your code will be calling feature flags:
+```swift
+override func setUp() {
+   super.setUp()
+   ...
+   LegacyFeatureFlagsManager.shared.initializeDeveloperFeatures(with: MockProfile())
+}
+```
+
+### Setup Nimbus Defaults for Unit Testing
+
+We can initialize our feature with a default configuration prior to executing our test. This overrides the default Nimbus settings and is similar to editing a local YAML file to "enable" a certain feature for your local dev environment.
+
+As an example, let's look at the Sent from Firefox experiment. The default configuration can be found in `sentFromFirefoxFeature.yaml`. This experiment is disabled by default, but we want to test our code for when it is enabled. There are only two values we are concerned with: `enabled`, which tells us whether the user is enrolled in the experiment, and `isTreatmentA`, which is used for A/B testing two different text strings shown to users.
+
+We can create a helper method in our unit tests to initialize Nimbus with our desired configuration for a given feature, for example:
+
+```swift
+private func setupNimbusSentFromFirefoxTesting(isEnabled: Bool, isTreatmentA: Bool) {
+        FxNimbus.shared.features.sentFromFirefoxFeature.with { _, _ in
+            return SentFromFirefoxFeature(
+                enabled: isEnabled,
+                isTreatmentA: isTreatmentA
+            )
+        }
+    }
+```
+
+We can then call this in our unit tests like so, which allows us to test how our code handles each type of configuration:
+```swift
+setupNimbusSentFromFirefoxTesting(isEnabled: <value>, isTreatmentA: <value>)
+```
+
+Another example of this can be found at the end of [NimbusOnboardingFeatureLayerTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/3ebb79d3059f6faa3042262b34927544d4cd4382/firefox-ios/firefox-ios-tests/Tests/ClientTests/OnboardingTests/NimbusOnboardingFeatureLayerTests.swift#L490). The `setupNimbusForStringTesting()` method has a slightly more complicated setup using a dictionary.
+
+### Testing .buildOnly, .buildAndUser, and .userOnly
+
+Recall that `buildOnly` refers to the value in Nimbus and `userOnly` refers to the value of the user's preference (for example, a toggle in Settings). And finally, `buildAndUser` takes the logical AND of those two values.
+
+Users can toggle some features on / off in our settings. If a user toggles off a feature, we have to ensure that even if they're enrolled in an experiment, that feature is disabled.
+
+Once again we can look at the Sent from Firefox experiment as an example. The ShareManager should override sharing behaviour only for users enrolled in the Sent from Firefox experiment who have _not_ explicitly opted out using the toggle in the general settings.
+
+We want to test that users who have a `false` .userOnly setting do not get the Sent from Firefox experiment treatment even if `.buildOnly` is `true` (i.e. the value of `enabled` from Nimbus).
+
+For unit tests, we can simulate a user preference with the following:
+
+```swift
+UserDefaults.standard.set(<override bool>, forKey: PrefsKeys.NimbusUserEnabledFeatureTestsOverride)
+```
+By setting `PrefsKeys.NimbusUserEnabledFeatureTestsOverride` on UserDefault, we can ensure the override value (either `true` or `false`) is returned for every user preference check. The current implementation is very basic, so if different values need to be returned the implementation will need to be improved.
+
+The user preference override will persist across your unit tests until you reset your state. Thus, in your `tearDown()` method you should also clear this testing state:
+```swift
+ override func tearDown() {
+     UserDefaults.standard.removeObject(forKey: PrefsKeys.NimbusUserEnabledFeatureTestsOverride)
+     super.tearDown()
+}
+```
+
+By using `NimbusUserEnabledFeatureTestsOverride` in conjunction with setting a default nimbus testing state, you can thoroughly test features that should only be enabled when `.buildAndUser` is true (i.e. both the nimbus setting and the user setting return `true`).
