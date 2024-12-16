@@ -88,6 +88,8 @@ The documentation found here is best thought of as an informative mental map of 
 #### Unit tests
 - [Why and how to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests)
 - [Unit Test Guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Tests-Guidelines)
+- [Feature Flag Unit Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Flags#unit-testing-with-feature-flags)
+- [Mocking Redux Middlewares](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Tests-Guidelines#mocking-the-store)
 
 #### Other
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
