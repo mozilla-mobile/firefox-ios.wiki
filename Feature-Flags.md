@@ -193,6 +193,8 @@ setupNimbusSentFromFirefoxTesting(isEnabled: <value>, isTreatmentA: <value>)
 
 Another example of this can be found at the end of [NimbusOnboardingFeatureLayerTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/3ebb79d3059f6faa3042262b34927544d4cd4382/firefox-ios/firefox-ios-tests/Tests/ClientTests/OnboardingTests/NimbusOnboardingFeatureLayerTests.swift#L490). The `setupNimbusForStringTesting()` method has a slightly more complicated setup using a dictionary.
 
+You will also need to setup `LegacyFeatureFlagsManager` for testing by calling `LegacyFeatureFlagsManager.shared.initializeDeveloperFeatures(with: MockProfile())`. This allows the stubbed value of the feature flag to be returned instead of just returning false.
+
 ### Testing .buildOnly, .buildAndUser, and .userOnly
 
 Recall that `buildOnly` refers to the value in Nimbus and `userOnly` refers to the value of the user's preference (for example, a toggle in Settings). And finally, `buildAndUser` takes the logical AND of those two values.
