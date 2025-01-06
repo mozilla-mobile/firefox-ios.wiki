@@ -193,24 +193,27 @@ setupNimbusSentFromFirefoxTesting(isEnabled: <value>, isTreatmentA: <value>)
 
 Another example of this can be found at the end of [NimbusOnboardingFeatureLayerTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/3ebb79d3059f6faa3042262b34927544d4cd4382/firefox-ios/firefox-ios-tests/Tests/ClientTests/OnboardingTests/NimbusOnboardingFeatureLayerTests.swift#L490). The `setupNimbusForStringTesting()` method has a slightly more complicated setup using a dictionary.
 
-You will also need to setup `LegacyFeatureFlagsManager` for testing by calling `LegacyFeatureFlagsManager.shared.initializeDeveloperFeatures(with: MockProfile())`. This allows the stubbed value of the feature flag to be returned instead of just returning false.
+**Note**: Make sure you don't skip the `setup()` for testing with feature flags. Otherwise, your stubbed values here will never be returned.
 
 ### Testing .buildOnly, .buildAndUser, and .userOnly
 
-Recall that `buildOnly` refers to the value in Nimbus and `userOnly` refers to the value of the user's preference (for example, a toggle in Settings). And finally, `buildAndUser` takes the logical AND of those two values.
+Recall that:
+- `buildOnly` refers to the value in Nimbus (e.g. the user's enrollment in an experiment or feature)
+- `userOnly` refers to the value of the user's preference (e.g. the user has toggled the feature on / off in the general Settings; not all features can be toggled off)
+- `buildAndUser` takes the logical AND of those two values
 
-Users can toggle some features on / off in our settings. If a user toggles off a feature, we have to ensure that even if they're enrolled in an experiment, that feature is disabled.
+Regarding `userOnly`: Users can toggle some features on / off in our general settings. If a user toggles off a feature, we have to ensure that even if they're enrolled in a related experiment, that feature is disabled. We want to respect the user's decision. Some features cannot be disabled by the user.
 
-Once again we can look at the Sent from Firefox experiment as an example. The ShareManager should override sharing behaviour only for users enrolled in the Sent from Firefox experiment who have _not_ explicitly opted out using the toggle in the general settings.
+Once again we can look at the Sent from Firefox experiment as an example. The ShareManager should override sharing behaviour only for users enrolled in the Sent from Firefox experiment who have _not_ explicitly opted out using the toggle in the general settings. This particular toggle is set to `true` by default, so users have to explicitly opt out if they don't want to use the experiment treatment when they become enrolled via Nimbus. The experimentation value in question is the `enabled` value in the `sentFromFirefoxFeature.yaml` file.
 
-We want to test that users who have a `false` .userOnly setting do not get the Sent from Firefox experiment treatment even if `.buildOnly` is `true` (i.e. the value of `enabled` from Nimbus).
+For this example, we want to test that users who have `enabled` `.userOnly` set to `false` do not get the Sent from Firefox experiment treatment even if `enabled` `.buildOnly` is set to `true`. 
 
 For unit tests, we can simulate a user preference with the following:
 
 ```swift
 UserDefaults.standard.set(<override bool>, forKey: PrefsKeys.NimbusUserEnabledFeatureTestsOverride)
 ```
-By setting `PrefsKeys.NimbusUserEnabledFeatureTestsOverride` on UserDefault, we can ensure the override value (either `true` or `false`) is returned for every user preference check. The current implementation is very basic, so if different values need to be returned the implementation will need to be improved.
+By setting `PrefsKeys.NimbusUserEnabledFeatureTestsOverride` on UserDefaults, we can ensure the override value (either `true` or `false`) is returned for _every_ user preference check. The current implementation is very basic, so if different values need to be returned within a single test, this implementation will need to be extended.
 
 The user preference override will persist across your unit tests until you reset your state. Thus, in your `tearDown()` method you should also clear this testing state:
 ```swift
@@ -220,4 +223,4 @@ The user preference override will persist across your unit tests until you reset
 }
 ```
 
-By using `NimbusUserEnabledFeatureTestsOverride` in conjunction with setting a default nimbus testing state, you can thoroughly test features that should only be enabled when `.buildAndUser` is true (i.e. both the nimbus setting and the user setting return `true`).
+By using `NimbusUserEnabledFeatureTestsOverride` in conjunction with setting a default nimbus testing state, you can thoroughly test features that should only be enabled when `.buildAndUser` is true (i.e. both the nimbus setting and the user setting return `true`). You can also test that functionality is disabled when just `.userOnly` value changes, regardless of the nimbus defaults setup for testing.
