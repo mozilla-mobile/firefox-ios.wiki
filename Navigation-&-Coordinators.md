@@ -17,7 +17,7 @@ To ensure we don’t end up with massive coordinators and properly remove tight 
 - We do have exceptions for this in our code, but coordinators shouldn't hold references to the shown view controllers. Unless there's specific reasons to do so, please avoid keeping a reference to the view controller.
 
 # Architecture implemented 
-This section explains the architecture implemented for v114. There will be subsequent work coming to introduce the Coordinator pattern even more in our application. The documentation will be updated once the subsequent work is done and released.
+This section explains the architecture implemented for v114. There will be subsequent work coming to introduce the Coordinator pattern even more in our application.
 
 ## Overview
 The following coordinators are currently implemented. Each Scene holds its own `SceneCoordinator`.
@@ -30,7 +30,13 @@ At launch of the application, we now have a second [`LaunchScreen`](https://gith
 ![Screenshot 2023-04-25 at 4 15 18 PM](https://user-images.githubusercontent.com/11338480/234392659-88d2d417-bbe0-4403-a5ac-35647d37646f.png)
 
 ## BrowserCoordinator
+> `homepageViewController` refers to the `legacyHomepageViewController` here.
+
 The `BrowserCoordinator` is currently our central piece. More will be handled in other coordinators in the future, but for now this coordinator holds the `browserViewController` and `homepageViewController`, as well as managing almost all the deep links (more on that in the next section). The `BrowserCoordinator` is responsible for embedding the home page and web view inside a container, successfully removing this responsibility that was previously hold by the `browserViewController`. `BrowserViewController` isn't directly aware of what the container holds. 
 
+Note that `browserViewController` and `homepageViewController` are kept as strong reference under the `BrowserCoordinator` because:
+- The `BrowserCoordinator` needs to embed the webview inside the `BrowserViewController`. The `WebViewViewController` cannot be removed entirely from the view hierarchy since the web view cannot reload properly the webpage otherwise.
+- The `HomepageViewController` is kept as a reference since its data is not part of redux. Each time the `HomepageViewController` is created, the data is fetched again from network. To ensure the loading of the homepage is not expensive, its kept as a reference under the browser coordinator. 
+
 ## Deep links
-The SceneDelegate receives connecting options on its delegate method from different user actions. It can either be of URL format, user activity format or shortcut format. Those options gets parsed as one of our [`Route`](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Coordinators/Router/Route.swift) enum case, which is then passed down from SceneCoordinator to child coordinators to be handled so we navigate to the proper screen being asked by the user action.
+The SceneDelegate receives connecting options on its delegate method from different user actions. It can either be of URL format, user activity format or shortcut format. Those options gets parsed as one of our [`Route`](https://github.com/mozilla-mobile/firefox-ios/blob/main/Client/Coordinators/Router/Route.swift) enum case, which is then passed down from `SceneCoordinator` to child coordinators to be handled so we navigate to the proper screen being asked by the user action.
