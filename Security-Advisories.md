@@ -38,50 +38,50 @@ Running security advisories script requires a python script. This is done easily
 # Creating & Publishing Advisories
 
 ### Checking for Bugzilla tickets
-- Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
-- Navigate to the root of the secadv project
-- Activate your virtual environment with `source secadv-env/bin/activate`
-- Run the python script `./ios_advisories.py [version]` 
+1. Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
+2. Navigate to the root of the secadv project
+3. Activate your virtual environment with `source secadv-env/bin/activate`
+4. Run the python script `./ios_advisories.py [version]` 
     - Example for v99.0 `./ios_advisories.py 99`
     - Example for v99.1 `./ios_advisories.py 99.1`
 
 ### Resolving missing advisory.txt
-- Create this file following the [documentation](https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories)
-- Attach it to the bug
+1. Create this file following the [documentation](https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories)
+2. Attach it to the bug
 
 ### Resolving missing CVEs
 - If needed, ask in #release-coordination for a CVE (Common Vulnerabilities and Exposures) number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
 
 ### Generate Advisory
-- Navigate to the root of the foundation-security-advisories-private project
-- Be sure to pull the latest changes from remote
-- Create virtual environment for this repository as it was done for secadv project
-- Install project requirements with `pip install -r requirements.txt`
-- Install local dependencies with `pip install ./`
+1. Navigate to the root of the foundation-security-advisories-private project
+2. Be sure to pull the latest changes from remote
+3. Create virtual environment for this repository as it was done for secadv project
+4. Install project requirements with `pip install -r requirements.txt`
+5. Install local dependencies with `pip install ./`
 
 ### Create the YML file
-- Find the latest .yml file present in the announcement folder `ls announce/YEAR`
+1. Find the latest .yml file present in the announcement folder `ls announce/YEAR`
     - **Important note**: this process for identifying which MFSA file number to use is currently in flux. Right now we have other teams which will create branches (though not necessarily PRs) which "reserve" MFSA file numbers. Those files will not always be reflected immediately in the private repo's latest `master` branch.
     - The current advice from Tom for dealing with this potential conflict is:
         - _"If it's less than a week before release reach out to me or whoever is on advisory duty to figure out what number to use so you don't step on each other.  The day before release there will probably be a branch adv-NNN in the private repo with that release's advisories."_
-- Navigate to the root of the secadv project and activate the virtual environment
-- Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`. This will output the python results inside the yml file.
+2. Navigate to the root of the secadv project and activate the virtual environment
+3. Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`. This will output the python results inside the yml file.
 
 Hopefully there are no errors. If it has errors and you need help, contact the [sec-team].
 
 ### Double check the file
-- `less ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`
-- Update the date in the file (labeled with 'FIXME'), or else check_advisories.py will fail. This date needs to be the date of the release.  If you don't have the date you can put a placeholder until you have it. When you have the final date you can commit it.
-- Update the MFSA number in the comment at the top of the file to match the number in the file name
-- Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
-- `cd ../foundation-security-advisories-private/foundation_security_advisories`
-- `./check_advisories.py --all`
+1. `less ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`
+2. Update the date in the file (labeled with 'FIXME'), or else check_advisories.py will fail. This date needs to be the date of the release.  If you don't have the date you can put a placeholder until you have it. When you have the final date you can commit it.
+3. Update the MFSA number in the comment at the top of the file to match the number in the file name
+4. Confirm it makes sense and adheres to the norms (https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Review_it_yourself)
+5. `cd ../foundation-security-advisories-private/foundation_security_advisories`
+6. `./check_advisories.py --all`
     - Be sure to avoid special characters in the advisory markup text. The above script should check for any inaccuracies and warn you if the advisory text contains invalid characters.
 
 ### Add and commit the file
-- Create a new branch for your changes (e.g. `<your_initials>/firefox-130`)
-- Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS v130`)
-- Create a PR with the new file, tagging @tritter and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
+1. Create a new branch for your changes (e.g. `<your_initials>/firefox-130`)
+2. Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS v130`)
+3. Create a PR with the new file, tagging @tritter and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
     - Be sure to target the `advXXX` branch for the given release version (for example, `adv130` for v130).
 
 # Publication
