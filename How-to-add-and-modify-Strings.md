@@ -31,7 +31,12 @@ public static let TurnOnNotificationsTitle = MZLocalizedString(
 
 Modifying a string means we normally need to modify at least two parts of the `MZLocalizedString`, the `key` and the `value`. If you are changing a string such that its meaning has changed, you must update the key. If your changes are relevant only for English — for example, to correct a typographical error or to make capitalization consistent — then there is generally no need to update the `key`. There is a gray area between needing a new `key` or not. In some cases, it will be necessary to look at all the existing translations to determine if a new `key` would be beneficial. You should always reach out to the l10n team in case of doubt. Furthermore, the comment could also need to be adjusted, so please make ensure the comment still make sense following the string update.
 
-Updating the key usually involves adding a `.vX` to the end of the key, where "X" is the version of the string (v2 for 2nd version, v3 for the 3rd version, etc)
+Some notes about updating the key:
+- If the original string value needs to be retained (because it accessible to users), we should move it to the `OldStrings` struct
+- If the original string does not need to be retained (because it wasn't exported by l10n or never made available to users), it can simply be replaced.
+- We typically update keys in one of two ways: 
+  - Increment the application version number (eg `v135`) in the key to application version the new string will go into (only if this occurs between different versions). Or
+  - Add a `.vX` version to the end of the string, denoting which version of the string this is (eg `.v2`)
 
 ### Example
 If I was modifying a string with key `Bookmarks.EmptyState.Root.ButtonTitle.v135`, and it has already been exported to l10n repo, I will need to update the key so that translators will see it as a new string to be translated. The new key would look like this:
