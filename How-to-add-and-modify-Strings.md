@@ -29,7 +29,16 @@ public static let TurnOnNotificationsTitle = MZLocalizedString(
 # How to modify a string
 > The following applies only to strings you modify that were already exported to the l10n repository AND to strings that needs new `keys`. If they weren't exported you can modify the `value` only (please check with the l10n team to confirm it wasn't exported). Please see below explanation about the `key` to see if this applies to you.
 
-Modifying a string means we normally need to modify at least two parts of the `MZLocalizedString`, the `key` and the `value`. If you are changing a string such that its meaning has changed, you must update the key. If your changes are relevant only for English — for example, to correct a typographical error or to make capitalization consistent — then there is generally no need to update the `key`. There is a gray area between needing a new `key` or not. In some cases, it will be necessary to look at all the existing translations to determine if a new `key` would be beneficial. You should always reach out to the l10n team in case of doubt. Furthermore, the comment could also need to be adjusted, so please make ensure the comment still make sense following the string update. 
+Modifying a string means we normally need to modify at least two parts of the `MZLocalizedString`, the `key` and the `value`. If you are changing a string such that its meaning has changed, you must update the key. If your changes are relevant only for English — for example, to correct a typographical error or to make capitalization consistent — then there is generally no need to update the `key`. There is a gray area between needing a new `key` or not. In some cases, it will be necessary to look at all the existing translations to determine if a new `key` would be beneficial. You should always reach out to the l10n team in case of doubt. Furthermore, the comment could also need to be adjusted, so please make ensure the comment still make sense following the string update.
+
+Updating the key usually involves adding a `.vX` to the end of the key, where "X" is the version of the string (v2 for 2nd version, v3 for the 3rd version, etc)
+
+### Example
+If I was modifying a string with key `Bookmarks.EmptyState.Root.ButtonTitle.v135`, and it has already been exported to l10n repo, I will need to update the key so that translators will see it as a new string to be translated. The new key would look like this:
+
+`Bookmarks.EmptyState.Root.ButtonTitle.v135.v2`
+
+Typically, you will only need to do this when changing the value of a string, but in rarer scenarios, for comments as well if the comment change may impact how the string is translated.
 
 ## Steps
 > When modifying a string with a new `key`, we need to make sure to keep the old version of that string alive until the version it was last used in is released on the App Store. If you don't change the `key`, then you don't need to create a new string in the `struct`. For changing the `key` follow these steps.
