@@ -37,6 +37,11 @@ final class ExampleTelemetryTests: XCTestCase {
         gleanWrapper = MockGleanWrapper()
     }
 
+    override func tearDown() {
+        gleanWrapper = nil
+        super.tearDown()
+    }
+
     func testExample_withExtraIsTrue_sendsCorrectEvent() throws {
         let subject = createSubject()
 
