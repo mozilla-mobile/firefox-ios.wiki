@@ -9,7 +9,7 @@ Previously, we were unit testing our telemetry using Glean directly. However, we
 * The `MockGleanWrapper` is a struct that also conforms to the `GleanWrapper` protocol, but does not depend on Glean and is used for unit testing.
 
 ## Setup Telemetry for Unit Testing
-For our new telemetry, we are creating specific structs related to a feature or project. We want to used dependency injection so that we can test this struct using a mock. In production, we initialize our `gleanWrapper` using the `DefaultGleanWrapper()`, which abstracts Glean. Then we call the appropriate methods in `gleanWrapper` specified by the product requirements. See below as an example of what a telemetry struct should look like.
+For our new telemetry, we are creating specific structs related to a feature or project. We want to use dependency injection so that we can test this struct using a mock. In production, we initialize our `gleanWrapper` using the `DefaultGleanWrapper()`, which abstracts Glean. Then we call the appropriate methods in `gleanWrapper` specified by the product requirements. See below as an example of what a telemetry struct should look like.
 
 ```swift
 struct ExampleTelemetry {
