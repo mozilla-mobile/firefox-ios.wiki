@@ -3,7 +3,7 @@
 We should unit test our telemetry using a mock instead of relying on the Glean dependency directly.
 
 ## Background Context
-Previously, when we were unit testing our telemetry using Glean directly. However, we want to stop depending on Glean for our unit tests since relying on Glean caused flaky and unreliable tests that would crash. We created a `GleanWrapper` protocol that allows us to mock the dependency of Glean in unit tests. 
+Previously, we were unit testing our telemetry using Glean directly. However, we want to stop depending on Glean for our unit tests since relying on Glean caused flaky and unreliable tests that would crash. We created a `GleanWrapper` protocol that allows us to mock the dependency of Glean in unit tests. 
 
 The `DefaultGleanWrapper` is a concrete wrapper that abstracts Glean from our application and conforms to the `GleanWrapper` protocol. It is used in production. The `MockGleanWrapper` is a struct that also conforms to the `GleanWrapper` protocol, but does not depend on Glean and is used for unit testing.
 
