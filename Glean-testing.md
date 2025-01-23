@@ -1,3 +1,5 @@
+This page is broken into two parts, both related to testing Glean telemetry. The first part goes over testing telemetry calls manually and verifying that telemetry is sent properly through a dashboard. The second part goes over unit testing telemetry.
+
 # Verifying Glean Ping Data in the Debug Dashboard
 In order to verify what data is being sent through Glean, you can use the glean debug dashboard here: https://glean-debug-view-dev-237806.firebaseapp.com/
 
