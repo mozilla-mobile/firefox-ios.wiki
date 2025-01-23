@@ -84,7 +84,6 @@ The documentation found here is best thought of as an informative mental map of 
 ### Telemetry
 - [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
 - [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
-- [Unit Testing with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Testing-Glean-Telemetry)
 
 ### Testing
 #### Unit tests
@@ -92,6 +91,7 @@ The documentation found here is best thought of as an informative mental map of 
 - [Unit Test Guidelines](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Tests-Guidelines)
 - [Feature Flag Unit Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Flags#unit-testing-with-feature-flags)
 - [Mocking Redux Middlewares](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Tests-Guidelines#mocking-the-store)
+- [Telemetry Unit Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing#unit-testing-glean-telemetry)
 
 #### Other
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
