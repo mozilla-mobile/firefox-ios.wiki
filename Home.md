@@ -84,6 +84,7 @@ The documentation found here is best thought of as an informative mental map of 
 ### Telemetry
 - [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
 - [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
+- [Unit Testing with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Testing-Glean-Telemetry)
 
 ### Testing
 #### Unit tests
