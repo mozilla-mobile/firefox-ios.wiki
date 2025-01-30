@@ -53,7 +53,7 @@ The Jenkins job is set up in a Mac Stadium instance.
 
 
 # Notifying Test Results
-There is a slack notification on #firefox-ios-alerts with all the information related to each test run. In that notification there is a link to the Jenkins job in Mac Stadium and also a public link to the html report with all the logs.
+There is a slack notification on #mobile-ios-alerts with all the information related to each test run. In that notification there is a link to the Jenkins job in Mac Stadium and also a public link to the html report with all the logs.
 
 <img width="656" alt="Captura de pantalla 2021-12-21 a las 10 55 32" src="https://user-images.githubusercontent.com/1897507/146910092-7342f65f-d6ba-40e0-b593-6d1ffef40af9.png">
 
