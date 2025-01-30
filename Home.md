@@ -31,6 +31,7 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 - [Bitrise overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
 - [Retry Bitrise Pipeline](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
 - [Release & Nightly CI workflows](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-&-Nightly-CI-Workflows)
+- [Health Monitoring](https://github.com/mozilla-mobile/firefox-ios/wiki/Health-Monitoring)
 
 ## Engineering Topics
 
