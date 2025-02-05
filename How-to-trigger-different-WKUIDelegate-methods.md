@@ -2,6 +2,8 @@
 In Firefox iOS, we have different `WKUIDelegate` methods implemented. Sometimes, making modifications under those code path can be tricky since we don't necessarily always have the website to test each use case. Here's how to trigger each `WKUIDelegate` delegate method we have in our app.
 
 ## createWebViewWith
+`createWebViewWith` is triggered either from a [`window.open()`](https://developer.mozilla.org/en-US/docs/Web/API/Window/open) JavaScript call or clicking a link that contains `target="_blank"` as seen on [mdn](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a).
+> _blank: Usually a new tab, but users can configure browsers to open a new window instead.
 1. Open [W3 school website](https://www.w3schools.com/html/tryit.asp?filename=tryhtml_default_default) to try html code
 2. Copy and paste the following code and then press run.
 3. Click on "Open in New Window", then this will trigger a new window to open.
