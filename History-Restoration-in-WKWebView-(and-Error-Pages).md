@@ -1,4 +1,4 @@
-> ⚠️ This documentation is outdated. Some part is still true, but a lot has changed in this area so be aware. This documentation will need to be revisited.
+> ⚠️ This documentation is outdated. A lot has changed in this area so be aware. Session restore is not handled through an html file anymore (it's handled through the webview [interactionState](https://developer.apple.com/documentation/webkit/wkwebview/interactionstate), and error page handling is currently being worked on (early 2025) to be migrated to use native error pages. This documentation will need to be revisited.
 
 WKWebView has no native API to restore history in the web view.
 
