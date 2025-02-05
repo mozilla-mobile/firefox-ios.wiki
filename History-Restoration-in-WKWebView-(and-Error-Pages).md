@@ -1,3 +1,5 @@
+> ⚠️ This documentation is outdated. Some part is still true, but a lot has changed in this area so be aware. This documentation will need to be revisited.
+
 WKWebView has no native API to restore history in the web view.
 
 History is restored by using injected JS, the `sessionrestore.html` file in the bundle. 
