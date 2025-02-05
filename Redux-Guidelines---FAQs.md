@@ -71,6 +71,7 @@ See Reference PR: [Remove unnecessary actions dispatches in middleware](https://
 **Naming Convention**
 * When creating action types, lean towards using user and API action names over state changed action names. We want our actions to read clearly on what action was taken and not the consequence of the action. The view should not know the consequences.
 * Rule of thumb: Actions should be named after the event that triggered them and not the desired outcome.
+* There are some cases in which we want to take the model and add some logic so that it's presentable for the view. Although this is essentially a view model, we prefer to name these classes by appending `Configuration` instead. See `TopSiteConfiguration` as an example.
 
 **DO:**
 ```swift
@@ -89,7 +90,7 @@ enum ExampleActionType: ActionType {
 **View models should not exist**
 * Redux and MVVM are two different systems that don’t really work together.
 * Business logic should be handled by the middleware. Presentation logic should be handled by the reducer by returning the proper state.
-* There are some cases in which we want to take the model and add some logic so that it's presentable for the view. Although this is essentially a view model, we prefer to name these classes as states instead. 
+* There are some cases in which we want to take the model and add some logic so that it's presentable for the view. Although this is essentially a view model, we prefer to name these classes by appending `Configuration` instead. 
 
 **Switch Statements**
 * The reducer and the middleware always switch over action types.
