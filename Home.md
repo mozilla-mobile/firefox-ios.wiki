@@ -101,7 +101,10 @@ The documentation found here is best thought of as an informative mental map of 
 ### Theming
 - [Theming](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
 
-#### UI tests
+### Webviews
+- [How to trigger WKUIDelegate methods](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-trigger-different-WKUIDelegate-methods)
+
+### UI tests
 - [Writing your first XCUI test](https://github.com/mozilla-mobile/firefox-ios/wiki/Writing-a-first-XCUI-test-from-the-scratch)
 - [Screenshot Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Screenshot-Tests)
 - [FxScreenGraph and XCUITest](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest)
