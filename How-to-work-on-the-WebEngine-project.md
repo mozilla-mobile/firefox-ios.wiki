@@ -5,7 +5,7 @@ The `WebEngine` project is a package that will encompass all the web view relate
 ## Architecture
 > Note that this architecture is [based on GeckoView](https://firefox-source-docs.mozilla.org/mobile/android/geckoview/contributor/geckoview-architecture.html). There's no concepts of `Tabs` and `Tabs management` under the `WebEngine`.
 
-This is an overview of the most important classes under the `WebEngine`. There's only one `Engine` per application. An `Engine` creates an `EngineView` and `EngineSession(s)`. You can see the `EngineView` has the container where a webview is rendered. The `EngineSession` handles all interaction with a `WKWebView`. This means pretty much anything you touch will relate in some way to the `WKEngineSession` and is a good place to start about learning about the project. We surface events happening in the webview to the `Client `through the `EngineSessionDelegate`.
+This is an overview of the most important classes under the `WebEngine`. There's only one `Engine` per application. An `Engine` creates an `EngineView` and `EngineSession(s)`. You can see the `EngineView` as the container where a webview is rendered. The `EngineSession` handles all interaction with a `WKWebView`. This means pretty much anything you touch will relate in some way to the `WKEngineSession` and is a good place to start about learning about the project. From a `Client` perspective, each `Tab` will have it's own `EngineSession`. We surface events happening in the webview to the `Client `through the `EngineSessionDelegate`.
 
 ![Screenshot 2025-02-11 at 3 54 11 PM](https://github.com/user-attachments/assets/713e97b2-71b9-4f6a-a36e-409de0a46d86)
 
