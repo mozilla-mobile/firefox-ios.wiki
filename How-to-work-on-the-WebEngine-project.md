@@ -13,9 +13,9 @@ Further notes:
 
 ![Screenshot 2025-02-11 at 3 54 11 PM](https://github.com/user-attachments/assets/713e97b2-71b9-4f6a-a36e-409de0a46d86)
 
-### Pitfalls
-- `WebEngine` isn't aware of tab storage and tab management. The `WebEngine` relates to the `Tab` object and how URL's are navigated and managed inside this tab webview, through `WKNavigationDelegate` and `WKUIDelegate`.
-- `WebEngine` shouldn't create UI views; either the `Client` pass down the view to be shown, or the `WebEngine` asks the `Client` to show a view in a container.
+### Considerations
+- `WebEngine` should never be aware of tab storage and tab management. The `WebEngine` relates to the `Tab` object and how URL's are navigated and managed inside this tab webview, through `WKNavigationDelegate` and `WKUIDelegate`.
+- `WebEngine` should never create UI views; either the `WebEngine` asks the `Client` to show a view in a container or the `Client` pass down the view to be shown.
 
 ## Adding a `WebEngine` feature
 As part of the work under [this epic](https://mozilla-hub.atlassian.net/browse/FXIOS-11349), each feature migrated to the `WebEngine` should aim to have the following requirements done:
