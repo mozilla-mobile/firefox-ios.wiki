@@ -1,6 +1,6 @@
 ## Context
 
-The `WebEngine` project is a package that will encompass all the web view related handling. This is a work in progress, and the package lives under `BrowserKit`. The goal of the project is to add a layer of abstraction between the Client (Firefox iOS) and handling webviews. As a result, we'll add unit tests coverage in areas that were previously hard/impossible to do so, increase ease-of-maintenance and development speed, all the while enabling us to fix long standing bugs in webviews with confidence. 
+The `WebEngine` project is a package that will encompass all the web view related handling. This is a work in progress, and the package lives under `BrowserKit`. The goal of the project is to add a layer of abstraction between the Client (Firefox iOS) and handling webviews. As a result, we'll add unit tests coverage in areas that were previously hard/impossible to do so, increase ease-of-maintenance and development speed, while enabling us to fix long standing bugs in webviews with confidence. 
 
 ## Architecture
 > Note that this architecture is [based on GeckoView](https://firefox-source-docs.mozilla.org/mobile/android/geckoview/contributor/geckoview-architecture.html). There's no concepts of `Tabs` and `Tabs management` under the `WebEngine`.
