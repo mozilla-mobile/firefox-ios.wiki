@@ -19,5 +19,5 @@ Further notes:
 
 ## Adding a `WebEngine` feature
 As part of the work under [this epic](https://mozilla-hub.atlassian.net/browse/FXIOS-11349), each feature migrated to the `WebEngine` should aim to have the following requirements done:
-1. Unit tests for all code added under the `WebEngine`. Not aiming for 100% coverage, but where it make sense tests needs to be written. If you are moving code from the `Client` under this package, add tests when there were none.
+1. Unit tests for all code added under the `WebEngine`. Not aiming for 100% coverage, but where it makes sense tests needs to be written. If you are moving code from the `Client` under this package, add tests when there were none.
 2. Testing the functionality added in the [`SampleBrowser`](https://github.com/mozilla-mobile/firefox-ios/tree/main/SampleBrowser) project. Keep things as simple and straightforward as possible, avoiding creating UI elements (using `Settings` to toggle certain feature is acceptable).
