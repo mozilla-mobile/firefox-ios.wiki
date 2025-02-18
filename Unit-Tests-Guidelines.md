@@ -48,7 +48,7 @@ Assertions verify that the result of the code under test is as expected. Choose 
 
 Use specific assertions to make tests readable and add meaningful failure messages if it provides additional clarity.
 
-```
+```swift
 XCTAssertEqual(user.age, 30)
 XCTAssertTrue(isValid)
 
@@ -58,7 +58,7 @@ XCTAssertEqual(unwrappedValue, "expected value")
 ### Avoid:
 Using generic assertions like XCTAssertTrue without meaningful messages or context.
 
-```
+```swift
 XCTAssertTrue(user.age == 30)
 XCTAssertEqual(isValid, true)
 
