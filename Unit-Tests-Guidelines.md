@@ -25,7 +25,7 @@ Proper setup and teardown methods ensure that each test starts with a clean envi
 Use setup to initialize test data common to multiple tests.
 Use teardown to clean up or reset shared resources so that tests are independent. For teardown, ensure that we cleanup operations before calling the superclass’s cleanup method.
 
-```
+```swift
 override func setUp() {
     super.setUp()
     // Initialize common resources, e.g., mock services, test data
@@ -72,7 +72,7 @@ Swift’s forced unwrapping (!) can lead to runtime crashes which can disturb ou
 ### Do:
 Use optional bindings (if let, guard let) to safely unwrap optionals. 
 
-```
+```swift
 guard let unwrappedValue = optionalValue else {
     XCTFail("Optional value should not be nil")
     return
@@ -83,7 +83,7 @@ XCTAssertEqual(unwrappedValue.description, "Hello")
 ### Avoid:
 Force-unwrapping optionals in tests, which can lead to tests crashing if the value is nil rather than failing gracefully.
 
-```
+```swift
 XCTAssertNotNil(optionalVal)
 XCTAssertEqual(optionalVal!.description, "Hello")
 ```
@@ -94,7 +94,7 @@ When testing units that interact with external services, databases, or APIs, moc
 ### Do:
 Mock external services or APIs to isolate the code under test.
 
-```
+```swift
 class MockService: Service {
     func fetchData() -> Data {
         return Data()  // Return mock data
@@ -111,7 +111,7 @@ func testViewModel_WithMockService() {
 ### Avoid:
 Testing real APIs, databases, or other external dependencies in unit tests (this belongs in integration tests).
 
-```
+```swift
 func testViewModel_WithRealService() {
     let realService = RealService()  // Avoid using real services in unit tests
     let viewModel = ViewModel(service: realService)
@@ -125,7 +125,7 @@ Flaky unit tests can often result from asynchronous code. When testing asynchron
 
 #### Step 1: Modify Production Code
 In your production code, replace the concrete `DispatchQueue` type with a `DispatchQueueInterface`. Use dependency injection to pass in the appropriate queue. For example, you can define the queue as a parameter with a default value, like `DispatchQueue.main`, ensuring that the production code functionality remains unchanged.
-```
+```swift
 Class Example {
     public func exampleFunction(queue: DispatchQueueInterface = DispatchQueue.main) {
         queue.async {
@@ -137,7 +137,7 @@ Class Example {
 
 #### Step 2: Mock the Dispatch Queue in Tests
 In your tests, pass a `MockDispatchQueue` to replace the default `DispatchQueue.main`. Since `MockDispatchQueue` does not execute asynchronous code, the test will run quickly and reliably.
-```
+```swift
     let mockQueue = MockDispatchQueue()
     func testExample() {
         let subject = Example()
@@ -152,7 +152,7 @@ When testing components that interact with the Redux global store, tests should 
 ### Do:
 The test class should conform to the `StoreTestUtility` protocol. Feel free to use the `StoreTestUtilityHelper` to help setup and teardown. See [PR](https://github.com/mozilla-mobile/firefox-ios/pull/22172/files#diff-093f9a9ec9dfa13bd569f4e98c48c5fbcf2ad5092fb6f9422be57c5f6ed51200) with example of using the store to test.
 
-```
+```swift
 class MyTest: XCTestCase, StoreTestUtility {
     let storeUtilityHelper = StoreTestUtilityHelper()
 
@@ -175,7 +175,7 @@ Not using the protocol and not having the compile errors where we require the st
 When testing interactions with the store, you often don't need the actual store. If you just want to confirm that your code is calling the store as expected you can use `MockStoreForMiddleware`.
 
 `MockStoreForMiddleware` allows you to test that your middleware is dispatching the actions you expect when you expect them.
-```
+```swift
 class MockStoreForMiddleware<State: StateType>: DefaultDispatchStore {
     var dispatchedActions: [Redux.Action] = []
     var dispatchCalled: (()-> Void)?
@@ -196,7 +196,7 @@ class MockStoreForMiddleware<State: StateType>: DefaultDispatchStore {
 In `StoreTestUtilityHelper` you can use `setupTestingStore(with mockStore: any DefaultDispatchStore<AppState>)` to set up a mock store. You will still want to reset the testing store in the teardown by calling `resetTestingStore`
 
 Example test using `MockStoreForMiddleware`:
-```
+```swift
     func exampleTest() {
         let subject = ExampleMiddleware()
         let action = ExampleAction(windowUUID: .XCTestDefaultUUID, actionType: ExampleActionType.typeUnderTest)
