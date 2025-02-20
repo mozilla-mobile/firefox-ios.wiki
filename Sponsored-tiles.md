@@ -6,10 +6,8 @@ Tiles are served depending on your location. Some location might have no sponsor
 
 Furthermore, you can also test with curl commands in a terminal to interact with the API. This following command will request some tiles from the [Mars Unified Ads API](https://ads.mozilla.org/assets/docs/openapi/mars-api.html#operation/getAds).
 ```
-curl -v -X POST "https://ads.allizom.org/v1/ads" \
-     -H "Content-Type: application/json" \
-     -H "User-Agent: Mozilla/5.0 (Android 13; Mobile; rv:92.0) Gecko/92.0 Firefox/92.0" \
-     -d '{"context_id":"03267ad1-007-4aa6-8e0c-ec18e0906bfe","placements":[{"placement":"newtab_mobile_tile_1","count":1},{"placement":"newtab_mobile_tile_2","count":1}]}'
+curl -H Content-Type:application/json --data '{"context_id":"03267ad1-0074-4aa6-8e0c-ec18e0906bfe","placements":[{"placement":"newtab_mobile_tile_1","count":1},{"placement":"newtab_mobile_tile_2","count":1}]}
+' -X POST https://ads.mozilla.org/v1/ads --header 'User-Agent: '\''Mozilla/5.0 (Android 13; Mobile; rv:92.0) Gecko/92.0 Firefox/92.0'\'''
 ```
 
 ## Feature flag
