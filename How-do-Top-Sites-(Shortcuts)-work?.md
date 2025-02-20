@@ -40,7 +40,7 @@ A user can add pinned tiles in their top sites by visiting a website and selecti
 Pinned tiles data comes from the `TopSitesProvider`. Any tiles that is pinned by the user gets saved inside the `SQLHistory` database. Any time a user removes a tile, it respectively gets removed from that database.
 
 #### Sponsored tiles
-> Up-to-date information on sponsored tiles in this [wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles).
+Up-to-date information on sponsored tiles in this [wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles).
 
 #### Frecency tiles & Default suggested tiles
 When first installing the application, we have default tiles called `SuggestedSite` that are set depending on the user's locale. The default suggested tiles are tiles that are bundled in the application. This ensures there's always tiles that are shown in the top sites, even if the users don't have any history-based tiles or pinned tiles. 
