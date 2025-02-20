@@ -40,6 +40,7 @@ A user can add pinned tiles in their top sites by visiting a website and selecti
 Pinned tiles data comes from the `TopSitesProvider`. Any tiles that is pinned by the user gets saved inside the `SQLHistory` database. Any time a user removes a tile, it respectively gets removed from that database.
 
 #### Sponsored tiles
+> More information on sponsored tiles in this [wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles).
 Sponsored tiles will be shown to users by default, but the feature can be turned off in the settings by disabling "Sponsored Shortcuts" under "Shortcuts" in the Homepage settings menu. There's currently a maximum of 2 sponsored tiles that can show in the Top Sites section. Sponsored tiles can only show if there's enough space remaining after pinned tiles and the Google tile are accounted for. We can only add a sponsored tile if its site is not already in a pinned tile. We make this verification using the domain without eTLD (so if `amazon.com` is a pinned tile, `amazon.ca` cannot be shown as a sponsored tile). Sponsored tiles have precedence over frecency tiles. 
 
 Sponsored tiles data comes from the `ContileProvider`, which calls a Mozilla API to get its sponsored tile data. Once tiles are received, data is cached for an hour.
