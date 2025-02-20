@@ -4,6 +4,11 @@ Sponsored tiles are a type of tiles that is shown under the Top sites section in
 ## Testing
 Tiles are served depending on your location. Some location might have no sponsored tiles, so you need to use a VPN to change your location sometimes. I've found that using a real device is more reliable for this purpose. For any questions, please ask in #ads-team-support.
 
+Furthermore, you can also test with curl commands in a terminal to interact with the API. This following command will request some tiles from the [Mars Unified Ads API](https://ads.mozilla.org/assets/docs/openapi/mars-api.html#operation/getAds).
+```
+curl -X POST "https://ads.mozilla.org/v1/ads" -H 'Content-Type: application/json' -d '{"context_id":"03267ad1-0074-4aa6-8e0c-ec18e0906bfe","placements":[{"placement":"newtab_mobile_tile_1","count":1},{"placement":"newtab_mobile_tile_2","count":1}]}'
+```
+
 ## Feature flag
 We are currently switching to a new data source for the sponsored tiles from the legacy Contile API to the new Unified Ads API. We have a feature flag aiming to release with a [rollout in v136](https://mozilla-hub.atlassian.net/browse/FXIOS-11137). This API change is required to continue to be revenue compliant as part of the Terms of Use changes. In other words, we need to keep sending our impression and click telemetry for the sponsored tiles even if `Glean` cannot collect any telemetry events, and this is where the Unified Ads API comes into play. 
 
