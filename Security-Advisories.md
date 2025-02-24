@@ -81,7 +81,7 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 ### Add and commit the file
 1. Create a new branch for your changes (e.g. `<your_initials>/firefox-130`)
 2. Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS v130`)
-3. Create a PR with the new file, tagging @tritter and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
+3. Create a PR ([repo](https://github.com/mozilla/foundation-security-advisories-private/)) with the new file, tagging @tritter and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
     - Be sure to target the `advXXX` branch for the given release version (for example, `adv130` for v130).
 
 # Publication
