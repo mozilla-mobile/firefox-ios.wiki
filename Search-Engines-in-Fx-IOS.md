@@ -1,7 +1,7 @@
 # Overview
-This document gives an overview of how Firefox-iOS handles search engines for different locales.
+This document gives an overview of how Firefox-iOS handles search engines for different locales. In short, an engine needs to be compliant and requested enough before it can be added to our app. 
 
-In short, an engine needs to be compliant and requested enough before it can be added to our app. 
+**(Update 2/28/25)** The information on this page will soon be outdated as we move towards Search Engine Consolidation ([Jira epic](https://mozilla-hub.atlassian.net/browse/FXIOS-8469)) in the iOS client. This feature will leverage the shared search engine information on our Remote Settings servers to allow iOS to share the same logic and engine lists as Android and Desktop, and allow for easier updates to our search engine data. The iOS client will use Application Services APIs to fetch and sort search engine lists for the user's locale, rather than hardcoding this logic in the client. This will eventually obviate the need for the prebundled search engine XML files mentioned further below.
 
 ## Compliance
 When you begin typing a search query in the URLBar, you'll notice a couple things:
