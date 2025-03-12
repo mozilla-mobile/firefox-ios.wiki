@@ -35,3 +35,12 @@ Logs were separated in three categories:
 - Keychain to record interactions with the keychain `Keychain.log`
 
 Each session created a new file, meaning there will be a lot of files in the Documents folder.
+
+### Logs from iOS Simulator
+
+If you test using an iOS simulator, you can stream the log for a particular simulator.
+
+* Get the device ID from a list of available devices: `xcrun simctl list`.
+* Boot the iOS simulator.
+* Stream the log: `xcrun simctl spawn [device ID] log stream --level Error | grep --line-buffered "org.mozilla.ios.Fennec"`. Note that `org.mozilla.ios.Fennec` is the identifier for the Firefox iOS app.
+* Run XCUITest on the particular iOS simulator or interact with the app manually.
