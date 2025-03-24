@@ -1,1 +1,3 @@
-Boo!
+# Best Practices
+
+# Resources
