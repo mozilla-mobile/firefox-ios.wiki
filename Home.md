@@ -87,6 +87,9 @@ The documentation found here is best thought of as an informative mental map of 
 - [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
 - [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
 
+### Concurrency
+- [Swift Concurrency in FXiOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Swift-Concurrency-in-FXiOS)
+
 ### Testing
 #### Unit tests
 - [Why and how to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests)
