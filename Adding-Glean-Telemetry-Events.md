@@ -12,6 +12,7 @@ Tag one of the following mobile Data Stewards
 
 - Roux Buciu (iOS)
 - Roger Yang (Android)
+- If they are not available, you can always ask in #data-stewardship-help
 
 ❗ Any changes to the Adjust implementation must also go through a data review
 
