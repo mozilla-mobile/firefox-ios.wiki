@@ -1,7 +1,32 @@
 # Overview
 This document gives an overview of how Firefox-iOS handles search engines for different locales. In short, an engine needs to be compliant and requested enough before it can be added to our app. 
 
-**(Update 2/28/25)** The information on this page will soon be outdated as we move towards Search Engine Consolidation ([Jira epic](https://mozilla-hub.atlassian.net/browse/FXIOS-8469)) in the iOS client. This feature will leverage the shared search engine information on our Remote Settings servers to allow iOS to share the same logic and engine lists as Android and Desktop, and allow for easier updates to our search engine data. The iOS client will use Application Services APIs to fetch and sort search engine lists for the user's locale, rather than hardcoding this logic in the client. This will eventually obviate the need for the prebundled search engine XML files mentioned further below.
+**(Update 2/28/25)** The information on this page will soon be outdated as we move towards Search Engine Consolidation ([Jira epic](https://mozilla-hub.atlassian.net/browse/FXIOS-8469)) in the iOS client. This feature will leverage the shared search engine information on our Remote Settings servers to allow iOS to share the same logic and engine lists as Android and Desktop, and allow for easier updates to our search engine data. The iOS client will use Application Services APIs to fetch and sort search engine lists for the user's locale, rather than hardcoding this logic in the client. This will eventually obviate the need for the pre-bundled search engine XML files mentioned further below.
+
+## Consolidated Search
+
+### Overview
+
+Firefox iOS will soon support consolidated search. This allows the client to utilize a cross-platform set of search engines (filtered for users based on their locale/region) that are supplied to us via the Application Services framework (part of our "Remote Settings"). There are several advantages to this approach versus our older method using pre-bundled XML engines (described further below), notably:
+
+* The search engine data can be updated on-the-fly without requiring an app update
+* Search engine data is now shared across all platforms (Android, iOS, Desktop)
+* Search engines can be updated or modified much more quickly and easily
+
+
+### Architecture
+
+Consolidated Search is currently behind a feature flag. When enabled, we switch away from using our XML-based bundled engine data in favor of Application Services. Much of the higher-level architecture has been kept as-is, and in fact only a few key lower-level components that provide the engine data have been changed.
+
+The client has new SearchEngineProvider conformer that is used by SearchEnginesManager when Consolidated Search is enabled. Rather than parse the XML and JSON files to determine search engine data, this new provider taps into the new APIs on the Application Services framework. We are provided a list of `SearchEngineDefinition`s. 
+
+In order to allow most of the existing code to work as-is, currently the Consolidated Search code converts these AS-based engines to our existing `OpenSearchEngine` model. 
+
+At this point we vend the `OpenSearchEngine`s to the higher-level code in the client, which continues to work as is.
+
+### Preferences
+
+As part of the Consolidated Search update, our preferences management has also changed. We have moved away from persisting engine ordering preferences (defined by the user in their Settings) as a list of engine short names, and instead we now persist the engine ID. In order for this to work there is code to provide preferences migration between the two versions as needed.
 
 ## Compliance
 When you begin typing a search query in the URLBar, you'll notice a couple things:
