@@ -16,7 +16,7 @@ Firefox iOS will soon support consolidated search. This allows the client to uti
 
 ### Architecture
 
-Consolidated Search is currently behind a feature flag. When enabled, we switch away from using our XML-based bundled engine data in favor of Application Services. Much of the higher-level architecture has been kept as-is, and in fact only a few key lower-level components that provide the engine data have been changed.
+Consolidated Search is currently behind a feature flag (see `isSECEnabled`, SEC = Search Engine Consolidation). When enabled, we switch away from using our XML-based bundled engine data in favor of Application Services. Much of the higher-level architecture has been kept as-is, and in fact only a few key lower-level components that provide the engine data have been changed.
 
 The client has new SearchEngineProvider conformer that is used by SearchEnginesManager when Consolidated Search is enabled. Rather than parse the XML and JSON files to determine search engine data, this new provider taps into the new APIs on the Application Services framework. We are provided a list of `SearchEngineDefinition`s. 
 
