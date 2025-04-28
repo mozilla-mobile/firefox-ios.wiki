@@ -72,9 +72,9 @@ First a json file with the experiment data for the test needs to be created and 
 
 ```
 {
-  "report-site-issue": {
-	  "status": false
-	}
+    "report-site-issue": {
+        "status": false
+    }
 }
 ```
 
