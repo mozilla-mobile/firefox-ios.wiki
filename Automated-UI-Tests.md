@@ -85,7 +85,7 @@ To load the experiment during testing there is two options:
 #### Experiment for a specific test
 If only some tests in your class require a feature flag or experiment, subclass from `FeatureFlaggedTestBase`.
 - Inherit from `FeatureFlaggedTestBase` instead of `BaseTestCase`.
-- Inside individual test cases, call `addLaunchArgument(jsonFileName:featureName:)`.
+- Inside individual test cases, call `addLaunchArgument(jsonFileName:featureName:)` before `app.launch()`.
 ```
 class MyTestClass: FeatureFlaggedTestBase {
     override func setUpApp() {
@@ -94,6 +94,12 @@ class MyTestClass: FeatureFlaggedTestBase {
 
     func testWithExperiment() {
         addLaunchArgument(jsonFileName: "experimentFileName", featureName: "feature-flag-name")
+        app.launch()
+        // Perform your test
+    }
+
+    func testWithoutAnyExperimentSetup() {
+        app.launch()
         // Perform your test
     }
 }
