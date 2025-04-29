@@ -83,24 +83,40 @@ To load the experiment during testing there is two options:
 2. Load it in a test class so all tests in this class use the same experiment
 
 #### Experiment for a specific test
-This only works if the function `setUpApp()` doesn't launch the app as the experiment has to loaded using launch arguments before the app lauches. Each test case will have to call `app.launch()` in this case. Before that the test data file and the experiment feature name have to be set in the launch arguments:
+If only some tests in your class require a feature flag or experiment, subclass from `FeatureFlaggedTestBase`.
+- Inherit from `FeatureFlaggedTestBase` instead of `BaseTestCase`.
+- Inside individual test cases, call `addLaunchArgument(jsonFileName:featureName:)`.
 ```
-var launchArgs = app.launchArguments + ["\(LaunchArguments.LoadExperiment)reportSiteIssueOff"]
-launchArgs = launchArgs + ["\(LaunchArguments.ExperimentFeatureName)general-app-features"]
-app.launchArguments = launchArgs
-app.launch()
+class MyTestClass: FeatureFlaggedTestBase {
+    override func setUpApp() {
+        setUpLaunchArguments()
+    }
+
+    func testWithExperiment() {
+        addLaunchArgument(jsonFileName: "experimentFileName", featureName: "feature-flag-name")
+        // Perform your test
+    }
+}
+
 ```
 
 #### Experiment for a test class
-In order to use the same experiment for all tests in a test class the experiment will be set up during setup of the test class (in `setUpApp()`). Here the test data file and the experiment feature name have to be set in the launch arguments. Only after that is done the app can be launched by calling  `app.launch()`.
+If all tests inside a class require the same experiment or feature flag, subclass from `FeatureFlaggedTestSuite`.
+- Set the `jsonFileName` and `featureName` properties inside your class.
+- `FeatureFlaggedTestSuite` automatically injects launch arguments and calls `app.launch()` for you.
 
 ```
-override func setUpApp() {
-	var launchArgs = app.launchArguments + ["\(LaunchArguments.LoadExperiment)reportSiteIssueOff"]
-	launchArgs = launchArgs + ["\(LaunchArguments.ExperimentFeatureName)general-app-features"]
-	app.launchArguments = launchArgs
-	app.launch()
+class MyTestClass: FeatureFlaggedTestSuite {
+    override func setUpExperimentVariables() {
+        jsonFileName = "experimentFileName"
+        featureName = "feature-flag-name"
+    }
+
+    func testWithExperiment() {
+        // Perform your test
+    }
 }
+
 ```
 
 ### Change initial state
