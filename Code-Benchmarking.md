@@ -5,7 +5,7 @@ This page contains information on internal utilities that can be leveraged to he
 ### `BenchmarkSteps.swift`
 
 This tool provides a basic benchmarking utility to measure code that occurs in sequential steps. This can be helpful for breaking down the performance runtime and identifying how particular sections of code contribute to the overall time profile.
-a
+
 **Example usage**
 ```swift
 let benchmark = BenchmarkSteps()
