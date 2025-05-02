@@ -1,4 +1,4 @@
-## Code Benchmarking
+## Benchmarking Utilities
 
 This page contains information on internal utilities that can be leveraged to help with performance measurements. 
 
