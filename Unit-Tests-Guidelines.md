@@ -264,7 +264,4 @@ func greeting() -> String {
 }
 ```
 
-
-
-
-
+When writing tests, we also want to use a specific test dates and avoid relying on `Date()` in general. If we want to test in different time zones, it should be intentional.  
