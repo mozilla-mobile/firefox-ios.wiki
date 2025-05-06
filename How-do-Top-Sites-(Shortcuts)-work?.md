@@ -35,9 +35,11 @@ On iPad the number of tiles per row can vary by a significant amount, since the 
 The google tile is always the first tile to show in the section. It shows up as a pinned tile. It will be added if there's enough space to show. It will not be added if there's a greater number of pinned tiles than the number of tiles we can show. Once added, it will continue to be shown until the user decides to remove it (by long pressing on the tile a menu appears which enables the user to do so). The `GoogleTopSiteManager` manages this tile. Google tile has precedence over sponsored tiles and frecency tiles.
 
 #### Pinned tiles
-A user can add pinned tiles in their top sites by visiting a website and selecting "Add to Shortcuts" from the menu. The user can also remove a pinned tile by long pressing the tile and selecting the related action for that. Pinned tiles have precedence over sponsored tiles and frecency tiles.
+A user can add pinned tiles in their top sites by visiting a website and selecting "Add to Shortcuts" from the menu. The user can also remove a pinned tile by long pressing the tile and selecting the related action for that. Pinned tiles have precedence over sponsored tiles and frecency tiles.*
 
 Pinned tiles data comes from the `TopSitesProvider`. Any tiles that is pinned by the user gets saved inside the `SQLHistory` database. Any time a user removes a tile, it respectively gets removed from that database.
+
+> *: Pinned tiles are supposed to have precedence over sponsored tiles, but in the current implementation, pinned tiles only gain precedence over sponsored tiles when the amount of pinned tiles exceeds the [maxTopSites (56 pinned tiles)](https://github.com/mozilla-mobile/firefox-ios/blob/d116483ddcfc3b43755aa58531269010640b074d/firefox-ios/Client/Frontend/Home/Homepage%20Rebuild/TopSites/TopSitesManager.swift#L70). At this point where `maxTopSites` is exceeded, sponsored tiles will no longer show. Essentially, it is unlikely for a user, that pinned sites will ever precede sponsored sites.
 
 #### Sponsored tiles
 Up-to-date information on sponsored tiles in this [wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles).
