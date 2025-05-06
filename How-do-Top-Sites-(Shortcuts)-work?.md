@@ -1,7 +1,7 @@
 Top sites are the sites that appear in the first section of the homepage as tiles. They are mostly used as shortcuts for users to quickly access their favorite sites, or show their most visited sites.
 
 ## Top sites tiles type
-There are currently a total of four different tile types in Top Sites:
+There are currently a total of five different tile types in Top Sites:
 1. Google tile
 2. Default suggested tiles
 3. Pinned tiles
