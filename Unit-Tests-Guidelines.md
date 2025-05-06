@@ -222,3 +222,49 @@ Example test using `MockStoreForMiddleware`:
 #### What else?
 * It doesn't end with testing dispatch! You can validate any store functionality you want! ✨
 * You can expand the existing mock if needed or add a new mock to fit your needs, just follow a similar pattern.
+
+## 7. Testing with Dates
+Using concrete Date values can lead to flaky or brittle tests, especially if they depend on the current date/time (i.e. `Date()`) or compare time intervals. A better approach is to abstract time using dependency injection or test doubles (e.g., mocks, stubs). 
+
+### Do:
+
+Pass in dates so that the caller has full control and can guarantee that our test with the same input date will always produce the same output. 
+
+```swift
+func greeting(for date: Date) -> String {
+    let hour = Calendar.current.component(.hour, from: date)
+
+    switch hour {
+    case 0..<12:
+        return "Good morning"
+    case 12..<18:
+        return "Good afternoon"
+    default:
+        return "Good evening"
+    }
+}
+```
+
+### Avoid:
+Calling Date() directly in logic you intend to test. Keep it in outside logic layers to ensure test predictability.
+
+```swift
+func greeting() -> String {
+    let now = Date()
+    let hour = Calendar.current.component(.hour, from: now)
+
+    switch hour {
+    case 0..<12:
+        return "Good morning"
+    case 12..<18:
+        return "Good afternoon"
+    default:
+        return "Good evening"
+    }
+}
+```
+
+
+
+
+
