@@ -91,7 +91,7 @@ At this point, your work is done and you now have a feature flag that can be che
 
 ### Adding a complex feature flag in the app
 
-Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this. We'll start with an example of the feature flag yaml
+Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this. We'll start with an example of a complex feature flag yaml file.
 
 Unlike a simple boolean flag, complex feature flags provide an enumeration of options:
 
@@ -115,6 +115,8 @@ enums:
       evening:
         description: Evening version of the bibimbap menu
 ```
+
+The following are steps to map the flag to swift code:
 
 1. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagID` enum.
 2. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagWithCustomOptionsID` enum.
