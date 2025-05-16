@@ -91,7 +91,28 @@ At this point, your work is done and you now have a feature flag that can be che
 
 ### Adding a complex feature flag in the app
 
-Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this.
+Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this. Here is an example of what that might look like
+
+```yaml
+...
+setting:
+  description: This property provides time of day
+  type: BibimbapTime
+  default: afternoon
+
+...
+
+enums:
+  BibimbapTime:
+    description: The option for what screen to open the app to
+    variants:
+      morning:
+        description: Starts the app at the homepage after four hours of inactivity, otherwise starts the app at the most recently viewed tab.
+      afternoon:
+        description: Starts the app at the homepage.
+      evening:
+        description: Starts the app at the most recently viewed tab.
+```
 
 1. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagID` enum.
 2. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagWithCustomOptionsID` enum.
