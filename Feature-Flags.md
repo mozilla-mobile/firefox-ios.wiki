@@ -96,22 +96,22 @@ Say you wanted a flag that had more than two options. In our example, there is a
 ```yaml
 ...
 setting:
-  description: This property provides time of day
-  type: BibimbapTime
+  description: This property provides a bibimbap menu version
+  type: BibimbapMenu
   default: afternoon
 
 ...
 
 enums:
-  BibimbapTime:
-    description: The option for what screen to open the app to
+  BibimbapMenu:
+    description: The option for what bibimbap menu version to show
     variants:
       morning:
-        description: Starts the app at the homepage after four hours of inactivity, otherwise starts the app at the most recently viewed tab.
+        description: Morning version of the bibimbap menu
       afternoon:
-        description: Starts the app at the homepage.
+        description: Afternoon version of the bibimbap menu
       evening:
-        description: Starts the app at the most recently viewed tab.
+        description: Evening version of the bibimbap menu
 ```
 
 1. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagID` enum.
