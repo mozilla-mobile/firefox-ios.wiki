@@ -111,9 +111,9 @@ enum BibimbapMenuVersion: String, FlaggableFeatureOptions {
 ...
     switch featureID {
     case .newBibimbapMenu:
-        return checkBibimbapFeature(for: featureID, from: nimbus)
+        return checkBibimbapFeature(for: featureID, from: nimbus) != .morning
 ...
-private func checkBibimbapFeature(from nimbus: FxNimbus) -> BibimbapMenuVersion {
+private func checkBibimbapFeature(for featureID: NimbusFeatureFlagID, from nimbus: FxNimbus) -> BibimbapMenuVersion {
     let config = nimbus.features.bibimbapFeature.value()
     let nimbusSetting = config.bibimbapMenuVersion
 
@@ -129,7 +129,7 @@ private func checkBibimbapFeature(from nimbus: FxNimbus) -> BibimbapMenuVersion 
 case .bibimbapMenuVersion:
     return nimbusLayer.checkBibimbapFeature().rawValue
 ```
-7. In `NimbusFeatureFlagManager`'s `getCustomState<T>`, add your case to the switch statement.
+7. In `LegacyFeatureFlagManager`'s `getCustomState<T>`, add your case to the switch statement.
 ```swift
 case .bibimbapMenuVersion: return BibimbapMenuVersion(rawValue: userSetting) as? T
 ```
