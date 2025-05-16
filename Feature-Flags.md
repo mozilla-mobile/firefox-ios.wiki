@@ -91,11 +91,13 @@ At this point, your work is done and you now have a feature flag that can be che
 
 ### Adding a complex feature flag in the app
 
-Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this. Here is an example of what that might look like
+Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this. We'll start with an example of the feature flag yaml
+
+Unlike a simple boolean flag, complex feature flags provide an enumeration of options:
 
 ```yaml
 ...
-setting:
+value:
   description: This property provides a bibimbap menu version
   type: BibimbapMenu
   default: afternoon
