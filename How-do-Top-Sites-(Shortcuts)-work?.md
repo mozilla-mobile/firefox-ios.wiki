@@ -56,3 +56,19 @@ To help visualize the tiles precedence, here's a diagram.
 
 ![Top sites tiles precedence](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/70d50a07-79a0-4a36-b731-1b97487a944c)
 
+### Top Site Cell UI
+
+🟡 Note: This section is only applicable post homepage redesign 🟡
+
+#### Favicon Layout Behavior
+
+There are two different layout styles for favicons, depending on whether the image contains transparency in its background:
+
+**Favicons without transparency:** These are rendered edge-to-edge with no background.
+
+**Favicons with transparency:** These icons are inset slightly within their container to reveal a predefined background behind them. This ensures transparent regions are visible and visually balanced against the rest of the UI.
+
+
+| <img src="https://github.com/user-attachments/assets/20a9ef7e-168e-4778-8c4f-3a3b262ae682" width="90"> | <img src="https://github.com/user-attachments/assets/613e38c8-5191-4cb3-a68b-8c9e3e34648e" width="90"> |
+|-|-|
+| *Favicon without transparency* | *Favicon with transparency* |
