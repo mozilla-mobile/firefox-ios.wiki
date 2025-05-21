@@ -22,7 +22,7 @@ Sections currently appears in this order:
 ### Tips and tricks
 - Long pressing on some tiles brings a contextual menu (ex: long press on a top sites tiles or pocket tile)
 - Some sections have different layouts if you’re on iPhone, iPad, landscape or portrait mode.
-- The Firefox home page in private mode has some sections hidden (ex: jump back in and history highlight).
+- The Jump Back In section is hidden in private mode
 
 ## Tabs tray
 The tabs tray contains different types of tabs like normal tabs, private tabs and tabs synced from other devices (with a Firefox Sync account). It can be opened by clicking on the square with a number icon in the toolbar bar.
