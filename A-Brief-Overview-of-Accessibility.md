@@ -82,3 +82,9 @@ easy way of organizing reusable identifiers can be found in our `AccessibilityId
 ### Grouping Elements
 
 Custom UI elements often needs to be grouped together, so the user can quickly know the content of a cell without having to navigate all elements inside that element. A good example could be the Pocket cells. There's an image, a title and a description. As a user, it's much more preferable to have the whole cell selectable with Voice Over, and having the title + description read back to back than having to swipe two times to have the title, then the description being read out loud. In that case, the labels in those cells need their `accessibilityElement` turned off, and the parent cell needs it's `accessibilityElement` turned on, and its accessibility label can be set as the combined text of the title and the description. 
+
+### Larger Accessibility Sizes
+
+In addition to standard Dynamic Type sizes, iOS offers 5 larger accessibility sizes specifically designed for users with low vision or other reading difficulties. These sizes significantly increase text and UI element sizes for improved readability.
+
+To enable larger accessibility sizes, go to iOS Settings > Accessibility > Display & Text Size > Larger Text and enable `Larger Accessibility Sizes`.
