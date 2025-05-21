@@ -10,12 +10,10 @@ Sections currently appears in this order:
 1. Firefox logo
 1. Top sites 
     - Contains sites based on your frequently visited sites. You can pin some sites in there as well. This section also contains a special Google tile by default (due to partnership), and we recently added sponsored tiles in there too (users can turn them off).
-1. Recently saved
-    - Contains sites you recently bookmarked or saved in your reading list
+1. Bookmarks
+    - Contains sites you recently bookmarked
 1. Jump back in
-    - Shows up to bring you to your recent tabs, so you can jump back into them and continue what you were doing
-1. Recently visited
-    - Also called history highlights. As it says, it highlights items from your history according to their weight (based on how often you went, time spent, etc).
+    - Shows up to bring you to your recent tabs, and tabs synced from other devices, so you can jump back into them and continue what you were doing
 1. Thought-provoking stories
     - Contains pocket suggested stories
 1. Customize homepage button
