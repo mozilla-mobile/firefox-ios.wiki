@@ -1,7 +1,7 @@
 This wiki page has the goal to give an overview of the Firefox for iOS features we have in the application, from a user and UI perspective. This overview will not go into each feature in depth, but the goal is that after reading this page, you’ll know the most important ones we’re currently working on, and can hopefully know what we’re discussing during meetings and planning.
 
 ## Firefox Homepage
-The Firefox Homepage is central in the application. You can reach this page by clicking the home button, by clicking on the URL bar when you want to start a new search, or when you open the application (with the start at home feature). What you see on the Homepage is all customizable. You can remove sections that you don’t want to see.
+The Firefox Homepage is central in the application. You can reach this page by clicking the home button, by clicking on the URL bar when you want to start a new search, or when you open the application (with the start at home feature). What you see on the Homepage is all customizable. You can hide sections (via homepage settings) that you don’t want to see.
 
 ![Screenshot 2023-10-18 at 1 14 30 PM](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/badab3ad-ba8e-440d-bb7e-f52c2b1d37e6)
 
@@ -9,7 +9,7 @@ The Firefox Homepage is central in the application. You can reach this page by c
 Sections currently appears in this order:
 1. Firefox logo
 1. Top sites 
-    - Contains sites based on your frequently visited sites. You can pin some sites in there as well. This section also contains a special Google tile by default (due to partnership), and we recently added sponsored tiles in there too (users can turn them off).
+    - Contains sites based on your frequently visited sites. You can pin some sites in there as well. This section also contains a special Google tile by default (due to partnership), and sponsored tiles (which users can turn them off).
 1. Bookmarks
     - Contains sites you recently bookmarked
 1. Jump back in
@@ -17,7 +17,7 @@ Sections currently appears in this order:
 1. Thought-provoking stories
     - Contains pocket suggested stories
 1. Customize homepage button
-    - Brings you to the settings page
+    - Brings you to the homepage settings page
 
 ### Tips and tricks
 - Long pressing on some tiles brings a contextual menu (ex: long press on a top sites tiles or pocket tile)
@@ -25,18 +25,18 @@ Sections currently appears in this order:
 - The Jump Back In section is hidden in private mode
 
 ## Tabs tray
-The tabs tray contains different types of tabs like normal tabs, private tabs and tabs synced from other devices (with a Firefox Sync account). It can be opened by clicking on the square with a number icon in the toolbar bar.
+The tabs tray contains different types of tabs like normal tabs, private tabs and tabs synced from other devices (with a Mozilla Account). It can be opened by clicking on the square with a number icon in the navigation toolbar.
 
 ### Tips and tricks
-- You can delete all tabs with the garbage icon or by clicking on the tab X icon, or create a new tab with the + icon. 
-- Tabs in the tabs tray can be long pressed to reorder them. 
+- You can delete all tabs with the trash icon or by clicking on the tab's X button, or create a new tab with the + button. 
+- Tabs in the tabs tray can be long pressed to be reordered.
 - In private mode you can have 0 tabs, but in normal tabs you’ll always have a minimum of 1 tab (if you delete all tabs, a homepage will be created).
 - You can long press the tab tray icon in the toolbar to switch mode between private and normal. You can also open a new tab from this menu.
 
 ![Screenshot 2023-10-18 at 1 19 46 PM](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/8939a9c9-e062-4363-8cd8-8e6da62266c2)
 
-## Panels
-This covers the history, bookmarks, download and reading list panels. This page can be mostly opened from the hamburger menu (there’s actually an extra option to open the bookmarks panel on iPad).
+## Library
+This covers the history, bookmarks, download and reading list panels. This page can be opened from the app menu (there’s actually an extra option to open the bookmarks panel on iPad).
 
 Note that it's possible in the history panel to search for history items.
 
@@ -111,7 +111,7 @@ Can be accessed by clicking on the lock icon in the URL bar, or from the setting
 ### Firefox Sync
 In code you might see this as FxA which means Firefox Accounts. With an account you can sync tabs, passwords and send links to your other devices and whatnot. You can sign in from the settings and tabs tray synced tabs page.
 
-![Screenshot 2023-10-18 at 1 35 47 PM](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/40ae522d-952b-4dbc-9561-1da77bd63f2a)
+<img width="559" alt="Screenshot 2025-05-21 at 10 01 56 AM" src="https://github.com/user-attachments/assets/7ebe21a9-8785-42d2-9aac-759529780f14" />
 
 ### Microsurvey
 Can be accessed via the debug menu under Feature Flags in the secret menu (not in production). See more details about the feature [here](https://github.com/mozilla-mobile/firefox-ios/wiki/Microsurvey-Overview).
