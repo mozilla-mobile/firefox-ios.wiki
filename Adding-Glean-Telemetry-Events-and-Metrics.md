@@ -153,7 +153,13 @@ If you add new telemetry, or revise existing telemetry (e.g. add new extras to a
 
 If in doubt, request a review.
 
-> Note: You do _not_ need to request a data steward review when simply renaming probes, adding a new tag to existing probes, or updating the probe's documentation.
+> 💡 Note: You do _not_ need to request a data steward review for the following cases:
+> * renaming probes
+> * adding a new tag to existing probes
+> * updating probe documentation
+> * adding a new label to an existing labelled metric (or a new value to an existing event extra key/value pair)
+>    * ❗ request a review if the new label or value measures something completely different than previous labels or values
+
 #### Step 1) Fill out a formal request template
 
 To request a Mozilla Data Steward review, you first must fill out a formal request template and add it to your PR in a comment. 
