@@ -37,7 +37,7 @@ If a file does not currently exist for your feature-specific telemetry, you can 
 
 To add a new feature YAML, run this command in your terminal from the root directory:
 ```
-./FirefoxTelemetryUtility.sh --add FeatureName
+./FirefoxTelemetryUtility.sh --add FeatureName "This is an optional parameter which describes the feature and acts as a tag description."
 ```
 
 This will create the following YAML file: `Client/Glean/probes/feature_name.yaml` . 
