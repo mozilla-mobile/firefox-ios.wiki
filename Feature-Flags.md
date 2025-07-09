@@ -59,6 +59,9 @@ To add a feature to Nimbus, please read [Nimbus Feature](https://github.com/mozi
 ```
 After the changes have been made, be sure to build the application
 
+### Naming Convention
+To maintain consistency, variable names should be in `kebab-case`. 
+
 ### Adding a simple boolean feature flag in the app
 
 Say you wanted to add a flag that controlled whether a user saw an old menu or a new menu. To add the flag in the app (for example, for the `newBibimbapMenu` flag), follow these three simple steps:
