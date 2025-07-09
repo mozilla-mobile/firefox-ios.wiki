@@ -60,7 +60,10 @@ To add a feature to Nimbus, please read [Nimbus Feature](https://github.com/mozi
 After the changes have been made, be sure to build the application
 
 ### Naming Convention
-To maintain consistency, variable names should be in `kebab-case`. 
+To maintain consistency with examples that are used in Nimbus docs, variable names should be in `kebab-case`. 
+
+See doc for more details:
+https://experimenter.info/fml-spec#identifier-cases
 
 ### Adding a simple boolean feature flag in the app
 
