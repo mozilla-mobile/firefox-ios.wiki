@@ -38,6 +38,9 @@ Running security advisories script requires a python script. This is done easily
 # Creating & Publishing Advisories
 
 ### Checking for Bugzilla tickets
+
+**Reminder**: be sure to check for any fixed vulnerabilities for Focus iOS. The `.ios_advisories` script will not do this automatically.
+
 1. Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
 2. Navigate to the root of the secadv project
 3. Activate your virtual environment with `source secadv-env/bin/activate`
