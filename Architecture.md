@@ -44,3 +44,10 @@ Work has not yet begun on incorporating Redux but we intend to start introducing
 The Event Queue is a new API for managing enqueued actions that can depend upon or more events or states in the app. 
 
 - [Event Queue](https://github.com/mozilla-mobile/firefox-ios/wiki/Event-Queue)
+
+### Other
+#### Profile Prefs vs. UserDefaults
+In some areas of the application, there are a mix of ways on how we save basic persistent data. Specifically, there are cases where we save through `UserDefaults.standard` and other cases we use `profile.prefs` / `NSUserDefaultsPrefs`. Although we want to eventually refactor or investigate `Profile`, in the meantime here are our guidelines in when to use which in general.
+* Use `profile.prefs` as the default if possible
+* Use `UserDefaults.standard` if it's something that's core to app functionality and might need to get used outside of when `profile.prefs` is available
+
