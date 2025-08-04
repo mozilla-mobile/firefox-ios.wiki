@@ -137,7 +137,7 @@ xcrun simctl openurl booted "firefox://glean?logPings=true&debugViewTag=<YOUR-TA
 
 If you followed the instructions in **Step B** above to record your feature telemetry in a single telemetry struct, you should have an easier time writing unit tests for your telemetry. 
 
-Implementation examples of how to use the `MockGleanWrapper` type can be found in: `ZoomTelemetryTests.swift`, `AppIconSelectionTelemetry.swift`, and `ShareTelemetryTests.swift`.
+Implementation examples of how to use the `MockGleanWrapper` type can be found in: `ZoomTelemetryTests.swift`, `AppIconSelectionTelemetryTests.swift`, and `ShareTelemetryTests.swift`.
 
 See the [Unit Testing Glean Telemetry](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing#unit-testing-glean-telemetry) wiki page for more details on setting up mocks as needed.
 
