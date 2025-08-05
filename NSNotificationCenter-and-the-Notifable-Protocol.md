@@ -1,5 +1,3 @@
-# Overview
-
 Any type which needs to respond to `NSNotificationCenter` notifications should conform to the `Notifiable` protocol. This type provides some threading protections that will help prevent runtime crashes for types which also use **Swift Concurrency**.
 
 > Note: Swift 6.2 adds additional protections around `NSNotificationCenter`, especially for threading with Swift Concurrency, so we may be able to retire the `Notifiable` protocol at a later time.
@@ -104,4 +102,4 @@ Why is option 1 preferred? `handleNotifications()` will be called on the main th
 
 ### Step 4: Do we need to remove notification listeners?
 
-No. Since Notifiable uses `#selector` variant of the NotificationCenter's `addObserver()` method, conforming types are _not_ required to remove observers. [See the documentation from Apple](https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(_:selector:name:object:)).
+No. Since `Notifiable` uses `#selector` variant of the NotificationCenter's `addObserver()` method, conforming types are _not_ required to remove observers. [See the documentation from Apple](https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(_:selector:name:object:)).
