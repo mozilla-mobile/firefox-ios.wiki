@@ -73,6 +73,10 @@ The documentation found here is best thought of as an informative mental map of 
 - [How to get your device logs](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-device-logs)
 - [How to get your device database](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-browser-DB-off-the-device)
 
+### NotificationCenter
+
+- [Notifiable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/NSNotificationCenter-and-the-Notifable-Protocol)
+
 ### Nimbus
 - [What's a Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-&-Experiments)
 - [Nimbus Features](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features)
