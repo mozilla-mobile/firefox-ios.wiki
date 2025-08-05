@@ -10,6 +10,8 @@ The `Notifiable` protocol ensures that the `@objc` `#selector` method (which fir
 
 However, at run time, the `#selector` method will run on the same thread as the notification was posted, violating `@MainActor` promises.
 
+As an unrelated benefit, using `Notifiable` means you do not have to worry about removing your notification observers before your type is deallocated.
+
 ## How to use `Notifiable`
 
 ### Step 1: Conform to `Notifiable`
@@ -99,3 +101,7 @@ For work that must happen on the main thread, you have two options:
 2. Use `Task { @MainActor in ... }` to isolate your work with Swift Concurrency
 
 Why is option 1 preferred? `handleNotifications()` will be called on the main thread if a notification is posted on the main thread. In that case, the `ensureMainThread()` method performs your UI updates on the same run loop. This is preferable to waiting for the next run loop in certain situations where the timing of events might be important in our legacy code base.
+
+### Step 4: Do we need to remove notification listeners?
+
+No. Since Notifiable uses `#selector` variant of the NotificationCenter's `addObserver()` method, conforming types are _not_ required to remove observers. [See the documentation from Apple](https://developer.apple.com/documentation/foundation/notificationcenter/addobserver(_:selector:name:object:)).
