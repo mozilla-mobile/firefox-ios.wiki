@@ -57,7 +57,7 @@ Running security advisories script requires a python script. This is done easily
 
 ### Generate Advisory
 1. Navigate to the root of the foundation-security-advisories-private project
-2. Be sure to pull the latest changes from remote
+2. Be sure to switch back to `master` branch (if needed), and pull the latest changes from remote
 3. Create virtual environment for this repository as it was done for secadv project
 4. Install project requirements with `pip install -r requirements.txt`
 5. Install local dependencies with `pip install ./`
