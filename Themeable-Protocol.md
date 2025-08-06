@@ -7,8 +7,14 @@ Your `UIViewController`- or `UIView`-inheriting type should conform to `Themeabl
 ```swift
 class MyViewController: UIViewController, Notifiable { 
 	...
+	init(notificationCenter: NotificationProtocol = NotificationCenter.default) {
+            ...
+            self.notificationCenter = notificationCenter
+        }
 }
 ```
+
+Upon initialization of your type, you should also pass in a `NotificationProtocol`, which will be used by the `Themeable` `listenForThemeChanges()` method. A `NotificationProtocol` is a thin wrapper for `NotificationCenter.default` which allows unit tests to mock out the notification center.
 
 ### Step 2: Add the required properties
 You will also need to add the protocol's required properties to your class:
