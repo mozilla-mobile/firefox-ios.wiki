@@ -12,7 +12,7 @@ Request a review from **@relman** in the **@mergify** PR, who will decide if the
     * **[If yes, steps to reproduce]** Either point to an existing comment listing STR or elaborate here directly.
 * **[List of other uplifts needed]** If this patch depends on other changes that are not present on the target branch, list them here (and request approval in the other bugs as well)
 * **[Risk to taking this patch]**: Low/Medium/High
-* [Why is the change risky/not risky? (and alternatives if risky)]
+* **[Why is the change risky/not risky? (and alternatives if risky)]**
 
     When saying something is "low", "medium", or "high" risk please justify
 
