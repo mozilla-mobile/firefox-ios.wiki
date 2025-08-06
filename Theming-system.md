@@ -15,18 +15,17 @@ The `ThemeManager` manages and saves the current theme. By default it's set to b
 - For any image that requires theming, use `ThemeType` `getThemedImageName(name:)` method. Your image might need renaming to follow convention of adding `_dark` into the name of a dark themed image. Please use [ImageIdentifiers](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60#imageidentifiers) for image name.
 
 ## How to implement theming in code 
-#### A. UIView & UIViewController (UIKit)
+### A. UIView & UIViewController (UIKit)
 
-From a developer perspective, theming is applied with view controllers. View controllers hold references to views which are theme. No other classes else than view controllers should be `Themeable` and listen to theme changes.
+In the majority of cases, theming is applied to `UIViewController`s. In rare cases, it may also be applied to `UIView`s. Types that conform to the `Themeable` protocol get automatic theme change observation.
 
-1. First step in applying the theming system is to make your view controller follow the `Themeable` protocol. Preferably the `themeManager` and `notificationCenter` variables needs to be `init` injection, so they're easier to integrate with unit tests.
-2. You should then in `viewDidLoad` have a call to `listenForThemeChange(view)`. This will make sure your view controller's `applyTheme` method will be called when there's a theme change inside the application. _(Note: some additional considerations are needed to support your view's themeing in a multi-window iPad environment. See section below on Multi-window.)_
-3. Make your views hold inside this VC follow the `ThemeApplicable` protocol. This protocol has a `applyTheme(theme:)` method that will be called automatically from the view controller when a theme change happens. This will not be called on cell/view creation, though so you need to make sure it's called once at init/configuration time, but if we change the theme while the view is already existing the theme should be changed automatically.
-4. Use `applyTheme(theme:)` to setup any labels, buttons, background view, spinners, borders, shadows colors. 
+Read the [**Themeable Protocol**](https://github.com/mozilla-mobile/firefox-ios/wiki/Themeable-Protocol) page for step-by-step instructions about how to properly conform a type to the `Themeable` protocol.
 
-Note; Make sure you don't resolve the `themeManager` object from `UIViews`.
+**Note**: Some additional considerations are needed to support your view's theming in a multi-window iPad environment. See section below on Multi-window.
 
-#### B. SwiftUI View
+**Note**: Make sure you don't resolve the `themeManager` object from `UIViews`.
+
+### B. SwiftUI View
 
 SwiftUI theming works slightly differently by leveraging Apple’s [environment values](https://developer.apple.com/documentation/swiftui/environmentvalues) struct (EnvironmentValues). We define values in the struct and to read a value from the structure, we declare a property using the[ Environment](https://developer.apple.com/documentation/swiftui/environment) property wrapper and specify the value’s key path.
 
