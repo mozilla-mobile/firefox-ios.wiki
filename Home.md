@@ -108,6 +108,7 @@ The documentation found here is best thought of as an informative mental map of 
 
 ### Theming
 - [Theming](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
+- [Themeable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Themeable-Protocol)
 
 ### Webviews
 - [How to work on the WebEngine](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-work-on-the-WebEngine-project)
