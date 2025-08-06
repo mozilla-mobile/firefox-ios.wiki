@@ -75,7 +75,7 @@ The documentation found here is best thought of as an informative mental map of 
 
 ### NotificationCenter
 
-- [Notifiable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/NSNotificationCenter-and-the-Notifable-Protocol)
+- [Notifiable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Notifable-Protocol-and-the-NotificationCenter)
 
 ### Nimbus
 - [What's a Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-&-Experiments)
