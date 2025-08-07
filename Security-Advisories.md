@@ -11,7 +11,7 @@ The general process, omitting getting access and first time setup is to:
 Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. Release candidate dates (along with other important milestones for each release) can be found on the [iOS calendar](https://calendar.google.com/calendar/embed?src=mozilla.com_l3s2f5mcupmd3mm7i4p5kpkhno%40group.calendar.google.com).
 
 ## Firefox vs. Focus
-The process for Firefox and Focus tickets is largely identical, however some of our scripts are not setup properly to check Bugzilla Focus tickets due to differences in the fields on the tickets. Until this is resolved, you will want to double-check for Focus tickets and you may need to create the YAML file manually.
+The process for Firefox and Focus tickets is largely identical. You will generate separate YAML files for Focus and/or Firefox (if needed) containing the fixes for those products. Instructions for using the ios_advisories script for Firefox / Focus are detailed further below.
 
 # First-time Setup
 ### Access and roles
@@ -39,14 +39,12 @@ Running security advisories script requires a python script. This is done easily
 
 ### Checking for Bugzilla tickets
 
-**Reminder**: be sure to check for any fixed vulnerabilities for Focus iOS. The `.ios_advisories` script will not do this automatically.
-
 1. Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
 2. Navigate to the root of the secadv project
 3. Activate your virtual environment with `source secadv-env/bin/activate`
-4. Run the python script `./ios_advisories.py [version]` 
-    - Example for v99.0 `./ios_advisories.py 99`
-    - Example for v99.1 `./ios_advisories.py 99.1`
+4. Run the python script for both Firefox and Focus `./ios_advisories.py [version] --product [firefox|focus]` 
+    - Example for Focus v99.0 `./ios_advisories.py 99 --product focus`
+    - Example for Firefox v99.1 `./ios_advisories.py 99.1 --product firefox`
 
 ### Resolving missing advisory.txt
 1. Create this file following the [documentation](https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories)
@@ -54,6 +52,7 @@ Running security advisories script requires a python script. This is done easily
 
 ### Resolving missing CVEs
 - If needed, ask in #release-coordination for a CVE (Common Vulnerabilities and Exposures) number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
+- In some cases, you may have tickets that have not been assigned a CVE deliberately but still need to be included (by manually referencing an existing CVE). **If needed, you can force the script to output the YAML regardless of the missing CVE(s) by passing `--yaml force`.**
 
 ### Generate Advisory
 1. Navigate to the root of the foundation-security-advisories-private project
