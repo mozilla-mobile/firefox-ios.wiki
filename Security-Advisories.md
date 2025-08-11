@@ -69,7 +69,7 @@ Running security advisories script requires a python script. This is done easily
     - The current advice from Tom for dealing with this potential conflict is:
         - _"If it's less than a week before release reach out to me or whoever is on advisory duty to figure out what number to use so you don't step on each other.  The day before release there will probably be a branch adv-NNN in the private repo with that release's advisories."_
 2. Navigate to the root of the secadv project and activate the virtual environment
-3. Run the security advisories script with the following command: `./ios_advisories.py [version] > ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`. This will output the python results inside the yml file.
+3. Pipe the sec-advisories script output to a file. Example: `./ios_advisories.py [args] > ../foundation-security-advisories-private/announce/2024/mfsa2024-<xx>.yml`. This will output the python results inside the yml file.
 
 Hopefully there are no errors. If it has errors and you need help, contact the [sec-team].
 
