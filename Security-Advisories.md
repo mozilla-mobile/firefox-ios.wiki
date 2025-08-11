@@ -42,9 +42,11 @@ Running security advisories script requires a python script. This is done easily
 1. Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
 2. Navigate to the root of the secadv project
 3. Activate your virtual environment with `source secadv-env/bin/activate`
-4. Run the python script for both Firefox and Focus `./ios_advisories.py [version] --product [firefox|focus]` 
+4. Run the python script twice, once for Firefox and once for Focus, to generate the YAML
+    - Format: `./ios_advisories.py [version] --product [firefox|focus]` 
     - Example for Focus v99.0 `./ios_advisories.py 99 --product focus`
     - Example for Firefox v99.1 `./ios_advisories.py 99.1 --product firefox`
+5. If there are no bugs for a particular product (not uncommon for Focus) you can simply skip the advisories for that app
 
 ### Resolving missing advisory.txt
 1. Create this file following the [documentation](https://wiki.mozilla.org/Security/Firefox/Security_Bug_Life_Cycle/Security_Advisories#Write_the_advisories)
