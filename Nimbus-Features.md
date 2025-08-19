@@ -30,8 +30,9 @@ When creating a new feature, please use the [`iOSNimbusFeatureUtility`](https://
 Some external documentation on Nimbus features can be found [here](https://experimenter.info/feature-variables-and-me/). However, setting up a new feature in code is fairly simple, if these steps are followed.
 
 1. Use the iOSNimbusFeatureUtility to add a feature
-2. Implement a layer translating the feature from FxNimbus to what you need to use.
-3. Use the layer in the app appropriately.
+2. Add the feature to the feature spreadsheet (found in the Slack channel's documents tab)
+3. Implement a layer translating the feature from FxNimbus to what you need to use.
+4. Use the layer in the app appropriately.
 
 ### The iOSNimbusFeatureUtility
 
@@ -63,3 +64,4 @@ This couldn't be simpler.
 
 1. Go to the `nimbus-features` folder and remove the .yaml file of the feature in there
 1. run `sh iOSNimbusFeatureUtility.sh --update` at the top level of the repo.
+1. Remove the feature from the feature flag spreadsheet.
