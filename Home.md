@@ -88,7 +88,7 @@ The documentation found here is best thought of as an informative mental map of 
 - [Guidelines + FAQs](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-Guidelines---FAQs)
 
 ### Telemetry
-- [Working with Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events)
+- [Adding Glean Telemetry Events and Metrics](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events-and-Metrics)
 - [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
 
 ### Concurrency
