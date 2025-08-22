@@ -5,6 +5,8 @@ This guide describes the process and implementation details for adding new and/o
 * a **Mozilla Data Steward** (to ensure data collection is in line with Mozilla's policies)
 * an **iOS Telemetry Steward** (to ensure we are following best practices around telemetry naming and other implementation details)
 
+> 💡 We will soon have a handy telemetry tool which can help you name new probes. For the meantime, you can refer to the [Probe Taxonomy Guidelines Proposal](https://docs.google.com/document/d/13MQodgGYUtw1c0ti8C8xoKdURoa7svkBDepmnSDescs/edit?tab=t.0#heading=h.h9igtuxmflmi) document.
+
 ## Process Overview:
 
 - (A.) Update the Telemetry Specification YAML Files
