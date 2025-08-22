@@ -186,7 +186,7 @@ Not to be confused with the Mozilla Data Stewards, the iOS Telemetry Stewards si
 
 You can ask for an iOS telemetry steward review (or help with telemetry naming and other implementation details) in #firefox-ios-dev.
 
-💡 This technical review process is a work in progress. More details will be added to the wiki in 2025 H2. As well, we will soon have a handy telemetry tool which can help you name new probes.
+> 💡 This technical review process is a work in progress. More details will be added to the wiki in 2025 H2. As well, we will soon have a handy telemetry tool which can help you name new probes. For the meantime, you can refer to the [Probe Taxonomy Guidelines Proposal](https://docs.google.com/document/d/13MQodgGYUtw1c0ti8C8xoKdURoa7svkBDepmnSDescs/edit?tab=t.0#heading=h.h9igtuxmflmi) document.
 
 ## (H.) Request a Regular Code Review
 
