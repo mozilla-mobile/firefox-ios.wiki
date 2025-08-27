@@ -7,7 +7,7 @@ When creating a PR or writing tests, here are some questions to ask yourself and
 At a minimum check for memory leaks
 
 **Created a Coordinator class?**
-At a minimum check for router presentation calls and ensuring the coordinator gets deinit properly (as well as removed from the parent coordinator)
+At a minimum check for router presentation calls and ensuring the coordinator gets deinit properly (as well as removed from the parent coordinator). Leaks testing can also be done here.
 
 **Created Redux architecture?** 
 Add state tests, middleware tests, dependencies that lives in the middleware
