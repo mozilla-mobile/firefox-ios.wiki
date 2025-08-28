@@ -26,6 +26,14 @@ public static let TurnOnNotificationsTitle = MZLocalizedString(
 )
 ```
 
+## When can I start using this newly added string?
+Short answer, if you added the string as part of the release train v144 (see the version in the `String.key`), it cannot be used earlier than in v144 in production. Strings needs to ride the full release train (1 month) before they can be used in production. This is to ensure the contributors who translates the strings in Pontoon have the time to translates them for all the major languages we ship Firefox in.
+
+### But I need this string now!
+Ok, I get you. If there's some time constraints and a feature needs to ship faster, there's a couple of solutions we can implement:
+1. [Preferred] Ensure this feature is released under an experiment that targets english speaking users only. This removes the need to have other languages translated.
+2. [Be careful] You use a *temporary* string as a replacement, meaning a string that is used in other parts of the project and is already fully translated. Temporary is in bold here, we need a JIRA task to replace that string with one with the proper context when the new string is ready to be used.
+
 # How to modify a string
 > The following applies only to strings you modify that were already exported to the l10n repository AND to strings that needs new `keys`. If they weren't exported you can modify the `value` only (please check with the l10n team to confirm it wasn't exported). Please see below explanation about the `key` to see if this applies to you.
 
