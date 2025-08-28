@@ -31,7 +31,7 @@ Short answer, if you added the string as part of the release train v144 (see the
 
 ⚠️ Be mindful of where a string is used. With our current release schedule, we're shipping from the `main` branch each week. This means untranslated strings have a much higher chance than before to be used too early in the release cycle. Protect strings under feature flags if the feature/change is not ready to ship in production.
 
-### But I need this string now!
+### But I need this string now for a feature!
 Ok, I get you. If there's some time constraints and a feature needs to ship faster, there's a couple of solutions we can implement:
 1. [Preferred] Ensure this feature is released under an experiment that targets english speaking users only. This removes the need to have other languages translated.
 2. [Be careful] You use a *temporary* string as a replacement, meaning a string that is used in other parts of the project and is already fully translated. Temporary is in bold here, we need a JIRA task to replace that string with one with the proper context when the new string is ready to be used.
