@@ -29,6 +29,8 @@ public static let TurnOnNotificationsTitle = MZLocalizedString(
 ## When can I start using this newly added string?
 Short answer, if you added the string as part of the release train v144 (see the version in the `String.key`), it cannot be used earlier than in v144 in production. Strings needs to ride the full release train (1 month) before they can be used in production. This is to ensure the contributors who translates the strings in Pontoon have the time to translates them for all the major languages we ship Firefox in.
 
+⚠️ Be mindful of where a string is used, with our current release schedule, we're shipping from the `main` branch each week. This means untranslated strings have a much higher chance than before to be misused. Protect strings under feature flags if the feature/change is not ready to ship in production.
+
 ### But I need this string now!
 Ok, I get you. If there's some time constraints and a feature needs to ship faster, there's a couple of solutions we can implement:
 1. [Preferred] Ensure this feature is released under an experiment that targets english speaking users only. This removes the need to have other languages translated.
