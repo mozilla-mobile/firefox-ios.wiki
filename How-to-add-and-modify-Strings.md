@@ -34,7 +34,7 @@ Short answer, if you added the string as part of the release train v144 (see the
 ### But I need this string now for a feature!
 Ok, I get you. If there's some time constraints and a feature needs to ship faster, there's a couple of solutions we can implement:
 1. [Preferred] Ensure this feature is released under an experiment that targets english speaking users only. This removes the need to have other languages translated.
-2. [Be careful] You use a *temporary* string as a replacement, meaning a string that is used in other parts of the project and is already fully translated. Temporary is in bold here, we need a JIRA task to replace that string with one with the proper context when the new string is ready to be used.
+2. [Be careful] You use a **temporary** string as a replacement, meaning a string that is used in other parts of the project and is already fully translated. Temporary is in bold here, we need a JIRA task to replace that string with one with the proper context when the new string is ready to be used. Strings shouldn't be reused in different context as they can mean something different in other languages.
 
 # How to modify a string
 > The following applies only to strings you modify that were already exported to the l10n repository AND to strings that needs new `keys`. If they weren't exported you can modify the `value` only (please check with the l10n team to confirm it wasn't exported). Please see below explanation about the `key` to see if this applies to you.
