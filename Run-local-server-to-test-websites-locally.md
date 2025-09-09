@@ -18,3 +18,7 @@ Navigate to http://10.0.0.109:8000/ on your real device. Do not use https as it 
 
 ## Simulator
 If you’re running from a simulator on your Mac, navigate to http://127.0.0.1:8000/ instead, which is the local port. 
+
+## Result
+You’ll be able to navigate by clicking to the use case on your real device or simulator
+
