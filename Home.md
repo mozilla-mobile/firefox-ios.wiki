@@ -113,6 +113,7 @@ The documentation found here is best thought of as an informative mental map of 
 #### Other
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
 - [Firefox iOS Test Types](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-Test-Types)
+- [Manual testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Run-local-server-to-test-websites-locally)
 
 ### Theming
 - [Theming System and Themeable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
