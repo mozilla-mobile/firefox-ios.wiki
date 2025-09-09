@@ -8,9 +8,8 @@ These are instructions for preparing a release branch in firefox-ios and startin
 This is documented under Release Management/Release Process Checklist Documentation, see firefox-ios steps under [Beta Merge Day steps](https://wiki.mozilla.org/Release_Management/Release_Process_Checklist_Documentation#The_following_tasks_need_to_be_performed_on_Merge_Day_at_the_start_of_the_Beta_cycle)
 
 ## [Dev team] Handle release Branch support tasks
-1. Once release management has created the release branch, notify the team to aim new PRs at the updated fix version by updating the `Current PR Target` topic in the #firefox-ios-dev channel.
-2. Back ports bug fixes commits towards the release branch. Make sure to mark any tickets you [back port](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist/_edit#back-port) with the proper `fix version` field in the Jira ticket, and mention any particularities QA need to be careful about when testing. 
-3. Update Security Advisories if needed (see Security Advisories [page](https://github.com/mozilla-mobile/firefox-ios/wiki/Security-Advisories).
+1. Back ports bug fixes commits towards the release branch. Make sure to mark any tickets you [back port](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist/_edit#back-port) with the proper `fix version` field in the Jira ticket, and mention any particularities QA need to be careful about when testing. 
+2. Update Security Advisories if needed (see Security Advisories [page](https://github.com/mozilla-mobile/firefox-ios/wiki/Security-Advisories).
 
 # Hard Freeze Tasks - RC Week
 ## [Release management] Preparing hard freeze
