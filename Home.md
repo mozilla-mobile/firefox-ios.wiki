@@ -102,6 +102,14 @@ The documentation found here is best thought of as an informative mental map of 
 - [Mocking Redux Middlewares](https://github.com/mozilla-mobile/firefox-ios/wiki/Unit-Tests-Guidelines#mocking-the-store)
 - [Telemetry Unit Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing#unit-testing-glean-telemetry)
 
+#### UI tests
+- [Writing your first XCUI test](https://github.com/mozilla-mobile/firefox-ios/wiki/Writing-a-first-XCUI-test-from-the-scratch)
+- [Screenshot Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Screenshot-Tests)
+- [FxScreenGraph and XCUITest](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest)
+- [Sync Integration Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Sync-Integration-Tests)
+- [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
+- [Performance Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Performance-Tests)
+
 #### Other
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
 - [Firefox iOS Test Types](https://github.com/mozilla-mobile/firefox-ios/wiki/Firefox-iOS-Test-Types)
@@ -113,10 +121,3 @@ The documentation found here is best thought of as an informative mental map of 
 - [How to work on the WebEngine](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-work-on-the-WebEngine-project)
 - [How to trigger WKUIDelegate methods](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-trigger-different-WKUIDelegate-methods)
 
-### UI tests
-- [Writing your first XCUI test](https://github.com/mozilla-mobile/firefox-ios/wiki/Writing-a-first-XCUI-test-from-the-scratch)
-- [Screenshot Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Screenshot-Tests)
-- [FxScreenGraph and XCUITest](https://github.com/mozilla-mobile/firefox-ios/wiki/FxScreenGraph-and-XCUITest)
-- [Sync Integration Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Sync-Integration-Tests)
-- [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
-- [Performance Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Performance-Tests)
