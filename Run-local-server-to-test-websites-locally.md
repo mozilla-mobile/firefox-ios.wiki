@@ -6,7 +6,7 @@ Sometimes, use cases for security issues are provided as an HTML page, so we nee
 - First, create a folder and save all HTML snippets that you want to be tested. [MDN Web Docs](https://developer.mozilla.org/en-US/) is a great resource to learn about the web and [W3Schools](https://www.w3schools.com/)
 - Navigate to the folder containing the HTML snippets using cd 
 - Run the command `python3 -m http.server` in a terminal window where the HTML use case page is located. Leave this running by keeping this terminal page open.
-- If you have a test file named `prompt.html`, you can then access this file at `http://10.0.0.109:8000/prompt.html`. The test can be run locally on a simulator or on a physical device, more details below.
+- If you have a test file named `saved.html`, you can then access this file at `http://10.0.0.109:8000/saved.html`. The test can be run locally on a simulator or on a physical device, more details below.
 
   <img width="465" height="120" alt="Screenshot 2025-09-09 at 10 55 34 AM" src="https://github.com/user-attachments/assets/f5c082a5-8dbe-4f1f-9089-2e22208d9f21" />
 
@@ -20,5 +20,7 @@ Navigate to http://10.0.0.109:8000/ on your real device. Do not use https as it 
 If you’re running from a simulator on your Mac, navigate to http://127.0.0.1:8000/ instead, which is the local port. 
 
 ## Result
-You’ll be able to navigate by clicking to the use case on your real device or simulator
+You’ll be able to navigate by clicking the use case on your real device or simulator
+
+<img width="645" height="1388" alt="Simulator Screenshot - iPhone 15 Plus - 2025-09-09 at 13 24 34" src="https://github.com/user-attachments/assets/bd6a13bd-529b-4549-98f6-a2108bb2491a" />
 
