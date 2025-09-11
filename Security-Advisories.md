@@ -88,5 +88,8 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 3. Create a PR ([repo](https://github.com/mozilla/foundation-security-advisories-private/)) with the new file, tagging @tritter and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
     - Be sure to target the `advXXX` branch for the given release version (for example, `adv130` for v130).
 
+### Deactivate the virtual environment
+The initial step above will drop you into a Python virtual environment. To exit out of this, simply run `deactivate` in your shell. 
+
 # Publication
 Generally for iOS no further action should be needed. Once the private repo PR with the iOS advisories is merged, the release management team will handle the process of publishing the public announcement. If for some reason the advisory was created outside the normal release cycle schedule, you can ping #release-coordination to ask for the advisory to be made public (tag @tritter @dveditz for visibility).
