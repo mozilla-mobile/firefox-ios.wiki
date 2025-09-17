@@ -4,7 +4,7 @@ Request a review from **@relman** in the **@mergify** PR, who will decide if the
 
 ### Uplift request
 > Copy this form into your PR and answer the questions below. 
-Here is an [example](https://github.com/mozilla-mobile/firefox-ios/pull/28900#issuecomment-3216058764) of such request filled for a pull request.
+Here is an [example](https://github.com/mozilla-mobile/firefox-ios/pull/29392#issuecomment-3303429414) of such request filled for a pull request.
 
 1. **[User impact if declined]**: In addition to the STR (steps to reproduce) reported in the bug if you can explain on a deeper level aspect of how an end user would be impacted with/without your change
 1. **[Is this code covered by automated tests?]** Yes/No/Unknown
