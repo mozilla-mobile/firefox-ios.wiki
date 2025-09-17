@@ -1,6 +1,6 @@
 ## Context
 
-Request a review from **@relman** in the **@mergify** PR, who will decide if the uplift can land in the upcoming release. You can check who is the Release Owner of the particular release on the [release train website](https://whattrainisitnow.com/).
+Request a review from **@relman** in the **@mergify** PR, who will decide if the uplift can land in the upcoming release.
 
 ### Uplift request
 > Copy this form into your PR and answer the questions below. 
