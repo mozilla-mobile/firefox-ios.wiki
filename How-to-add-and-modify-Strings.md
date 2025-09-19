@@ -1,3 +1,6 @@
+# Opening a PR with strings changes
+Anytime we open a PR with strings changes, we should ask [@mozilla-mobile/firefox-ios-l10n](https://github.com/orgs/mozilla-mobile/teams/firefox-ios-l10n) for review.
+
 # How to add new string
 > For documentation on how the string import and export is done, please see [this wiki page](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process).
 
