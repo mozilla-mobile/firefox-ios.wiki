@@ -4,7 +4,7 @@ The Firefox iOS client supports multiple windows on iPad devices. This feature b
 
 The management of UUIDs is a critical component of Firefox, since each window contains its own unique set of tabs and manages its own set of events and notifications. For these reasons, a window must be uniquely identifiable by its UUID. The diagram below provides a simplified overview of how UUIDs are established whenever a new window is created (or a previously used window is restored).
 
-<img width="977" height="567" alt="Screenshot 2025-09-22 at 8 52 22 AM" src="https://github.com/user-attachments/assets/842e3663-d3e2-4af8-9be8-60e05b2124c2" />
+<img width="781" height="453" alt="Screenshot 2025-09-22 at 8 52 22 AM" src="https://github.com/user-attachments/assets/842e3663-d3e2-4af8-9be8-60e05b2124c2" />
 
 Our UISceneDelegate entry point is the topmost hook that iOS provides to signal to the client that a new window (scene) is being connected in the client. This triggers the creation of the scene's `SceneCoordinator`, which in turn calls into the ubiquitous `WindowManager` to "reserve" a UUID for the window that is being created.
 
