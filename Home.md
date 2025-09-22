@@ -25,6 +25,7 @@ This space is for contributors and maintainers to find technical documentation, 
 - [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
 
 ## 🔧 Development
+This section outlines day-to-day development practices — coding guidelines, testing, debugging, and CI tools — to help contributors write consistent, reliable, and maintainable code.
 - [Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Style)
 - [How to use SwiftUI](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-use-SwiftUI)
 - [How to use Swift Concurrency](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-use-Swift-Concurrency)
