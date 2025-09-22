@@ -53,8 +53,9 @@ Running security advisories script requires a python script. This is done easily
 2. Attach it to the bug
 
 ### Resolving missing CVEs
-- If needed, ask in #release-coordination for a CVE (Common Vulnerabilities and Exposures) number `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
+- If the Bugzilla is missing a CVE (Common Vulnerabilities and Exposures) number, ask Matt R. (iOS team) or request in #release-coordination for a CVE  number: `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
 - In some cases, you may have tickets that have not been assigned a CVE deliberately but still need to be included (by manually referencing an existing CVE). **If needed, you can force the script to output the YAML regardless of the missing CVE(s) by passing `--yaml force`.**
+- For steps to generate CVEs yourself, see Generating CVEs (bottom)
 
 ### Generate Advisory
 1. Navigate to the root of the foundation-security-advisories-private project
@@ -91,5 +92,15 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 ### Deactivate the virtual environment
 The initial step above will drop you into a Python virtual environment. To exit out of this, simply run `deactivate` in your shell. 
 
+## Generating CVEs
+Typically you will not need to generate CVEs yourself, instead you can ping an existing team member and ask for one (see 'Resolving CVEs' above). However, if you would like to generate CVEs here are the basic steps:
+1. You will need to obtain the CVE credentials (security keys) for the Mozilla org. These will be in a .sh script which runs a series of `export` commands
+3. Download the https://github.com/RedHatProductSecurity/cvelib repo and install the tools using the instructions on the README (you may need to `brew install pipx`)
+4. Ensure your credentials have been exported to your current shell environment (e.g. run `source <credentials sh file>` and then check they're set by running `env`). You can run `cve org` to double-check that things are setup correctly.
+5. Generate a CVE by running `cve reserve`
+6. Add this CVE to the `alias` field of the Bugzilla ticket
+
+
 # Publication
 Generally for iOS no further action should be needed. Once the private repo PR with the iOS advisories is merged, the release management team will handle the process of publishing the public announcement. If for some reason the advisory was created outside the normal release cycle schedule, you can ping #release-coordination to ask for the advisory to be made public (tag @tritter @dveditz for visibility).
+
