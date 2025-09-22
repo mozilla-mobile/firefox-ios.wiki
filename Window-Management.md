@@ -21,3 +21,19 @@ Once a window that is being created has "reserved" its UUID, this is stored init
 - The `BrowserViewController` instance
 
 From here, the UUID is further injected down the object dependency graph to allow any component to identify which window it belongs to in a multi-window environment.
+
+## Special UUIDs
+
+There are a few distinct UUIDs which are used for special purposes in the app. These are defined in `WindowUUID+Extension.swift` and discussed further below:
+
+**Unavailable UUID (`"E1E1E1E1-E1E1-E1E1-E1E1-CD68A019860B"`)**
+
+During early multi-window planning, we were faced with the choice of allowing UUIDs to be optional throughout the architecture (so that some events would be allowed to have no associated UUID at all), or to always enforce non-optional UUIDs and use a sentinel placeholder UUID in cases where an actual UUID wasn't available. The latter was opted for, because it provides additional safety mechanisms, and simplifies code (we don't need to unwrap optionals every time a UUID is referenced, since everything can be guaranteed to have a UUID).
+
+However, some events or notifications are posted (or received) in a way that can't or shouldn't directly be associated with a specific window, or may apply to all windows. An example of this might be an event that originates from a widget, outside the app, or even internally to the app but in a way that is app-specific rather than window-specific.
+
+In these scenarios, the `.unavailable` UUID should be used. It is easily identifiable in logs due to its E1E1E1E1 prefix. In general, uses of this sentinel value should be rare and handled very carefully. But it is available as a last resort for scenarios where there is no correct way to associate a single window.
+
+**XCTestDefaultUUID** & **DefaultUITestingUUID**
+
+These two UUIDs are provided for unit testing and UI testing purposes, respectively. 
