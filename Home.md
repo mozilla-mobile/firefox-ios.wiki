@@ -26,6 +26,8 @@ These things cover conventions that the Firefox iOS team has agreed upon that ar
 - [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki#Redux)
 - [Swift Style Guides](https://github.com/mozilla-mobile/firefox-ios/wiki/Swift-Style-Guides)
+- [How to use SwiftUI](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-use-SwiftUI)
+- [How to use Swift Concurrency](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-use-Swift-Concurrency)
 
 ### Build & Release Pipeline
 - [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist)
