@@ -10,7 +10,7 @@ Our UISceneDelegate entry point is the topmost hook that iOS provides to signal 
 
 This process is referred to as "UUID reservation" because the process of configuring and launching a new window is not synchronous, and actually takes place over several iterations of the main thread run loop. The implications of this are important, since multiple windows can potentially be restored simultaneously, before the first window is actually finished.
 
-The `WindowManager`, upon receiving a request for a new window UUID, utilizes the `TabDataStore` to check for on-disk window data. The associated UUIDs for these windows, along with ordering preferences stored in `UserDefaults`, are used to allow multiple windows (and their tabs) to be closed and re-opened on iPad in the correct order.
+The `WindowManager`, upon receiving a request for a new window UUID, "reserves" a UUID and ensures that UUID won't be supplied to any other requests for other windows. To determine the specific UUID, it taps the `TabDataStore` to check for on-disk window data. The associated UUIDs for these windows, along with ordering preferences stored in `UserDefaults`, are used to allow multiple windows (and their tabs) to be closed and re-opened on iPad in the correct order. 
 
 ## UUID Injection
 
