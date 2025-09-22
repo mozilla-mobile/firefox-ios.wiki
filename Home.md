@@ -70,6 +70,7 @@ The documentation found here is best thought of as an informative mental map of 
 - [Working with BrowserKit](https://github.com/mozilla-mobile/firefox-ios/wiki/Working-with-BrowserKit)
 - [Window Management](https://github.com/mozilla-mobile/firefox-ios/wiki/Window-Management)
 - [When to use extensions](https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions)
+- [Simulating Default Browser Behavior in Debug Mode](https://github.com/mozilla-mobile/firefox-ios/wiki/Simulating-Default-Browser-Behavior-in-Debug-Mode-%E2%80%90-Guide)
 
 ### Localization
 - [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
