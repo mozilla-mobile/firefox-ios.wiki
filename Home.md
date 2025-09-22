@@ -127,4 +127,5 @@ The documentation found here is best thought of as an informative mental map of 
 ### Webviews
 - [How to work on the WebEngine](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-work-on-the-WebEngine-project)
 - [How to trigger WKUIDelegate methods](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-trigger-different-WKUIDelegate-methods)
+- [Run local server to test websites locally](https://github.com/mozilla-mobile/firefox-ios/wiki/Run-local-server-to-test-websites-locally)
 
