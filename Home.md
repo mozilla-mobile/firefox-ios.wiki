@@ -66,7 +66,10 @@ The documentation found here is best thought of as an informative mental map of 
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
 ### Technical topics
+- [Event Queue](https://github.com/mozilla-mobile/firefox-ios/wiki/Event-Queue)
+- [Working with BrowserKit](https://github.com/mozilla-mobile/firefox-ios/wiki/Working-with-BrowserKit)
 - [Window Management](https://github.com/mozilla-mobile/firefox-ios/wiki/Window-Management)
+- [When to use extensions](https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions)
 
 ### Localization
 - [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
@@ -78,7 +81,6 @@ The documentation found here is best thought of as an informative mental map of 
 - [How to get your device database](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-browser-DB-off-the-device)
 
 ### NotificationCenter
-
 - [Notifiable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Notifable-Protocol-and-the-NotificationCenter)
 
 ### Nimbus
