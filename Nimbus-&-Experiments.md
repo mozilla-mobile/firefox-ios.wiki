@@ -12,4 +12,6 @@ If you are asked to add advanced targeting to be used in an experiment, here are
 * Firefox PR: https://github.com/mozilla-mobile/firefox-ios/pull/28249
 * Nimbus PR: https://github.com/mozilla/experimenter/pull/13103
 
-As of writing this, it seems like both CI passes despite the order that they merged. We tested this theory with this [PR](https://github.com/mozilla/experimenter/pull/13107). However if you are undecided, we can start with merging the PR in Firefox first as it proven to have no issues.
+Not only do we need to create a PR on our side, but we also need to create one in the experimenter repository (which you will need to fork).
+
+As of writing this, it seems like both CI passes despite the order that they merged. We tested this theory with this [PR](https://github.com/mozilla/experimenter/pull/13107). However, we prefer merging the PR in Firefox first.
