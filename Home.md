@@ -74,6 +74,7 @@ The documentation found here is best thought of as an informative mental map of 
 - [Window Management](https://github.com/mozilla-mobile/firefox-ios/wiki/Window-Management)
 - [When to use extensions](https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions)
 - [Simulating Default Browser Behavior in Debug Mode](https://github.com/mozilla-mobile/firefox-ios/wiki/Simulating-Default-Browser-Behavior-in-Debug-Mode-%E2%80%90-Guide)
+- [Code Benchmarking](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Benchmarking)
 
 ### Localization
 - [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
