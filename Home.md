@@ -65,6 +65,9 @@ The documentation found here is best thought of as an informative mental map of 
 - [Sponsored tiles](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
+### Technical topics
+- [Window Management](https://github.com/mozilla-mobile/firefox-ios/wiki/Window-Management)
+
 ### Localization
 - [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
 - [Import and Export with Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
