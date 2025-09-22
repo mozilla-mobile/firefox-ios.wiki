@@ -44,26 +44,6 @@ This space is for contributors and maintainers to find technical documentation, 
 - [Adding Glean Telemetry Events and Metrics](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events-and-Metrics)
 - [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
 
-### Feature Overviews
-The documentation found here is best thought of as an informative mental map of the feature discussed, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
-
-- [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
-- [Enhanced Tracking Protection](https://github.com/mozilla-mobile/firefox-ios/wiki/Enhanced-Tracking-Protection-(ETP))
-- [Search Engines](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
-- [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
-- [Sponsored tiles](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles)
-- [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
-
-### Technical topics
-- [Working with BrowserKit](https://github.com/mozilla-mobile/firefox-ios/wiki/Working-with-BrowserKit)
-- [Feature Branch Workflow](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Branch-Workflow)
-- [Event Queue](https://github.com/mozilla-mobile/firefox-ios/wiki/Event-Queue)
-- [Window Management](https://github.com/mozilla-mobile/firefox-ios/wiki/Window-Management)
-- [When to use extensions](https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions)
-- [Simulating Default Browser Behavior in Debug Mode](https://github.com/mozilla-mobile/firefox-ios/wiki/Simulating-Default-Browser-Behavior-in-Debug-Mode-%E2%80%90-Guide)
-- [Code Benchmarking](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Benchmarking)
-- [Notifiable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Notifable-Protocol-and-the-NotificationCenter)
-
 ### Nimbus
 - [What's a Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-&-Experiments)
 - [Nimbus Features](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features)
@@ -74,6 +54,27 @@ The documentation found here is best thought of as an informative mental map of 
 - [How to trigger WKUIDelegate methods](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-trigger-different-WKUIDelegate-methods)
 - [Run local server to test websites locally](https://github.com/mozilla-mobile/firefox-ios/wiki/Run-local-server-to-test-websites-locally)
 - [WKWebView navigation and security considerations](https://github.com/mozilla-mobile/firefox-ios/wiki/WKWebView-navigation-and-security-considerations)
+
+### Technical topics
+This section covers specialized technical guides on frameworks, workflows, and patterns in Firefox iOS — from `BrowserKit` and Window Management to benchmarking and `NotificationCenter` usage.
+- [Working with BrowserKit](https://github.com/mozilla-mobile/firefox-ios/wiki/Working-with-BrowserKit)
+- [Feature Branch Workflow](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Branch-Workflow)
+- [Event Queue](https://github.com/mozilla-mobile/firefox-ios/wiki/Event-Queue)
+- [Window Management](https://github.com/mozilla-mobile/firefox-ios/wiki/Window-Management)
+- [When to use extensions](https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions)
+- [Simulating Default Browser Behavior in Debug Mode](https://github.com/mozilla-mobile/firefox-ios/wiki/Simulating-Default-Browser-Behavior-in-Debug-Mode-%E2%80%90-Guide)
+- [Code Benchmarking](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Benchmarking)
+- [Notifiable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Notifable-Protocol-and-the-NotificationCenter)
+
+### Feature Overviews
+The documentation found here is best thought of as an informative mental map of the feature discussed, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
+
+- [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
+- [Enhanced Tracking Protection](https://github.com/mozilla-mobile/firefox-ios/wiki/Enhanced-Tracking-Protection-(ETP))
+- [Search Engines](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
+- [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
+- [Sponsored tiles](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles)
+- [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 
 ## 📦 Releases
 - [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist)
