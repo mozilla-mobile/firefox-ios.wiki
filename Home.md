@@ -11,18 +11,16 @@ This space is for contributors and maintainers to find technical documentation, 
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
 
 ## 🏗 Architecture
-- [Application Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-overview)
+- [Application Code Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-code-overview)
+- [Application Features Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-features-overview)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
 - [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
+- [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
 
 ### Redux
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
 - [How to implement](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-%E2%80%90-How-to-Implement)
 - [Guidelines + FAQs](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-Guidelines---FAQs)
-
-### Application Services
-- [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
-- [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
 
 ## 🔧 Development
 This section outlines day-to-day development practices — coding guidelines, testing, debugging, and CI tools — to help contributors write consistent, reliable, and maintainable code.
@@ -65,6 +63,7 @@ The documentation found here is best thought of as an informative mental map of 
 - [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
 - [Sponsored tiles](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles)
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
+- [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
 
 ### Technical topics
 This section covers specialized technical guides on frameworks, workflows, and patterns in Firefox iOS — from `BrowserKit` and Window Management to benchmarking and `NotificationCenter` usage.
