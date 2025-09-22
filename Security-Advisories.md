@@ -93,13 +93,18 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 The initial step above will drop you into a Python virtual environment. To exit out of this, simply run `deactivate` in your shell. 
 
 ## Generating CVEs
-Typically you will not need to generate CVEs yourself, instead you can ping an existing team member and ask for one (see 'Resolving CVEs' above). However, if you would like to generate CVEs here are the basic steps:
-1. You will need to obtain the CVE credentials (security keys) for the Mozilla org. These will be in a .sh script which runs a series of `export` commands
-3. Download the https://github.com/RedHatProductSecurity/cvelib repo and install the tools using the instructions on the README (you may need to `brew install pipx`)
-4. Ensure your credentials have been exported to your current shell environment (e.g. run `source <credentials sh file>` and then check they're set by running `env`). You can run `cve org` to double-check that things are setup correctly.
-5. Generate a CVE by running `cve reserve`
-6. Add this CVE to the `alias` field of the Bugzilla ticket
+Typically you will not need to generate CVEs yourself, instead you can ping an existing team member and ask for one (see 'Resolving CVEs' above). 
 
+### Tooling Setup
+1. You will need to obtain the CVE credentials (security keys) for the Mozilla org. These will be in a .sh script which runs a series of `export` commands
+2. Download the https://github.com/RedHatProductSecurity/cvelib repo and install the tools using the instructions on the README (you may need to `brew install pipx`)
+4. Ensure your credentials have been exported to your current shell environment (e.g. run `source <credentials sh file>` and then check they're set by running `env`). You can run `cve org` to double-check that things are setup correctly.
+
+### Creating a CVE
+1. Generate a CVE by running `cve reserve`
+2. Add this CVE to the `alias` field of the Bugzilla ticket
+
+Note: if for some reason a CVE isn't used, it should not be ignored/discarded. Reach out to the security team, so that it can be tracked and reused later.
 
 # Publication
 Generally for iOS no further action should be needed. Once the private repo PR with the iOS advisories is merged, the release management team will handle the process of publishing the public announcement. If for some reason the advisory was created outside the normal release cycle schedule, you can ping #release-coordination to ask for the advisory to be made public (tag @tritter @dveditz for visibility).
