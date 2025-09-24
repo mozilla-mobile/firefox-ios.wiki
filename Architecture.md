@@ -24,20 +24,22 @@ In the current codebase there are many anti-patterns used consistently throughou
 
 - [When to use extensions](https://github.com/mozilla-mobile/firefox-ios/wiki/When-To-Use-Extensions)
 
-## New Patterns
-Some new patterns we are working on introducing into the project are Redux and the coordinator pattern.
+## Patterns
+Some patterns we are using in the project are Redux and the coordinator pattern.
 
 ### Navigation & Coordinators
-Work is ongoing to incorporate coordinators, see the link below on how to make use of these during development.
+Coordinators are used to navigate in all the main areas of the codebase. See the link below on how to make use of these during development.
 - [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
 
 ### Redux
-Work has not yet begun on incorporating Redux but we intend to start introducing this in the near future. See more info in the link below on what it is and how we intend to use it.
+Redux is integrated in all the main areas of the application, although some places still need improvement to be consistent. See more info in the link below on what it is and how we intend to use it.
 
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
+- [How to implement](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-%E2%80%90-How-to-Implement)
+- [Guidelines + FAQs](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-Guidelines---FAQs)
 
 ### Event Queue
-The Event Queue is a new API for managing enqueued actions that can depend upon or more events or states in the app. 
+The Event Queue is an API for managing enqueued actions that can depend upon or more events or states in the app. 
 
 - [Event Queue](https://github.com/mozilla-mobile/firefox-ios/wiki/Event-Queue)
 
