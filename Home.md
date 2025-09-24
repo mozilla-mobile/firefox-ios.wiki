@@ -11,6 +11,7 @@ This space is for contributors and maintainers to find technical documentation, 
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
 
 ## 🏗 Architecture
+- [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture)
 - [Application Code Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-code-overview)
 - [Application Features Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-features-overview)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
