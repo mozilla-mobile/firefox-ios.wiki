@@ -12,7 +12,6 @@ This space is for contributors and maintainers to find technical documentation, 
 
 ## 🏗 Architecture
 - [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture)
-- [Application Code Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-code-overview)
 - [Application Features Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-features-overview)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
 - [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
