@@ -6,4 +6,4 @@ When faced with the choice between SwiftUI and UIKit, refer to the attached deci
 
 
 ### Themening
-See ![Themeing: SwiftUI View](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system#b-swiftui-view)
+See [Themeing: SwiftUI View](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system#b-swiftui-view)
