@@ -54,7 +54,7 @@ For more information on what this query returns, please see the [Frecency Algori
 ### Tiles precedence flow chart
 To help visualize the tiles precedence, here's a diagram.
 
-![Top sites tiles precedence](https://github.com/mozilla-mobile/firefox-ios/assets/11338480/70d50a07-79a0-4a36-b731-1b97487a944c)
+![Top sites tiles precedence](https://github.com/user-attachments/assets/c7192d34-52c8-4198-affd-a990369caf96)
 
 ### Top Site Cell UI
 
