@@ -1,3 +1,5 @@
+> ⚠️ The process outlined here is outdated since we moved to weekly release from the `main` branch
+
 # Overview
 These are instructions for preparing a release branch in firefox-ios and starting the next Nightly development cycle. This will cover which steps release management covers for both Firefox iOS and Focus iOS, and which steps developers should cover. Note that the gap between the soft freeze and hard freeze is typically three weeks.
 
