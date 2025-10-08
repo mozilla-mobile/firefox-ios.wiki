@@ -33,12 +33,12 @@ This section outlines day-to-day development practices — coding guidelines, te
 - [Theming System and Themeable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
 
 ## 📦 Releases
-- [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist)
 - [Bitrise overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
+- [Requesting an uplift to a release branch](https://github.com/mozilla-mobile/firefox-ios/wiki/Requesting-an-uplift-to-a-release-branch)
 - [Retry Bitrise Pipeline](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
 - [Release & Nightly CI workflows](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-&-Nightly-CI-Workflows)
 - [Health Monitoring](https://github.com/mozilla-mobile/firefox-ios/wiki/Health-Monitoring)
-- [Requesting an uplift to a release branch](https://github.com/mozilla-mobile/firefox-ios/wiki/Requesting-an-uplift-to-a-release-branch)
+- [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist)
 
 ## 🧪 Testing
 ### Unit tests
