@@ -23,7 +23,7 @@ This space is for contributors and maintainers to find technical documentation, 
 - [Guidelines + FAQs](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-Guidelines---FAQs)
 
 ## 🔧 Development
-> ❗[Development homepage](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-homepage) has supplemental information, this section is a short summary of our principal documentation pages to get you started.
+> ❗[Development homepage](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-homepage) contains all subpages.
 
 This section outlines day-to-day development practices — coding guidelines, testing, debugging, and CI tools — to help contributors write consistent, reliable, and maintainable code.
 - [Code Style](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Style)
