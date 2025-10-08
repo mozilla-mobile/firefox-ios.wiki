@@ -40,13 +40,6 @@ This section outlines day-to-day development practices — coding guidelines, te
 - [Health Monitoring](https://github.com/mozilla-mobile/firefox-ios/wiki/Health-Monitoring)
 - [Requesting an uplift to a release branch](https://github.com/mozilla-mobile/firefox-ios/wiki/Requesting-an-uplift-to-a-release-branch)
 
-### CI system - Bitrise
-- [Bitrise General Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
-- [Bitrise Builds & Pipelines - How to Rebuild](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
-
-### Crash Reporting
-- [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry)
-
 ## 🧪 Testing
 ### Unit tests
 - [Why and how to write Unit tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Why-and-how-to-write-unit-tests)
