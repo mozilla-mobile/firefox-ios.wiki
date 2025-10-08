@@ -1,6 +1,6 @@
 ## Context
 
-Request a review from **@relman** in the **@mergify** PR, who will decide if the uplift can land in the upcoming release.
+Once the uplift is created towards the release branch with `@Mergifyio backport release/vXXX.X`, you need to request a review from **@relman** on the **@mergify** PR. They will decide if the uplift can land in the upcoming release.
 
 ### Uplift request
 > Copy this form into your PR and answer the questions below. 
