@@ -6,6 +6,17 @@ This section outlines day-to-day development practices — coding guidelines, te
 - [A Brief Overview of Accessibility](https://github.com/mozilla-mobile/firefox-ios/wiki/A-Brief-Overview-of-Accessibility)
 - [Theming System and Themeable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Theming-system)
 
+## 🔍 Feature Overviews
+The documentation found here is best thought of as an informative mental map of the feature discussed, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
+
+- [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
+- [Enhanced Tracking Protection](https://github.com/mozilla-mobile/firefox-ios/wiki/Enhanced-Tracking-Protection-(ETP))
+- [Search Engines](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
+- [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
+- [Sponsored tiles](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles)
+- [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
+- [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
+
 ## 🌐 Localization
 - [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
 - [Import and Export with Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
@@ -36,17 +47,6 @@ This section outlines day-to-day development practices — coding guidelines, te
 - [How to trigger WKUIDelegate methods](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-trigger-different-WKUIDelegate-methods)
 - [Run local server to test websites locally](https://github.com/mozilla-mobile/firefox-ios/wiki/Run-local-server-to-test-websites-locally)
 - [WKWebView navigation and security considerations](https://github.com/mozilla-mobile/firefox-ios/wiki/WKWebView-navigation-and-security-considerations)
-
-## 🔍 Feature Overviews
-The documentation found here is best thought of as an informative mental map of the feature discussed, rather than a complete breakdown of the code; for that, you should dig into the code itself. However, these documents will allow you to understand the ideas and intentions behind how some features were designed, and how to use them easily.
-
-- [Contextual Feature Recommender](https://github.com/mozilla-mobile/firefox-ios/wiki/Contextual-Feature-Recommender)
-- [Enhanced Tracking Protection](https://github.com/mozilla-mobile/firefox-ios/wiki/Enhanced-Tracking-Protection-(ETP))
-- [Search Engines](https://github.com/mozilla-mobile/firefox-ios/wiki/Search-Engines-in-Fx-IOS)
-- [Top Sites/Shortcuts](https://github.com/mozilla-mobile/firefox-ios/wiki/How-do-Top-Sites-(Shortcuts)-work%3F)
-- [Sponsored tiles](https://github.com/mozilla-mobile/firefox-ios/wiki/Sponsored-tiles)
-- [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
-- [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
 
 ## 🧰 Technical topics
 This section covers specialized technical guides on frameworks, workflows, and patterns in Firefox iOS — from `BrowserKit` and Window Management to benchmarking and `NotificationCenter` usage.
