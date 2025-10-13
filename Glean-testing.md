@@ -25,42 +25,7 @@ You can read more about this in [Glean debugging docs](https://mozilla.github.io
 
 # Unit Testing Glean Telemetry
 
-We should unit test our telemetry using a mock instead of relying on the Glean dependency directly. Our general guidelines are:
-
-## 1. When testing with integration tests (i.e. middlewares)
-
-### Do:
-Mock the telemetry struct themselves and test that the methods are being called.
-
-```swift
-    var mockMicrosurveyTelemetry: MockMicrosurveyTelemetry!
-
-    override func setUp() {
-        super.setUp()
-        mockMicrosurveyTelemetry = MockMicrosurveyTelemetry()
-    }
-
-    private func createSubject() -> MicrosurveyMiddleware {
-        return MicrosurveyMiddleware(microsurveyTelemetry: mockMicrosurveyTelemetry)
-    }
-```
-
-### Avoid:
-Using the `MockGleanWrapper`.
-
-```swift
-    private func createSubject() -> MicrosurveyMiddleware {
-        return MicrosurveyMiddleware(microsurveyTelemetry: MicrosurveyTelemetry(gleanWrapper: MockGleanWrapper())
-    }
-```
-
-## 2. When testing with the telemetry struct (i.e. `MicrosurveyTelemetry`)
-
-### Do:
-Use the MockGleanWrapper. More details here.
-
-### Avoid:
-Using `Glean.shared` testing framework until crashes are resolved.
+We should unit test our telemetry using a mock instead of relying on the Glean dependency directly. 
 
 ## Background Context
 Previously, we were unit testing our telemetry using Glean directly. However, we want to stop depending on Glean for our unit tests since relying on Glean caused flaky and unreliable tests that would crash. We created a `GleanWrapper` protocol that allows us to mock the dependency of Glean in unit tests. 
@@ -148,6 +113,43 @@ final class ExampleTelemetryTests: XCTestCase {
     }
 }
 ```
+
+## General guidelines are:
+
+### 1. When testing with integration tests (i.e. middlewares)
+
+#### Do:
+Mock the telemetry struct themselves and test that the methods are being called.
+
+```swift
+    var mockMicrosurveyTelemetry: MockMicrosurveyTelemetry!
+
+    override func setUp() {
+        super.setUp()
+        mockMicrosurveyTelemetry = MockMicrosurveyTelemetry()
+    }
+
+    private func createSubject() -> MicrosurveyMiddleware {
+        return MicrosurveyMiddleware(microsurveyTelemetry: mockMicrosurveyTelemetry)
+    }
+```
+
+#### Avoid:
+Using the `MockGleanWrapper`.
+
+```swift
+    private func createSubject() -> MicrosurveyMiddleware {
+        return MicrosurveyMiddleware(microsurveyTelemetry: MicrosurveyTelemetry(gleanWrapper: MockGleanWrapper())
+    }
+```
+
+### 2. When testing with the telemetry struct (i.e. `MicrosurveyTelemetry`)
+
+#### Do:
+Use the MockGleanWrapper. More details above.
+
+#### Avoid:
+Using `Glean.shared` testing framework until crashes are resolved.
 
 ## Resources
 * Example of Telemetry Testing: https://github.com/mozilla-mobile/firefox-ios/pull/29814
