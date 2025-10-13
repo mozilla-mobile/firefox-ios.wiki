@@ -50,7 +50,7 @@ struct ExampleTelemetry {
     }
 }
 ```
-## General guidelines are:
+## General Testing Telemetry Guidelines
 
 ### 1. When testing with integration tests (i.e. middlewares)
 
