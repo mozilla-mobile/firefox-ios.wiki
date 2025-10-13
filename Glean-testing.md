@@ -143,10 +143,10 @@ Using the `MockGleanWrapper`.
     }
 ```
 
-### 2. When testing with the telemetry struct (i.e. `MicrosurveyTelemetry`)
+### 2. When testing with the telemetry struct
 
 #### Do:
-Use the MockGleanWrapper. More details above.
+Use the MockGleanWrapper. More details [above](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing#using-mockgleanwrapper-in-the-tests).
 
 #### Avoid:
 Using `Glean.shared` testing framework until crashes are resolved.
