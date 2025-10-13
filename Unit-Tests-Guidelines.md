@@ -265,3 +265,12 @@ func greeting() -> String {
 ```
 
 When writing tests, we also want to use a specific test dates and avoid relying on `Date()` in general. If we want to test in different time zones, it should be intentional.  
+
+## 8. Testing with URLs
+In some tests, we have inconsistencies in which URL we want to test with. In general, we want to default to the following. 
+
+### Do:
+Use `URL(string: "https://www.example.com")!` when testing with a dummy url. 
+
+### Avoid:
+Using inconsistent and random URLs when the default one above suffices.
