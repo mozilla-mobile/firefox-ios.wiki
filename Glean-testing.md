@@ -108,18 +108,15 @@ final class ExampleTelemetryTests: XCTestCase {
         let subject = createSubject()
 
         subject.sendExtraTelemetry(value: true)
-
+        let event = GleanMetrics.Example.buttonTapped
         let savedEvent = try XCTUnwrap(
             gleanWrapper.savedEvent as? EventMetricType<GleanMetrics.Example.ButtonTappedExtra>
         )
         let savedExtras = try XCTUnwrap(
             gleanWrapper.savedExtras as? GleanMetrics.Example.ButtonTappedExtra
         )
-        let expectedMetricType = type(of: GleanMetrics.Example.buttonTapped)
-        let resultMetricType = type(of: savedEvent)
-        let message = TelemetryDebugMessage(expectedMetric: expectedMetricType, resultMetric: resultMetricType)
 
-        XCTAssert(resultMetricType == expectedMetricType, message.text)
+        XCTAssert(savedEvent === event, "Received \(savedEvent) instead of \(event)")
         XCTAssertEqual(gleanWrapper.recordEventCalled, 1)
         XCTAssertEqual(savedExtras.value, true)
     }
@@ -128,6 +125,7 @@ final class ExampleTelemetryTests: XCTestCase {
         let subject = createSubject()
 
         subject.sendExtraTelemetry(value: false)
+        let event = GleanMetrics.Example.buttonTapped
 
         let savedEvent = try XCTUnwrap(
             gleanWrapper.savedEvent as? EventMetricType<GleanMetrics.Example.ButtonTappedExtra>
@@ -135,11 +133,8 @@ final class ExampleTelemetryTests: XCTestCase {
         let savedExtras = try XCTUnwrap(
             gleanWrapper.savedExtras as? GleanMetrics.Example.ButtonTappedExtra
         )
-        let expectedMetricType = type(of: GleanMetrics.Example.buttonTapped)
-        let resultMetricType = type(of: savedEvent)
-        let message = TelemetryDebugMessage(expectedMetric: expectedMetricType, resultMetric: resultMetricType)
 
-        XCTAssert(resultMetricType == expectedMetricType, message.text)
+        XCTAssert(savedEvent === event, "Received \(savedEvent) instead of \(event)")
         XCTAssertEqual(gleanWrapper.recordEventCalled, 1)
         XCTAssertEqual(savedExtras.value, false)
     }
