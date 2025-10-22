@@ -14,3 +14,6 @@ Some parts of the `Dangerfile.swift` code relies on the code coverage informatio
 ```
 xcrun xccov view --report --json ~/Library/Developer/Xcode/DerivedData/Client-TODO/Logs/Test/*.xcresult > coverage.json
 ```
+
+## Writing new Danger functions
+You can refer to the Danger Github API [here](https://danger.systems/swift/reference).
