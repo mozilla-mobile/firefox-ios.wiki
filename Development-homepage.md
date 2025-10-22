@@ -58,3 +58,4 @@ This section covers specialized technical guides on frameworks, workflows, and p
 - [Simulating Default Browser Behavior in Debug Mode](https://github.com/mozilla-mobile/firefox-ios/wiki/Simulating-Default-Browser-Behavior-in-Debug-Mode-%E2%80%90-Guide)
 - [Code Benchmarking](https://github.com/mozilla-mobile/firefox-ios/wiki/Code-Benchmarking)
 - [Notifiable Protocol](https://github.com/mozilla-mobile/firefox-ios/wiki/Notifable-Protocol-and-the-NotificationCenter)
+- [How to run Danger Swift](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-run-Danger-swift)
