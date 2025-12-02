@@ -87,6 +87,22 @@ Use the `MockGleanWrapper`. More details [below](https://github.com/mozilla-mobi
 #### Avoid:
 Using `Glean.shared` testing framework until crashes are resolved.
 
+### 3. When testing metrics
+
+#### Do:
+When we are writing tests on validating if a metric has been called, we want to assert with the following:
+
+```
+XCTAssert(savedEvent === event, "Received \(savedEvent) instead of \(event)")
+```
+
+#### Avoid:
+Using `==` instead of `===`. This is because using `==` asserts on the types instead of the actual objects themselves. The tests are less valuable because if we take the example below, then changing the event from `GleanMetrics.Example.buttonTapped` to `GleanMetrics.Example.pageViewed` will not fail the assertion when it should.
+
+```
+XCTAssert(savedEvent == event, "Received \(savedEvent) instead of \(event)")
+```
+
 ## Using MockGleanWrapper in the Tests
 When testing the methods in the telemetry struct, we want to inject the `MockGleanWrapper` in the initializer. Instead of using `DefaultGleanWrapper`, we want to rely on the mock, which we can test to verify what methods are being called and what values are being sent.
 
