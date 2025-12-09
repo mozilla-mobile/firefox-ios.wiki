@@ -279,7 +279,7 @@ Using inconsistent and random URLs when the default one above suffices.
 
 When testing async functions that throw, hand-written do/catch blocks can be repetitive and inconsistent, especially when testing with non-Equatable types. Instead, use shared helpers to:
 
-* Assert that a specific error type is thrown
+* Assert that a specific non-Equatable error type is thrown
 * Assert that a specific Equatable error value is thrown
 * Optionally inspect associated values on the error
 
@@ -354,3 +354,79 @@ func test_loadData_manualDoCatch() async {
 ```
 
 Overall, we prefer the shared helpers instead of repeating error handling logic in every async test.
+
+## 10. Testing with Locale
+
+Using `Locale.current` or `Locale.preferredLanguages` directly in logic makes tests brittle and environment-dependent. Tests can start failing (or silently changing behavior) based on the developer’s machine, CI configuration, or device language/region.
+
+Instead, we introduce a `LocaleProvider` abstraction (see [PR #31018](https://github.com/mozilla-mobile/firefox-ios/pull/31018)) so that code can depend on an interface and tests can control locale explicitly.
+
+### Do:
+
+Inject a `LocaleProvider` into logic that depends on locale, and use `SystemLocaleProvider` in production.
+
+```swift
+final class GreetingService {
+    private let localeProvider: LocaleProvider
+
+    init(localeProvider: LocaleProvider = SystemLocaleProvider()) {
+        self.localeProvider = localeProvider
+    }
+
+    func greeting() -> String {
+        switch localeProvider.localeRegionCode {
+        case "FR":
+            return "Bonjour"
+        case "JP":
+            return "こんにちは"
+        default:
+            return "Hello"
+        }
+    }
+}
+```
+
+In tests, use `MockLocaleProvider` to control the locale:
+
+```swift
+func test_greeting_usesFrenchForFRRegion() {
+    // Given
+    let mockLocaleProvider = MockLocaleProvider(
+        current: Locale(identifier: "fr-FR"),
+        preferredLanguages: ["fr-FR"],
+        localeRegionCode: "FR"
+    )
+    let service = GreetingService(localeProvider: mockLocaleProvider)
+
+    // When
+    let result = service.greeting()
+
+    // Then
+    XCTAssertEqual(result, "Bonjour")
+}
+```
+
+This makes locale-dependent behavior:
+
+* Deterministic (tests always run with the same locale)
+* Easy to extend (add new region/language behavior)
+* Centralized (all platform locale usage goes through SystemLocaleProvider)
+
+### Avoid:
+Calling `Locale.current`, `Locale.preferredLanguages`, or `Locale.current.regionCode` directly inside logic that you intend to test.
+
+```swift
+// Avoid:
+final class GreetingService {
+    func greeting() -> String {
+        switch Locale.current.regionCode {
+        case "FR":
+            return "Bonjour"
+        default:
+            return "Hello"
+        }
+    }
+}
+```
+
+This couples behavior to the runtime environment, makes tests flaky across machines, and makes it hard to intentionally test different locales or regions. Use `LocaleProvider` instead.
