@@ -292,7 +292,7 @@ These helpers are defined in our test utilities (see [PR #31038](https://github.
 
 Use `assertAsyncThrowsEqual` when the error type is `Equatable` and you care about the exact value.
 
-```
+```swift
 enum NetworkError: Error, Equatable {
     case offline
     case invalidStatus(Int)
@@ -311,7 +311,7 @@ func test_loadData_throwsOffline() async {
 
 Use `assertAsyncThrows(ofType:verify:)` when you want to assert the type and then inspect details (like associated values).
 
-```
+```swift
 func alwaysBadStatus() async throws -> String {
     throw NetworkError.invalidStatus(500)
 }
@@ -339,6 +339,7 @@ This keeps tests:
 
 Writing ad-hoc do/catch blocks in each test to validate errors or making errors Equatable just for testing.
 
+```swift
 // Avoid:
 func test_loadData_manualDoCatch() async {
     do {
@@ -350,5 +351,6 @@ func test_loadData_manualDoCatch() async {
         XCTFail("Unexpected error: \(error)")
     }
 }
+```
 
 Overall, we prefer the shared helpers instead of repeating error handling logic in every async test.
