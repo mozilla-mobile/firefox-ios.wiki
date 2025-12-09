@@ -274,3 +274,81 @@ Use `URL(string: "https://www.example.com")!` when testing with a dummy url.
 
 ### Avoid:
 Using inconsistent and random URLs when the default one above suffices.
+
+## 9. Testing Errors in Async Context
+
+When testing async functions that throw, hand-written do/catch blocks can be repetitive and inconsistent, especially when testing with non-Equatable types. Instead, use shared helpers to:
+
+* Assert that a specific error type is thrown
+* Assert that a specific Equatable error value is thrown
+* Optionally inspect associated values on the error
+
+These helpers are defined in our test utilities (see [PR #31038](https://github.com/mozilla-mobile/firefox-ios/pull/31038)).
+
+* assertAsyncThrows(ofType:_:)
+* assertAsyncThrowsEqual(_:_:)
+
+### Do:
+
+Use `assertAsyncThrowsEqual` when the error type is `Equatable` and you care about the exact value.
+
+```
+enum NetworkError: Error, Equatable {
+    case offline
+    case invalidStatus(Int)
+}
+
+func loadData() async throws -> String {
+    throw NetworkError.offline
+}
+
+func test_loadData_throwsOffline() async {
+    await assertAsyncThrowsEqual(NetworkError.offline) {
+        _ = try await loadData()
+    }
+}
+```
+
+Use `assertAsyncThrows(ofType:verify:)` when you want to assert the type and then inspect details (like associated values).
+
+```
+func alwaysBadStatus() async throws -> String {
+    throw NetworkError.invalidStatus(500)
+}
+
+func test_loadData_throwsInvalidStatus500() async {
+    await assertAsyncThrows(ofType: NetworkError.self) {
+        _ = try await alwaysBadStatus()
+    } verify: { error in
+        guard case .invalidStatus(let code) = error else {
+            XCTFail("Expected invalidStatus error")
+            return
+        }
+        XCTAssertEqual(code, 500)
+    }
+}
+```
+
+This keeps tests:
+
+* Focused on behavior rather than do/catch boilerplate
+* Consistent in how they assert thrown errors
+* Easier to scan and maintain
+
+**Avoid:**
+
+Writing ad-hoc do/catch blocks in each test to validate errors or making errors Equatable just for testing.
+
+// Avoid:
+func test_loadData_manualDoCatch() async {
+    do {
+        _ = try await loadData()
+        XCTFail("Expected error")
+    } catch let error as NetworkError {
+        XCTAssertEqual(error, .offline)
+    } catch {
+        XCTFail("Unexpected error: \(error)")
+    }
+}
+
+Overall, we prefer the shared helpers instead of repeating error handling logic in every async test.
