@@ -14,7 +14,13 @@ In order to verify what data is being sent through Glean, you can use the glean 
 - Events Ping -> firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=events
 - Baseline Ping -> firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=baseline
 ```
-* Open safari on either the simulator that has firefox installed with the build you are trying to test, or on a device that has the version of firefox you are trying to test installed
+* If you are on simulator, you can open the test URL using the terminal command:
+```sh
+xcrun simctl openurl booted <URL>
+```
+_(booted targets whichever simulator is currently running.)_
+
+* Alternatively, you can open safari on either the simulator that has firefox installed with the build you are trying to test, or on a device that has the version of firefox you are trying to test installed
 * Paste the deeplink url into the safari navigation bar and it should prompt you to open firefox, accept this prompt
 * Use firefox to do things that would result in Glean data being sent
 * Navigate to the glean debug dashboard here: https://debug-ping-preview.firebaseapp.com/
