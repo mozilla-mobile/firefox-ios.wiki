@@ -100,12 +100,13 @@ Typically you will not need to generate CVEs yourself, instead you can ping an e
 2. Download the https://github.com/RedHatProductSecurity/cvelib repo and install the tools using the instructions on the README (you may need to `brew install pipx`)
 4. Ensure your credentials have been exported to your current shell environment (e.g. run `source <credentials sh file>` and then check they're set by running `env`). You can run `cve org` to double-check that things are setup correctly.
 
-### Troubleshooting
-- If you're prompted for your credentials or API, make sure you've run `source <credentials file>` (ex: `source cve_details_no_bugzilla.sh`, while in the root directory of the `cvelib-master` repository)
-
 ### Creating a CVE
 1. Generate a CVE by running `cve reserve`
 2. Add this CVE to the `alias` field of the Bugzilla ticket
+
+
+### Troubleshooting
+- If you're prompted for your credentials or API, make sure you've run `source <credentials file>` (ex: `source cve_details_no_bugzilla.sh`, while in the root directory of the `cvelib-master` repository)
 
 Note: if for some reason a CVE isn't used, it should not be ignored/discarded. Reach out to the security team, so that it can be tracked and reused later.
 
