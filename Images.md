@@ -15,7 +15,7 @@ If an Acorn icon exists, use that instead of adding a one-off image from design.
     * Confirm there isn’t already a matching icon in the iOS project (search the asset catalog and `StandardImageIdentifiers`).
 
 2. Add the icon as a new Image Set in the asset catalog
-    * In Xcode, open the app’s Assets.xcassets.
+    * In Xcode, open the app’s Images.xcassets.
     * Create a New Image Set.
     * Name the image set exactly like the Acorn icon name, including the size suffix, for example:
         * `settingsLarge`
