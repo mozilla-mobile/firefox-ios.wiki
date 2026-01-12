@@ -23,18 +23,37 @@ Similar to strings, we've organized our accessibility identifiers according to w
 We are currently in the process of converting accessibility identifiers from strings and moving them into their respective structs. While this process is ongoing, we will have a mix of both.
 
 ### Image Identifiers
+To make image usage consistent and type-safe across the iOS codebase, all image assets must be referenced through image identifier structs instead of raw string literals.
 
-In order to more easily use images throughout the application, we're adding them, as we go, to the `StandardImageIdentifier` and `ImageIdentifier` struct. This will allow us to more easily work with images.
+There are **two distinct identifier types**, matching the two image categories used on iOS:
+
+- `StandardImageIdentifiers` – for standard (Acorn) images  
+- `ImageIdentifiers` – for normal (non-standard) images  
+
+This document **only describes naming and usage rules for the identifier structs**.  
+Detailed instructions for adding image assets live in separate documents and are linked below.
 
 #### `StandardImageIdentifiers`
-These are standardized icons that come from our Mozilla design system are used on all platforms. The icons live in the [the Acorn repository](https://github.com/FirefoxUX/acorn-icons). 
+`StandardImageIdentifiers` is used for **standard images** coming from Mozilla’s design system ([Acorn](https://github.com/FirefoxUX/acorn-icons)).
 
-Before adding an image provided by designers please check if an icon like this exists already in the project and if not if one is in Acorn. If an Acorn icon exists, it should be added to the project instead of the image provided by designers to avoid duplicates.
+**How to add Standard Images:**  
+See the dedicated documentation here: [Standard Images (Acorn icons)](https://github.com/mozilla-mobile/firefox-ios/wiki/Images#standard-images-acorn-icons)
 
-Whenever adding a new icon from Acorn, a new image set with the same name as the icon should be created (e.g. `settingsLarge`). The image set should use a single scale and have the checkbox "Preserve Vector Data" checked. All icons should be added as PDFs. Do not add Acorn icons in subfolder of the asset catalog.
-After creating the image set, the icon name has to be added to the correct size sub-struct of `StandardImageIdentifiers` in alphabetical order. The sizes available are Small (16x16), Medium (20x20), Large (24x24) and ExtraLarge (30x30). The correct size can be extrapolated from the icon image (e.g. `settingsLarge` belongs in the Large struct). The size is omitted from the constant name as the size can be inferred from the sub-struct name.
+##### Naming rules
 
-Some Acorn icons have multiple colours and can therefor not be tinted as iOS cannot handle the different colours. In this case a coloured icon in the desired tint has to be requested from design.
+* Identifiers are grouped by size using sub-structs:
+  * `Small` (16×16)
+  * `Medium` (20×20)
+  * `Large` (24×24)
+  * `ExtraLarge` (30×30)
+
+* The **size must not be included** in the identifier name.
+  * The size is inferred from the sub-struct.
+
+* Identifiers must be added:
+  * To the **correct size sub-struct**
+  * In **alphabetical order**
+
 
 #### `ImageIdentifiers`
 Images that are specific to Firefox for iOS should be added to `ImageIdentifiers`. If adding a new image asset, please be sure to add its string name to this struct in alphabetical order.
