@@ -34,22 +34,7 @@ If an Acorn icon exists, use that instead of adding a one-off image from design.
     * Check “Preserve Vector Data”.
 
 4. Register the icon in StandardImageIdentifiers
-    After the Image Set exists, add the icon identifier to StandardImageIdentifiers:
-    * Choose the correct size sub-struct based on the icon name/size:
-        * Small (16×16)
-        * Medium (20×20)
-        * Large (24×24)
-        * ExtraLarge (30×30)
-
-    Example: `settingsLarge` goes into the Large struct.
-
-    * Add the constant in alphabetical order within that struct.
-    * Omit the size suffix from the constant name (because the struct already implies the size).
-
-    Example pattern
-    * Asset name: `settingsLarge`
-    * Entry goes in: `StandardImageIdentifiers.Large`
-    * Constant name: `settings`
+    After the Image Set exists, add the icon identifier to StandardImageIdentifiers. For that please follow [this documentation](https://github.com/mozilla-mobile/firefox-ios/wiki/Strings,-%60AccessibilityIdentifiers%60,-%60ImageIdentifiers%60#standardimageidentifiers).
 
 5. Verify usage
     * Build the app and confirm the icon renders at the expected size.
