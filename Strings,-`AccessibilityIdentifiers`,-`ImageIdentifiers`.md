@@ -57,3 +57,6 @@ See the dedicated documentation here: [Standard Images (Acorn icons)](https://gi
 
 #### `ImageIdentifiers`
 Images that are specific to Firefox for iOS should be added to `ImageIdentifiers`. If adding a new image asset, please be sure to add its string name to this struct in alphabetical order.
+
+**How to add Normal Images:**  
+See the dedicated documentation here: [Normal Images (non-standard images)](https://github.com/mozilla-mobile/firefox-ios/wiki/Images#normal-images-non-standard-images)
