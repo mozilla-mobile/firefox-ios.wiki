@@ -49,10 +49,46 @@ If an Acorn icon exists, use that instead of adding a one-off image from design.
     * Build the app and confirm the icon renders at the expected size.
     * If the icon is used with tinting, confirm it tints correctly (see multi-color note below).
 
-## Important notes and edge cases
+### Important notes and edge cases
 **Avoid duplicates**
 If a designer provides an image that matches an existing Acorn icon (or one already in the project), do not add it - use the existing standard icon instead.
 
 **Multi-color Acorn icons**
 Some Acorn icons contain multiple colors. iOS cannot change the colors of a multi-color assets. If you need a tinted version (e.g. light/dark version) and the Acorn icon is multi-color:
 * Request a appropriate tinted asset from design (in the desired color/tint).
+
+###Adding light and dark variants
+Some standard images require different artwork for light and dark appearance modes (for example `lockSlashLarge`). In this case, only one Image Set is still used.
+
+Follow the standard steps above with the following adjustments:
+
+**Image Set configuration**
+* Create a single Image Set named after the base icon (e.g. `lockSlashLarge`).
+* In the Image Set settings, configure Appearances to:
+    * `Any, Dark`
+
+**Image assets**
+* Add the light version of the image to the `Any` appearance.
+* Add the dark version of the image to the `Dark` appearance.
+* Both images should be added as PDFs, using a single scale, with “Preserve Vector Data” checked.
+
+**Naming of source files**
+The underlying PDF files should include a suffix indicating their variant:
+* `lockSlashLargeLight`
+* `lockSlashLargeDark`
+
+These suffixes are only for the source image files. The Image Set name and the identifier in `StandardImageIdentifiers` do not change and continue to use the base name (lockSlashLarge).
+
+### Import script (automatic updates from Acorn)
+Mozilla iOS uses an automated import script to keep all standard images in sync with the Acorn repository.
+* A GitHub Action runs once per week.
+* The script compares the Acorn repository with the icons currently in the iOS project.
+* If any standard images have changed in Acorn, the script automatically updates the corresponding assets in the project.
+
+For this process to work correctly, strict adherence to the naming and structure rules described in this document is required:
+* Image set names must exactly match the Acorn icon names (including size suffixes).
+* Icons names must match the Acorn icon names.
+* Icons must not be placed in subfolders inside the asset catalog.
+* Icons must be added as PDFs with “Preserve Vector Data” enabled.
+
+If these conventions are not followed, the script will not be able to detect or update the images automatically.
