@@ -1,0 +1,58 @@
+# Overview
+
+## Standard Images (Acorn icons)
+
+Mozilla iOS uses a shared set of standardized icons from Mozilla’s design system so icons look consistent across platforms and we avoid duplicates. These icons live in the [Acorn repository](https://github.com/FirefoxUX/acorn-icons).
+
+When you need a new icon always check first:
+1. Does an equivalent icon already exist in the iOS project asset catalog?
+2. If not, does it exist in Acorn?
+If an Acorn icon exists, use that instead of adding a one-off image from design.
+
+### How to add a Standard Image
+1. Find the icon in Acorn
+    * Locate the icon in the Acorn repo.
+    * Confirm there isn’t already a matching icon in the iOS project (search the asset catalog and `StandardImageIdentifiers`).
+
+2. Add the icon as a new Image Set in the asset catalog
+    * In Xcode, open the app’s Assets.xcassets.
+    * Create a New Image Set.
+    * Name the image set exactly like the Acorn icon name, including the size suffix, for example:
+        * `settingsLarge`
+    * **Do not** put Acorn icons into subfolders inside the asset catalog. Keep them at the top level.
+
+3. Configure the Image Set correctly
+    * Inside the Image Set settings:
+    * Use a single scale (one PDF).
+    * Add the icon as a PDF.
+    * Check “Preserve Vector Data”.
+
+4. Register the icon in StandardImageIdentifiers
+    After the Image Set exists, add the icon identifier to StandardImageIdentifiers:
+    * Choose the correct size sub-struct based on the icon name/size:
+        * Small (16×16)
+        * Medium (20×20)
+        * Large (24×24)
+        * ExtraLarge (30×30)
+
+    Example: `settingsLarge` goes into the Large struct.
+
+    * Add the constant in alphabetical order within that struct.
+    * Omit the size suffix from the constant name (because the struct already implies the size).
+
+    Example pattern
+    * Asset name: `settingsLarge`
+    * Entry goes in: `StandardImageIdentifiers.Large`
+    * Constant name: `settings`
+
+5. Verify usage
+    * Build the app and confirm the icon renders at the expected size.
+    * If the icon is used with tinting, confirm it tints correctly (see multi-color note below).
+
+## Important notes and edge cases
+**Avoid duplicates**
+If a designer provides an image that matches an existing Acorn icon (or one already in the project), do not add it - use the existing standard icon instead.
+
+**Multi-color Acorn icons**
+Some Acorn icons contain multiple colors. iOS cannot change the colors of a multi-color assets. If you need a tinted version (e.g. light/dark version) and the Acorn icon is multi-color:
+* Request a appropriate tinted asset from design (in the desired color/tint).
