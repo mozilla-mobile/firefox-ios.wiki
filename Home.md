@@ -55,6 +55,7 @@ This section outlines day-to-day development practices — coding guidelines, te
 - [Sync Integration Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Sync-Integration-Tests)
 - [Automated UI Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-UI-Tests)
 - [Performance Tests](https://github.com/mozilla-mobile/firefox-ios/wiki/Performance-Tests)
+- [iOS XCUI Test TAE arquitecture](https://github.com/mozilla-mobile/firefox-ios/wiki/TAE-Architecture-Tests)
 
 ### Other
 - [QA Testing Process](https://github.com/mozilla-mobile/firefox-ios/wiki/QA-Testing-Process)
