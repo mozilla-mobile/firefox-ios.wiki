@@ -298,42 +298,52 @@ Duplicate Code: Not using page objects leads to duplicated selectors and logic a
 # Appendix
 ## Available Shortcut Methods
 **By Identifier (ID)**
-anyId(_ id:) - Finds any element type with the specified identifier.
-buttonId(_ id:) - Finds  button with the specified ident.
-staticTextId(_ id:) - Finds static text with the specified identifier.
-textFieldId(_ id:) - Finds a text field with the specified identifier.
-imageId(_ id:) - Finds an image with the specified identifier.
-switchById(_ id:) - Finds a switch/toggle with the specified identifier.
-tableCellById(_ id:) - Finds a table cell with the specified identifier.
-cellById(_ id:) - Finds a generic cell with the specified identifier.
-linkById(_ id:) - Finds a link with the specified identifier.
-navigationBarId(_ id:) - Finds a navigation bar with the specified identifier.
-searchFieldById(_ id:) - Finds a search field with the specified identifier.
+<pre>
+- anyId(_ id:) - Finds any element type with the specified identifier.
+- buttonId(_ id:) - Finds  button with the specified ident.
+- staticTextId(_ id:) - Finds static text with the specified identifier.
+- textFieldId(_ id:) - Finds a text field with the specified identifier.
+- imageId(_ id:) - Finds an image with the specified identifier.
+- switchById(_ id:) - Finds a switch/toggle with the specified identifier.
+- tableCellById(_ id:) - Finds a table cell with the specified identifier.
+- cellById(_ id:) - Finds a generic cell with the specified identifier.
+- linkById(_ id:) - Finds a link with the specified identifier.
+- navigationBarId(_ id:) - Finds a navigation bar with the specified identifier.
+- searchFieldById(_ id:) - Finds a search field with the specified identifier.
+</pre>
 
 **By Label (Text Content)**
-staticTextByLabel(_ label:) - Finds static text matching the exact label.
-buttonByLabel(_ label:) - Find  a button by its label or identifier.
-cellByLabel(_ label:) - Finds a cell by its label.
-tableCellByLabel(_ label:) - Finds a table cell by its label or identifier.
-linkStaticTextByLabel(_ label:) - Finds static text within a link by exact label.
-navigationBarByTitle(_ label:) - Finds a navigation bar by its title (identifier or label)
+<pre>
+- staticTextByLabel(_ label:) - Finds static text matching the exact label.
+- buttonByLabel(_ label:) - Find  a button by its label or identifier.
+- cellByLabel(_ label:) - Finds a cell by its label.
+- tableCellByLabel(_ label:) - Finds a table cell by its label or identifier.
+- linkStaticTextByLabel(_ label:) - Finds static text within a link by exact label.
+- navigationBarByTitle(_ label:) - Finds a navigation bar by its title (identifier or label)
+</pre>
 
 **By ID or Label (Flexible)**
-anyIdOrLabel(_ value:) - Finds any element matching identifier OR label.
-buttonIdOrLabel(_ value:) - Find  a button matching identifier OR label.
-switchByIdOrLabel(_ value:) - Finds a switch matching identifier OR label.
+<pre>
+- anyIdOrLabel(_ value:) - Finds any element matching identifier OR label.
+- buttonIdOrLabel(_ value:) - Find  a button matching identifier OR label.
+- switchByIdOrLabel(_ value:) - Finds a switch matching identifier OR label.
+</pre>
 
 **Partial Text Matching**
-staticTextLabelContains(_ text:) - Finds static text where the label contains the specified text.
-cellStaticTextLabelContains(_ text:) - Finds static text in cells containing the specified text (case-insensitive).
-buttonLabelContains(_ text:) - Finds a button whose label contains the specified text (case-insensitive).
+<pre>
+- staticTextLabelContains(_ text:) - Finds static text where the label contains the specified text.
+- cellStaticTextLabelContains(_ text:) - Finds static text in cells containing the specified text (case-insensitive).
+- buttonLabelContains(_ text:) - Finds a button whose label contains the specified text (case-insensitive).
+</pre>
 
 **Specialized Shortcuts**
-collectionViewIdOrLabel(_ value:) - Finds a collection view by identifier or label.
-tableIdOrLabel(_ value:) - Finds a table by identifier or label.
-firstTable( ) - Finds the first table in the view hierarchy.
-tableFirstMatch( ) - Returns a first match strategy for tables.
-tableOtherById(_ id:) - Finds an "other" element within tables by identifier.
-webViewOtherByLabel(_ label:) - Finds an "other" element in web views by label or identifier.
-alertByTitle(_ title:) - Finds an alert containing the specified title (case-insensitive).
-springboardPasscodeField( ) - Finds the system passcode field on the springboard.
+<pre>
+- collectionViewIdOrLabel(_ value:) - Finds a collection view by identifier or label.
+- tableIdOrLabel(_ value:) - Finds a table by identifier or label.
+- firstTable( ) - Finds the first table in the view hierarchy.
+- tableFirstMatch( ) - Returns a first match strategy for tables.
+- tableOtherById(_ id:) - Finds an "other" element within tables by identifier.
+- webViewOtherByLabel(_ label:) - Finds an "other" element in web views by label or identifier.
+- alertByTitle(_ title:) - Finds an alert containing the specified title (case-insensitive).
+- springboardPasscodeField( ) - Finds the system passcode field on the springboard.
+</pre>
