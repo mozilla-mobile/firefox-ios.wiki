@@ -11,7 +11,20 @@ This guide is designed to get started quickly with writing automated tests. By t
 4. **Observability Ready**: Prepares for metrics, reporting, and AI-based test classifications to better understand test results and failures.
 
 ## Architecture Overview
-The test automation framework is organized into the following structure:
+The TAE (Test Automation Efficiency) framework is built on a **Modular Page Object Model (POM)**. This architecture separates the **intent** of the test from the **implementation** of the UI.
+
+❌ **Legacy Approach (Non-TAE)**
+**The Problem**: The test is "noisy." It is filled with `AccessibilityIdentifiers`, manual waits (`mozWaitForElement`), and direct interactions with `app.tables.cells`. If the UI hierarchy changes, this test (and every other test like it) will break.
+
+<img width="817" height="487" alt="Screenshot 2026-01-22 at 10 55 55" src="https://github.com/user-attachments/assets/a81b4071-b326-49bf-adb7-a7f2bcb4f13a" />
+
+✅ TAE Approach
+**The Benefit**: The test focuses on the **User Journey**. We use Page Objects (`toolbarScreen`, `settingScreen`) to hide the complexity. The test is readable, maintainable, and stable.
+
+<img width="809" height="421" alt="Screenshot 2026-01-22 at 10 57 10" src="https://github.com/user-attachments/assets/cfc597e0-c413-4cad-bcd2-0c0ab28f18b9" />
+
+**Key Structural Components**
+To achieve the clean code seen above, the framework is organized into specific layers. Each layer has a single responsibility:
 
 <pre>
 XCUITest/
@@ -35,10 +48,15 @@ XCUITest/
 </pre>
 
 ### Key components
-* **Page Screens**: Contains the page objects representing different screens in the application. Each file defines actions and assertions for a specific screen.
-* **Selectors**: Contains the element locators for each screen. This separates the 'what' from the 'how' in your tests.
-* **Utils**: Contains helper utilities like navigation registry, user state management, and the screen graph.
-* **Test Files**: Contains the actual test cases that use the page objects to perform test scenarios.
+* **Page Screens**: Represents a specific UI view. It contains the logic for how to interact with that screen (e.g., `tapSettings()`) and how to verify it (e.g., `assertButtonExists()`).
+* **Selectors**: Centralizes element lookups. This separates the "What" from the "How." We use `SelectorShortcuts` to keep definitions readable.
+* **Utils**: Contains the "Engine" of the framework, including the **Navigation Registry** (handling screen transitions) and **User State** (managing settings/logins).
+* **Test Files**: The high-level scripts that orchestrate the Page Objects to validate a feature.
+
+### How the Layers Interact
+1. **Tests** call **Page Screen** to perform actions.
+2. **Page Screens** use **Selectors** to find elements.
+3. **Selectors** use **SelectorHelper** to translate identifiers into real `XCUIElements`
 
 # Understanding Selectors
 ## What is a selector?
