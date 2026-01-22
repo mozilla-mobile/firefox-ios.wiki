@@ -2,14 +2,13 @@
 ## Overview
 Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
 
-This guide is designed to get started quickly with writing automated tests. By the end of this guide, you will understand how to create selectors, build page objects, write tests, and follow best practices for test automation.
+This guide is designed to get started quickly with writing automated tests. By the end of this guide, you will understand how to create locators, build page objects, write tests, and follow best practices for test automation.
 
 ## Why the Refactor?
 1. **Maintainability**: Decouples screens and transitions for modularity.  Each screen is independent, making it easier to update when the UI changes.
 2. **Readability**: Abstraction through POM improves clarity and reduces selector duplication.  Tests become more readable and easier to understand.
-3. **Scalability**: Supports UI experiments and feature flags.  The architecture can adapt to A/B testing and gradual feature rollouts.
-4. **Performance and Stability**: Centralized waits and stabilization utilities reduce test flakiness and improve reliability. 
-5. **Observability Ready**: Prepares for metrics, reporting, and AI-based test classifications to better understand test results and failures.
+3. **Performance and Stability**: Centralized waits and stabilization utilities reduce test flakiness and improve reliability. 
+4. **Observability Ready**: Prepares for metrics, reporting, and AI-based test classifications to better understand test results and failures.
 
 ## Architecture Overview
 The test automation framework is organized into the following structure:
