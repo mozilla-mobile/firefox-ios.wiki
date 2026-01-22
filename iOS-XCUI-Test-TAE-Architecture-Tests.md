@@ -26,6 +26,7 @@ The TAE (Test Automation Efficiency) framework is built on a **Modular Page Obje
 <img width="809" height="421" alt="Screenshot 2026-01-22 at 10 57 10" src="https://github.com/user-attachments/assets/cfc597e0-c413-4cad-bcd2-0c0ab28f18b9" />
 
 **Key Structural Components**
+
 To achieve the clean code seen above, the framework is organized into specific layers. Each layer has a single responsibility:
 
 <pre>
