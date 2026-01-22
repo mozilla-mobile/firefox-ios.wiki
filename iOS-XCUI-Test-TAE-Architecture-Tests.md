@@ -94,19 +94,19 @@ Common shortcut methods include:
 
 Without shortcuts:
 
-<img width="1076" height="194" alt="Screenshot 2026-01-16 at 10 58 08" src="https://github.com/user-attachments/assets/a1b7ab37-65be-4d13-8a6d-adacaddb4cb4" />
+<img width="600" alt="Screenshot 2026-01-16 at 10 58 08" src="https://github.com/user-attachments/assets/a1b7ab37-65be-4d13-8a6d-adacaddb4cb4" />
 
 With shortcuts:
 
-<img width="824" height="82" alt="Screenshot 2026-01-16 at 11 01 17" src="https://github.com/user-attachments/assets/be7de28c-5716-4138-9fc0-83422e8735cb" />
+<img width="600" alt="Screenshot 2026-01-16 at 11 01 17" src="https://github.com/user-attachments/assets/be7de28c-5716-4138-9fc0-83422e8735cb" />
 
 The shortcut version is self-documenting and much easier to understand. For example, when we define this kind of shortcut
 
-<img width="1118" height="370" alt="Screenshot 2026-01-16 at 11 03 56" src="https://github.com/user-attachments/assets/c7a4f86f-80b0-47e3-a537-f55f7b046e31" />
+<img width="600" alt="Screenshot 2026-01-16 at 11 03 56" src="https://github.com/user-attachments/assets/c7a4f86f-80b0-47e3-a537-f55f7b046e31" />
 
 Then, in the Selector class, we can use it in this way
 
-<img width="999" height="186" alt="Screenshot 2026-01-16 at 11 04 24" src="https://github.com/user-attachments/assets/1a65a56e-4dd3-45a2-bf58-fdf7e9b17af8" />
+<img width="600" alt="Screenshot 2026-01-16 at 11 04 24" src="https://github.com/user-attachments/assets/1a65a56e-4dd3-45a2-bf58-fdf7e9b17af8" />
 
 When the original test used: `app.staticTexts["No passwords found"])`
 
@@ -115,7 +115,7 @@ When the original test used: `app.staticTexts["No passwords found"])`
 
 ### Creating new Shortcuts
 
-<img width="952" height="639" alt="Screenshot 2026-01-16 at 11 06 36" src="https://github.com/user-attachments/assets/e6061863-a00d-4271-bf18-801ecb73d82d" />
+<img width="600" alt="Screenshot 2026-01-16 at 11 06 36" src="https://github.com/user-attachments/assets/e6061863-a00d-4271-bf18-801ecb73d82d" />
 
 For the available Shortcut Methods see the appendix of this document.
 
