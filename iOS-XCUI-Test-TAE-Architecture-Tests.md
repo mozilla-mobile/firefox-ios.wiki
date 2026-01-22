@@ -14,11 +14,13 @@ This guide is designed to get started quickly with writing automated tests. By t
 The TAE (Test Automation Efficiency) framework is built on a **Modular Page Object Model (POM)**. This architecture separates the **intent** of the test from the **implementation** of the UI.
 
 ❌ **Legacy Approach (Non-TAE)**
+
 **The Problem**: The test is "noisy." It is filled with `AccessibilityIdentifiers`, manual waits (`mozWaitForElement`), and direct interactions with `app.tables.cells`. If the UI hierarchy changes, this test (and every other test like it) will break.
 
 <img width="817" height="487" alt="Screenshot 2026-01-22 at 10 55 55" src="https://github.com/user-attachments/assets/a81b4071-b326-49bf-adb7-a7f2bcb4f13a" />
 
 ✅ TAE Approach
+
 **The Benefit**: The test focuses on the **User Journey**. We use Page Objects (`toolbarScreen`, `settingScreen`) to hide the complexity. The test is readable, maintainable, and stable.
 
 <img width="809" height="421" alt="Screenshot 2026-01-22 at 10 57 10" src="https://github.com/user-attachments/assets/cfc597e0-c413-4cad-bcd2-0c0ab28f18b9" />
