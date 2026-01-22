@@ -268,6 +268,484 @@ final class ToolbarScreen {
 4. **Keep Page Objects Focused**: Each page object should represent a single screen or component.
 5. **Make Timeouts Configurable**: Allow custom timeouts for slow operations while using sensible defaults.
 
+# Navigation Registration Files 
+
+## What Are Navigation Registration Files?
+
+Navigation Registration files define **how to navigate between different screens and states** in the Firefox iOS app during UI testing. They act as a centralized map that tells the test framework:
+
+1. **What screens exist** in the app
+2. **How to transition** from one screen to another
+3. **What actions** can be performed on each screen
+4. **What conditions** affect navigation (e.g., logged in vs logged out)
+
+## Why Do We Use Them? (The Problem They Solve)
+
+### The Problem: Traditional UI Testing
+
+Without navigation registration, tests look like this:
+
+```swift
+// ❌ Traditional approach
+func testChangingSearchSettings() {
+    app.buttons["MenuButton"].waitAndTap()
+    app.tables.cells["Settings"].waitAndTap()
+    sleep(2) // Hope the screen loads
+    app.tables.cells["Search"].waitAndTap()
+    app.switches["ShowSuggestions"].waitAndTap()
+    // Now navigate back - have to remember the exact reverse path
+    app.navigationBars.buttons.element(boundBy: 0).waitAndTap()
+    app.navigationBars.buttons.element(boundBy: 0).waitAndTap()
+}
+```
+
+**Problems with this approach:**
+- ❌ **Duplicated code**: Every test that needs Settings must rewrite the navigation
+- ❌ **Brittle**: If menu structure changes, 50+ tests break
+- ❌ **Unclear**: Hard to understand what's being tested vs how to get there
+- ❌ **No validation**: Can create invalid navigation paths (e.g., can't go from Search to TabTray directly)
+- ❌ **Maintenance nightmare**: Navigation changes require updating every single test
+
+### The Solution: Navigation Registration with MappaMundi
+
+With navigation registration:
+
+```swift
+// ✅ With navigation registration (GOOD)
+func testChangingSearchSettings() {
+    navigator.goto(SearchSettings)  // One line - handles all navigation
+    // Perform your test actions
+    navigator.performAction(Action.ToggleSearchSuggestions)
+    // Done! Navigator knows how to get back
+}
+```
+
+**Benefits:**
+- ✅ **Single source of truth**: Navigation defined once, used everywhere
+- ✅ **Resilient**: UI changes only require updating registration files
+- ✅ **Clear intent**: Tests focus on WHAT to test, not HOW to navigate
+- ✅ **Validated paths**: MappaMundi ensures you can only navigate valid routes
+- ✅ **Easy maintenance**: Update navigation in one place, applies to all tests
+
+---
+
+## The Architecture: How It Works
+
+### 1. The MappaMundi State Machine
+
+The navigation system uses **MappaMundi**, a state machine library. Think of it like a graph:
+
+```
+[BrowserTab] --tap toolbar button--> [SettingsScreen]
+[SettingsScreen] --tap Search cell--> [SearchSettings]
+[SearchSettings] --back button--> [SettingsScreen]
+[SettingsScreen] --back button--> [BrowserTab]
+```
+
+Each node is a **screen state**, and edges are **transitions** (how to move between states).
+
+### 2. The Registration Flow
+
+Here's how registration files fit into the system:
+
+```
+BaseTestCase.swift
+    │
+    ├── Creates MMScreenGraph
+    │
+    └── NavigationRegistry.registerAll()
+            │
+            ├── registerToolBarNavigation()
+            ├── registerSettingsNavigation()
+            ├── registerTabTrayNavigation()
+            ├── registerUrlBarNavigation()
+            └── ... (registration functions)
+                    │
+                    └── Each function defines:
+                        - Screen states
+                        - Transitions between states
+                        - Actions on states
+                        - Conditions for navigation
+```
+
+### 3. Screen States (Defined in FxScreenGraph.swift:28-89)
+
+Screen states are **String constants** representing app screens:
+
+```swift
+let BrowserTab = "BrowserTab"           // Main browser screen
+let TabTray = "TabTray"                 // Tab switcher
+let SettingsScreen = "SettingsScreen"   // Main settings
+let SearchSettings = "SearchSettings"   // Search settings
+let URLBarOpen = "URLBarOpen"           // Address bar focused
+// ... 80+ more states
+```
+
+### 4. Actions (Defined in FxScreenGraph.swift:173-292)
+
+Actions represent **test operations** that can be performed:
+
+```swift
+class Action {
+    static let LoadURL = "LoadURL"
+    static let Bookmark = "Bookmark"
+    static let TogglePrivateMode = "TogglePrivateBrowing"
+    static let OpenNewTabFromTabTray = "OpenNewTabFromTabTray"
+    // ... 50+ more actions
+}
+```
+
+---
+
+## NavigationRegistry.swift - The Central Coordinator
+
+**Location:** `firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift`
+
+This is the **entry point** that orchestrates all navigation setup:
+
+```swift
+enum NavigationRegistry {
+    @MainActor
+    static func registerAll(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
+        registerZoomNavigation(in: map, app: app)
+        registerToolBarNavigation(in: map, app: app)
+        registerSettingsNavigation(in: map, app: app)
+        registerUrlBarNavigation(in: map, app: app)
+        registerLibraryPanelNavigation(in: map, app: app)
+        registerHomePanelNavigation(in: map, app: app)
+        registerTabMenuNavigation(in: map, app: app)
+        registerTabTrayNavigation(in: map, app: app)
+        registerCommonNavigation(in: map, app: app)
+        registerOnboardingNavigation(in: map, app: app)
+        registerMobileNavigation(in: map, app: app)
+        registerTrackingProtection(in: map, app: app)
+        registerContextMenuNavigation(in: map, app: app)
+        registerFxAccountNavigation(in: map, app: app)
+        registerMiscellanousNavigation(in: map, app: app)
+        registerMiscellanousActions(in: map)
+    }
+}
+```
+
+## Anatomy of a Registration File
+
+All registration files follow this pattern:
+
+```swift
+@MainActor
+func register<FeatureName>Navigation(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
+    // Define screen states and their transitions
+}
+```
+
+### Key Components
+
+#### 1. **addScreenState** - Define a Screen
+
+```swift
+map.addScreenState(SettingsScreen) { screenState in
+    // Define what you can do from this screen
+}
+```
+
+#### 2. **tap** - Navigate by Tapping
+
+```swift
+// Basic tap: Tap element to go to destination
+screenState.tap(table.cells["Search"], to: SearchSettings)
+
+// With action: Perform action while staying on screen
+screenState.tap(
+    app.buttons["BookmarkButton"],
+    forAction: Action.Bookmark,
+    transitionTo: BrowserTab
+)
+
+// Conditional: Different destination based on user state
+screenState.tap(
+    table.cells["Sync"],
+    to: SyncSettings,
+    if: "fxaUsername != nil"  // Only if logged in
+)
+```
+
+#### 3. **gesture** - Navigate via Gesture
+
+```swift
+// For complex interactions (swipe, press, multi-step)
+screenState.gesture(to: TabTray) {
+    app.buttons["TabsButton"].waitAndTap()
+}
+
+// Gesture with action (no navigation)
+screenState.gesture(forAction: Action.ToggleNoImageMode) { userState in
+    app.switches["BlockImages"].waitAndTap()
+}
+```
+
+#### 4. **press** - Long Press
+
+```swift
+screenState.press(link, to: WebLinkContextMenu)
+screenState.press(image, to: WebImageContextMenu)
+```
+
+#### 5. **backAction** - Define How to Go Back
+
+```swift
+screenState.backAction = navigationControllerBackAction(for: app)
+// This is a function that taps the navigation bar back button
+```
+
+#### 6. **dismissOnUse** - Auto-Dismiss After Action
+
+```swift
+screenState.dismissOnUse = true  // For modals/menus that close after use
+```
+
+#### 7. **noop** - No Operation (Stay on Same Screen)
+
+```swift
+screenState.noop(to: BrowserTab)  // Stay on BrowserTab after action
+```
+
+#### 8. **onEnter** - Code to Run When Entering Screen
+
+```swift
+screenState.onEnter { userState in
+    userState.numTabs = Int(app.otherElements["TabsTray"].cells.count)
+}
+```
+
+#### 9. **addScreenAction** - Global Action
+
+```swift
+// Action that can be performed from anywhere
+map.addScreenAction(Action.LoadURL, transitionTo: WebPageLoading)
+```
+
+---
+
+## Real Example from the Codebase
+
+### Example: registerToolBarNavigation.swift
+
+**Purpose:** Defines toolbar button interactions (back, forward, tabs, menu, reload).
+
+**File Location:** `registerToolbarNavigation.swift:55-134`
+
+```swift
+func registerToolBarNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
+    map.addScreenState(BrowserTab) { screenState in
+        // Tap address bar to open URL bar
+        makeURLBarAvailable(screenState, app: app)
+
+        // Tap menu button to open menu
+        screenState.tap(
+            app.buttons[AccessibilityIdentifiers.Toolbar.settingsMenuButton],
+            to: BrowserTabMenu
+        )
+
+        // Tap tracking protection button
+        screenState.tap(
+            app.buttons[AccessibilityIdentifiers.MainMenu.trackigProtection],
+            to: TrackingProtectionContextMenuDetails
+        )
+
+        // Long press on reload button
+        screenState.press(reloadButton, to: ReloadLongPressMenu)
+
+        // Tap reload button (reloads page, stays on BrowserTab)
+        screenState.tap(
+            reloadButton,
+            forAction: Action.ReloadURL,
+            transitionTo: WebPageLoading
+        )
+
+        // Long press on image shows context menu
+        let image = app.webViews.element(boundBy: 0).images.element(boundBy: 0)
+        screenState.press(image, to: WebImageContextMenu)
+
+        // Different behavior for iPad vs iPhone
+        if isTablet {
+            screenState.tap(app.buttons["TabsButton"], to: TabTray)
+        } else {
+            screenState.gesture(to: TabTray) {
+                app.buttons["TabsButton"].waitAndTap()
+            }
+        }
+    }
+}
+```
+
+**Key Insights:**
+- Defines multiple navigation paths from BrowserTab
+- Handles device differences (iPad vs iPhone)
+- Mixes taps, presses, and gestures
+- Some actions change screens, others perform actions
+
+## The Registration Files
+
+| File | Purpose |
+|------|---------|
+| **NavigationRegistry.swift** | Central coordinator that calls all other registration functions |
+| **registerCommonNavigation.swift** | App-wide common patterns (loading states, alerts) |
+| **registerToolbarNavigation.swift** | Toolbar buttons (back, forward, tabs, menu, reload) |
+| **registerTabTrayNavigation.swift** | Tab switcher, tab management, private mode toggle |
+| **registerTabMenuNavigation.swift** | Tab-specific menu options |
+| **registerUrlBarNavigation.swift** | Address bar, autocomplete, search |
+| **registerSettingsNavigation.swift** | All settings screens and sub-settings |
+| **registerHomePanelNavigation.swift** | Homepage sections (top sites, bookmarks, history) |
+| **registerLibraryPanelNavigation.swift** | Library (bookmarks, reading list, downloads, history) |
+| **registerOnboardingNavigation.swift** | First-run onboarding flow |
+| **registerMobileNavigation.swift** | Mobile-specific interactions |
+| **registerContextMenuNavigation.swift** | Long-press context menus |
+| **registerFxAccountNavigation.swift** | Firefox Account sign-in/sign-out flows |
+| **registerMiscellanousNavigation.swift** | Miscellaneous navigation patterns |
+| **registerMiscellanousActions.swift** | Global actions (LoadURL, SetURL) |
+| **registerTrackingProtection.swift** | Tracking protection UI interactions |
+| **registerZoomNavigation.swift** | Page zoom controls |
+
+---
+
+## How Tests Use Navigation
+
+### In BaseTestCase
+
+```swift
+class BaseTestCase: XCTestCase {
+    var navigator: MMNavigator<FxUserState>!
+
+    override func setUp() {
+        let screenGraph = createScreenGraph(for: self, with: app)
+        navigator = MMNavigator(with: screenGraph)
+    }
+}
+```
+
+### In Actual Tests
+
+```swift
+class SearchTests: BaseTestCase {
+    func testChangeSearchEngine() {
+        // Navigate to SearchSettings in one line
+        navigator.goto(SearchSettings)
+
+        // Perform action
+        navigator.performAction(Action.SelectSearchEngine)
+
+        // Assert
+        XCTAssertEqual(/* ... */)
+
+        // Navigator automatically handles going back
+    }
+
+    func testLoadURLAndBookmark() {
+        // Perform global action
+        navigator.performAction(Action.LoadURL, value: "https://mozilla.org")
+
+        // Navigator handles: BrowserTab → URLBarOpen → type URL → WebPageLoading → BrowserTab
+        navigator.nowAt(BrowserTab)
+
+        // Perform bookmark action
+        navigator.performAction(Action.Bookmark)
+    }
+}
+```
+
+---
+
+## Writing Your Own Registration File
+
+### Step 1: Create the File
+
+```swift
+// registerMyFeatureNavigation.swift
+import XCTest
+import MappaMundi
+
+@MainActor
+func registerMyFeatureNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
+    // Your navigation logic here
+}
+```
+
+### Step 2: Define Screen States
+
+```swift
+// Add to FxScreenGraph.swift (line 28-89)
+let MyFeatureScreen = "MyFeatureScreen"
+let MyFeatureSettings = "MyFeatureSettings"
+```
+
+### Step 3: Define Actions (if needed)
+
+```swift
+// Add to FxScreenGraph.swift Action class (line 173-292)
+static let PerformMyFeatureAction = "PerformMyFeatureAction"
+```
+
+### Step 4: Register Navigation
+
+```swift
+@MainActor
+func registerMyFeatureNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
+    // Define how to get TO your feature screen
+    map.addScreenState(BrowserTab) { screenState in
+        screenState.tap(
+            app.buttons["MyFeatureButton"],
+            to: MyFeatureScreen
+        )
+    }
+
+    // Define your feature screen
+    map.addScreenState(MyFeatureScreen) { screenState in
+        // Navigate to settings
+        screenState.tap(
+            app.buttons["FeatureSettings"],
+            to: MyFeatureSettings
+        )
+
+        // Perform action without navigation
+        screenState.tap(
+            app.buttons["ActionButton"],
+            forAction: Action.PerformMyFeatureAction,
+            transitionTo: MyFeatureScreen
+        )
+
+        // Define how to go back
+        screenState.backAction = navigationControllerBackAction(for: app)
+    }
+
+    // Define settings screen
+    map.addScreenState(MyFeatureSettings) { screenState in
+        screenState.backAction = navigationControllerBackAction(for: app)
+    }
+}
+```
+
+### Step 5: Register in NavigationRegistry
+
+```swift
+// NavigationRegistry.swift
+static func registerAll(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
+    // ... existing registrations
+    registerMyFeatureNavigation(in: map, app: app)  // Add this line
+}
+```
+
+### Step 6: Use in Tests
+
+```swift
+class MyFeatureTests: BaseTestCase {
+    func testFeature() {
+        navigator.goto(MyFeatureScreen)
+        navigator.performAction(Action.PerformMyFeatureAction)
+        // Test your feature
+    }
+}
+```
+
 # Naming Conventions
 Consistent naming conventions are crucial for maintainability and team collaboration. Here are the standards we follow.
 
