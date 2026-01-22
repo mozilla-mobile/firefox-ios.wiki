@@ -1,6 +1,6 @@
 # iOS XCUI Test Test Automation Efficiency (TAE) Architecture
 ## Overview
-Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, reduces flakiness, and enables observability and experiment handling.
+Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
 
 This guide is designed to get started quickly with writing automated tests. By the end of this guide, you will understand how to create selectors, build page objects, write tests, and follow best practices for test automation.
 
