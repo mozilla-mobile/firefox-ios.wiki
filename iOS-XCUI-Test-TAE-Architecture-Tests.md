@@ -88,6 +88,7 @@ Then, in the Selector class, we can use it in this way
 <img width="999" height="186" alt="Screenshot 2026-01-16 at 11 04 24" src="https://github.com/user-attachments/assets/1a65a56e-4dd3-45a2-bf58-fdf7e9b17af8" />
 
 When the original test used: `app.staticTexts["No passwords found"])`
+
 4. **Type Safety and Grouping**: Each selector includes metadata like description and groups, making it easier to organize, search, and document UI elements.
 5. **Reduced Boilerplate**: Common patterns (finding by ID, label, or predicate) are abstracted into simple method calls, reducing code duplication.
 
