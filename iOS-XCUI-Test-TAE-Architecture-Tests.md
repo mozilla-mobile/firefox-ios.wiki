@@ -839,7 +839,7 @@ The TAE framework consists of three main components:
 Your test file that contains test methods.
 
 **Location:** `Tests/XCUITests/`
-**Example:** ([BookmarksTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/BookmarksTests.swift)), [NavigationTest.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationTest.swift)
+**Example:** [BookmarksTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/BookmarksTests.swift), [NavigationTest.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationTest.swift)
 
 #### 2. PageScreens
 Classes representing app screens with methods for interactions and assertions.
