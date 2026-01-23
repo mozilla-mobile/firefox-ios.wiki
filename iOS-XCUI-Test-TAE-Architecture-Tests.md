@@ -1,14 +1,14 @@
 # iOS XCUI Test Test Automation Efficiency (TAE) Architecture
 
 ## Table of Contents
-1. [Introduction](#introduction)
-2. [Understanding Selectors](#understanding-selectors)
-3. [How to create Selectors](#how-to-create-selectors)
-4. [Building Page Object](#building-page-object)
-5. [Navigation Registration Files](#navigation-registration-files)
-6. [Guide to Writing TAE Tests Using Page Object Model (POM)](#guide-to-writing-tae-tests-using-page-object-model-pom)
-7. [Best Practices and Tips](#best-practices-and-tips)
-8. [Appendix](#appendix)                            
+1. [Introduction](#wiki-introduction)
+2. [Understanding Selectors](#wiki-understanding-selectors)
+3. [How to create Selectors](#wiki-how-to-create-selectors)
+4. [Building Page Object](#wiki-building-page-object)
+5. [Navigation Registration Files](#wiki-navigation-registration-files)
+6. [Guide to Writing TAE Tests Using Page Object Model (POM)](#wiki-guide-to-writing-tae-tests-using-page-object-model-pom)
+7. [Best Practices and Tips](#wiki-best-practices-and-tips)
+8. [Appendix](#wiki-appendix)                      
 
 ## Introduction
 Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
@@ -758,19 +758,6 @@ class MyFeatureTests: BaseTestCase {
 ```
 
 ## Guide to Writing TAE Tests Using Page Object Model (POM)
-
-### Table of Contents
-1. [Introduction](#introduction)
-2. [What is TAE?](#what-is-tae)
-3. [Architecture Overview](#architecture-overview)
-4. [Getting Started](#getting-started)
-5. [Step-by-Step Guide](#step-by-step-guide)
-6. [Best Practices](#best-practices)
-7. [Examples](#examples)
-8. [Troubleshooting](#troubleshooting)
-
----
-
 ### Introduction
 
 This guide will help you write your first TAE (Test Automation Enhancement) test using the Page Object Model (POM) pattern. TAE tests are designed to be more maintainable, readable, and scalable than traditional XCUITests.
