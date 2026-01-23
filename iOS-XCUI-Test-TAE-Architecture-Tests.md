@@ -8,7 +8,7 @@
 5. [Navigation Registration Files](#navigation-registration-files)
 6. [Guide to Writing TAE Tests Using Page Object Model (POM)](#guide-to-writing-tae-tests-using-page-object-model-pom)
 7. [Best Practices and Tips](#best-practices-and-tips)
-8. [Appendix](#appendix)           
+8. [Appendix](#appendix)      
 
 ## Introduction
 Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
