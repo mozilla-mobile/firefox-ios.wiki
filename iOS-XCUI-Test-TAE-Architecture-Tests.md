@@ -1258,7 +1258,7 @@ Choose the appropriate selector strategy:
 
 ### Examples
 
-#### Example 1: Simple Test
+#### Example 1: Simple Test ([NavigationTest.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationTest.swift))
 
 ```swift
 // https://mozilla.testrail.io/index.php?/cases/view/2441775
@@ -1282,7 +1282,8 @@ func testURLBar() {
 }
 ```
 
-#### Example 2: Multi-Screen Test
+#### Example 2: Multi-Screen Test ([NavigationTest.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationTest.swift))
+
 
 ```swift
 // https://mozilla.testrail.io/index.php?/cases/view/2306858
@@ -1314,7 +1315,7 @@ func testSSL() {
 }
 ```
 
-#### Example 3: Complex Test with Multiple Assertions
+#### Example 3: Complex Test with Multiple Assertions ([BookmarksTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/BookmarksTests.swift))
 
 ```swift
 // https://mozilla.testrail.io/index.php?/cases/view/2784448
