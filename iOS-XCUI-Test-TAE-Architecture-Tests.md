@@ -420,7 +420,7 @@ class Action {
 
 ### NavigationRegistry.swift - The Central Coordinator
 
-**Location:** `[firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift)`
+**Location:** [firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift)
 
 This is the **entry point** that orchestrates all navigation setup:
 
@@ -553,7 +553,7 @@ map.addScreenAction(Action.LoadURL, transitionTo: WebPageLoading)
 
 **Purpose:** Defines toolbar button interactions (back, forward, tabs, menu, reload).
 
-**File Location:** `[registerToolbarNavigation.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/registerToolbarNavigation.swift)`
+**File Location:** [registerToolbarNavigation.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/registerToolbarNavigation.swift)
 
 ```swift
 func registerToolBarNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
@@ -839,14 +839,13 @@ The TAE framework consists of three main components:
 Your test file that contains test methods.
 
 **Location:** `Tests/XCUITests/`
-**Example:** `([BookmarksTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/BookmarksTests.swift))
-`, `[NavigationTest.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationTest.swift)`
+**Example:** ([BookmarksTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/BookmarksTests.swift)), [NavigationTest.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationTest.swift)
 
 #### 2. PageScreens
 Classes representing app screens with methods for interactions and assertions.
 
 **Location:** `Tests/XCUITests/PageScreens/`
-**Example:** `[BrowserScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/BrowserScreen.swift)`, `[ToolbarScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/ToolbarScreen.swift)`
+**Example:** [BrowserScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/BrowserScreen.swift), [ToolbarScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/ToolbarScreen.swift)
 
 **Structure:**
 ```swift
@@ -877,7 +876,7 @@ final class BrowserScreen {
 Protocols and structs that define element locators with metadata.
 
 **Location:** `Tests/XCUITests/Selectors/`
-**Example:** `[BrowserScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/BrowserScreen.swift)`, `[ToolbarScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/ToolbarScreen.swift)`
+**Example:** [BrowserScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/BrowserScreen.swift), [ToolbarScreen.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/ToolbarScreen.swift)
 
 **Structure:**
 ```swift
