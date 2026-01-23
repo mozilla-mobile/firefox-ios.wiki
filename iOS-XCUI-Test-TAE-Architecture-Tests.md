@@ -333,7 +333,6 @@ func testChangingSearchSettings() {
 With navigation registration:
 
 ```swift
-// ✅ With navigation registration (GOOD)
 func testChangingSearchSettings() {
     navigator.goto(SearchSettings)  // One line - handles all navigation
     // Perform your test actions
