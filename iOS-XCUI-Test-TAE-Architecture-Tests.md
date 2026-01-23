@@ -279,8 +279,7 @@ final class ToolbarScreen {
 4. **Keep Page Objects Focused**: Each page object should represent a single screen or component.
 5. **Make Timeouts Configurable**: Allow custom timeouts for slow operations while using sensible defaults.
 
-## Navigation Registration Files 
-
+## Navigation Registration Files
 ### What Are Navigation Registration Files?
 
 Navigation Registration files define **how to navigate between different screens and states** in the Firefox iOS app during UI testing. They act as a centralized map that tells the test framework:
@@ -1069,7 +1068,6 @@ struct NewFeatureSelectors: NewFeatureSelectorsSet {
 ---
 
 ### Best Practices
-
 #### Naming Conventions
 
 ##### Test Methods
