@@ -1,5 +1,16 @@
 # iOS XCUI Test Test Automation Efficiency (TAE) Architecture
-## Overview
+
+## Table of Contents
+1. [Introduction](#introduction)
+2. [Understanding Selectors](#understanding-selectors)
+3. [How to create Selectors](#how-to-create-selectors)
+4. [Building Page Object](#building-page-object)
+5. [Navigation Registration Files](#navigation-registration-files)
+6. [Guide to Writing TAE Tests Using Page Object Model (POM)](#guide-writing-TAE-tests)
+7. [Best Practices and Tips](#best-practices)
+8. [Appendix](#appendix)
+
+# Introduction
 Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
 
 This guide is designed to get started quickly with writing automated tests. By the end of this guide, you will understand how to create locators, build page objects, write tests, and follow best practices for test automation.
@@ -746,34 +757,712 @@ class MyFeatureTests: BaseTestCase {
 }
 ```
 
-# Naming Conventions
-Consistent naming conventions are crucial for maintainability and team collaboration. Here are the standards we follow.
+# Guide to Writing TAE Tests Using Page Object Model (POM)
 
-## Test File Naming
-**Format**: FeatureTests.swift or FeatureNameTests.swift
-**Examples**: PrivateBrowsingTests.swift, BookmarksTests.swift, TabTrayTests.swift
-**Use PascalCase**: Each word starts with a capital letter.
-**Be Descriptive**: The file name should clearly indicate what feature it tests.
+## Table of Contents
+1. [Introduction](#introduction)
+2. [What is TAE?](#what-is-tae)
+3. [Architecture Overview](#architecture-overview)
+4. [Getting Started](#getting-started)
+5. [Step-by-Step Guide](#step-by-step-guide)
+6. [Best Practices](#best-practices)
+7. [Examples](#examples)
+8. [Troubleshooting](#troubleshooting)
 
-## Test Method Naming
-Test method names should follow the pattern: **test_ActionOrScenario_ExpectedResult**
-* **Start with test_**: This is required by XCTest to recognize it as a test method.
-* **Use Underscores**: Separate words with underscores for better readability.
-* **Be Specific**: Describe what the test does and what it expects.
-* **Avoid Generic Names**: Don't use names like test_Feature or test_Scenario1.
+---
 
-## Selectors and Page Object Naming
-* **Selector Constants**: Use UPPER_SNAKE_CASE for selector properties (e.g., TABS_BUTTON, URL_BAR).
-* **Page Object Classes**: Use PascalCase with 'Screen' suffix (e.g., ToolbarScreen, BookmarksScreen).
-* **Selector Files**: Match the page object name with 'Selectors' suffix (e.g., ToolbarSelectors.swift).
-* **Method Names**: Use camelCase starting with a verb (e.g., tapTabsButton, assertMenuButtonExists).
+## Introduction
 
-## Test Structure: Arrange-Act-Assert
-Good tests follow the AAA pattern:
-1. **Arrange**: Set up the initial state and verify preconditions.
-2. **Act**: Perform the action you want to test.
-3. **Assert**: Verify that the expected outcome occurred.
-Using comments to mark these sections makes your tests easier to read and understand.
+This guide will help you write your first TAE (Test Automation Enhancement) test using the Page Object Model (POM) pattern. TAE tests are designed to be more maintainable, readable, and scalable than traditional XCUITests.
+
+### Key Benefits of TAE Tests:
+- **Better Maintainability**: UI changes only require updates to PageScreens, not every test
+- **Improved Readability**: Tests read like user stories with clear, semantic method names
+- **Reusability**: PageScreens and Selectors can be shared across multiple tests
+- **Type Safety**: Swift's strong typing catches errors at compile time
+- **Separation of Concerns**: Test logic is separate from element location and interaction
+
+---
+
+## What is TAE?
+
+TAE (Test Automation Enhancement) is an enhanced testing approach that uses:
+- **PageScreens**: Classes that represent app screens and encapsulate UI interactions
+- **Selectors**: Structured element locators with metadata and descriptions
+- **Semantic Methods**: Descriptive methods like `assertTabsButtonExists()` instead of raw element queries
+
+### TAE vs Traditional Tests
+
+**Traditional Test:**
+```swift
+func testBookmark() {
+    app.launch()
+    mozWaitForElementToExist(app.buttons[AccessibilityIdentifiers.Toolbar.tabsButton])
+    app.textFields[AccessibilityIdentifiers.Browser.AddressToolbar.searchTextField].waitAndTap()
+    XCTAssertTrue(app.buttons["Save"].exists)
+}
+```
+
+**TAE Test:**
+```swift
+func testBookmark_TAE() {
+    app.launch()
+    toolbarScreen.assertTabsButtonExists()
+    browserScreen.tapOnAddressBar()
+    bookmarkScreen.assertSaveButtonExists()
+}
+```
+
+---
+
+## Architecture Overview
+
+The TAE framework consists of three main components:
+
+```
+┌─────────────────┐
+│   Test Class    │  → Your test file (e.g., BookmarksTests.swift)
+│   (*_TAE())     │
+└────────┬────────┘
+         │ uses
+         ▼
+┌─────────────────┐
+│  PageScreens    │  → BrowserScreen, ToolbarScreen, etc.
+│                 │  → Contains interaction methods
+└────────┬────────┘
+         │ uses
+         ▼
+┌─────────────────┐
+│   Selectors     │  → BrowserSelectors, ToolbarSelectors, etc.
+│                 │  → Defines element locators
+└─────────────────┘
+```
+
+### 1. Test Class
+Your test file that contains test methods.
+
+**Location:** `Tests/XCUITests/`
+**Example:** `BookmarksTests.swift`, `NavigationTest.swift`
+
+### 2. PageScreens
+Classes representing app screens with methods for interactions and assertions.
+
+**Location:** `Tests/XCUITests/PageScreens/`
+**Example:** `BrowserScreen.swift`, `ToolbarScreen.swift`
+
+**Structure:**
+```swift
+@MainActor
+final class BrowserScreen {
+    private let app: XCUIApplication
+    private let sel: BrowserSelectorsSet
+
+    init(app: XCUIApplication, selectors: BrowserSelectorsSet = BrowserSelectors()) {
+        self.app = app
+        self.sel = selectors
+    }
+
+    // Action methods (what the user does)
+    func tapOnAddressBar() {
+        let urlElement = sel.ADDRESS_BAR.element(in: app)
+        urlElement.waitAndTap()
+    }
+
+    // Assertion methods (what we verify)
+    func assertAddressBarExists(duration: TimeInterval = TIMEOUT) {
+        BaseTestCase().mozWaitForElementToExist(sel.ADDRESS_BAR.element(in: app), timeout: duration)
+    }
+}
+```
+
+### 3. Selectors
+Protocols and structs that define element locators with metadata.
+
+**Location:** `Tests/XCUITests/Selectors/`
+**Example:** `BrowserSelectors.swift`, `ToolbarSelectors.swift`
+
+**Structure:**
+```swift
+protocol BrowserSelectorsSet {
+    var ADDRESS_BAR: Selector { get }
+    var BACK_BUTTON: Selector { get }
+    // ... more selectors
+}
+
+struct BrowserSelectors: BrowserSelectorsSet {
+    let ADDRESS_BAR = Selector.textFieldId(
+        AccessibilityIdentifiers.Browser.AddressToolbar.searchTextField,
+        description: "Browser address bar",
+        groups: ["browser"]
+    )
+
+    let BACK_BUTTON = Selector.buttonId(
+        AccessibilityIdentifiers.Toolbar.backButton,
+        description: "Back button",
+        groups: ["browser"]
+    )
+}
+```
+
+---
+
+## Getting Started
+
+### Prerequisites
+1. Basic knowledge of Swift and XCTest
+2. Familiarity with XCUITest framework
+3. Understanding of the app's UI structure
+4. Access to the Firefox iOS codebase
+
+### Required Imports
+```swift
+import Common
+import XCTest
+```
+
+---
+
+## Step-by-Step Guide
+
+### Step 1: Create or Identify Your Test Class
+
+Your test should inherit from `BaseTestCase` or `FeatureFlaggedTestBase`:
+
+```swift
+class BookmarksTests: FeatureFlaggedTestBase {
+    // TAE tests go here
+}
+```
+
+### Step 2: Declare PageScreen Properties
+
+At the top of your test class, declare the PageScreens you'll need:
+
+```swift
+class BookmarksTests: FeatureFlaggedTestBase {
+    private var browserScreen: BrowserScreen!
+    private var toolbarScreen: ToolbarScreen!
+    private var libraryScreen: LibraryScreen!
+    private var firefoxHomeScreen: FirefoxHomePageScreen!
+}
+```
+
+### Step 3: Initialize PageScreens in setUp()
+
+Override the `setUp()` method to initialize your PageScreens, if needed:
+
+```swift
+override func setUp() async throws {
+    try await super.setUp()
+    browserScreen = BrowserScreen(app: app)
+    toolbarScreen = ToolbarScreen(app: app)
+    libraryScreen = LibraryScreen(app: app)
+    firefoxHomeScreen = FirefoxHomePageScreen(app: app)
+}
+```
+
+### Step 4: Write Your TAE Test Method
+
+Create your test method:
+
+```swift
+// https://mozilla.testrail.io/index.php?/cases/view/2306909
+// SmokeTest
+func testBookmarkLibraryAddDeleteBookmark() {
+    app.launch()
+    navigator.nowAt(NewTabScreen)
+
+    // Step 1: Verify initial state
+    toolbarScreen.assertTabsButtonExists()
+    navigator.goto(LibraryPanel_Bookmarks)
+    libraryScreen.assertBookmarkList()
+    libraryScreen.assertBookmarkListCount(numberOfEntries: 0)
+
+    // Step 2: Navigate and add bookmark
+    navigator.nowAt(LibraryPanel_Bookmarks)
+    navigator.goto(HomePanelsScreen)
+    navigator.goto(URLBarOpen)
+    navigator.openURL(url_3)
+    waitUntilPageLoad()
+    navigator.nowAt(BrowserTab)
+    bookmark()
+
+    // Step 3: Verify bookmark was added
+    navigator.goto(LibraryPanel_Bookmarks)
+    libraryScreen.assertBookmarkList()
+    libraryScreen.assertBookmarkListCount(numberOfEntries: 1)
+
+    // Step 4: Delete bookmark
+    libraryScreen.swipeAndDeleteBookmark(entryName: urlLabelExample_3)
+
+    // Step 5: Verify bookmark was deleted
+    libraryScreen.assertBookmarkList()
+    libraryScreen.assertEmptyStateSignInButtonExists()
+    libraryScreen.assertBookmarkListLabel(label: "Empty list")
+}
+```
+
+### Step 5: Create PageScreen (if needed)
+
+If the PageScreen doesn't exist, create it in `Tests/XCUITests/PageScreens/`:
+
+```swift
+// NewFeatureScreen.swift
+import XCTest
+
+@MainActor
+final class NewFeatureScreen {
+    private let app: XCUIApplication
+    private let sel: NewFeatureSelectorsSet
+
+    init(app: XCUIApplication, selectors: NewFeatureSelectorsSet = NewFeatureSelectors()) {
+        self.app = app
+        self.sel = selectors
+    }
+
+    // Private computed properties for common elements
+    private var saveButton: XCUIElement { sel.SAVE_BUTTON.element(in: app) }
+    private var titleField: XCUIElement { sel.TITLE_FIELD.element(in: app) }
+
+    // Action methods (user interactions)
+    func tapSaveButton() {
+        saveButton.waitAndTap()
+    }
+
+    func enterTitle(_ title: String) {
+        titleField.waitAndTap()
+        titleField.typeText(title)
+    }
+
+    // Assertion methods (verifications)
+    func assertSaveButtonExists(timeout: TimeInterval = TIMEOUT) {
+        BaseTestCase().mozWaitForElementToExist(saveButton, timeout: timeout)
+    }
+
+    func assertTitleFieldContains(text: String) {
+        BaseTestCase().mozWaitForValueContains(titleField, value: text)
+    }
+}
+```
+
+### Step 6: Create Selectors (if needed)
+
+If the Selectors don't exist, create them in `Tests/XCUITests/Selectors/`:
+
+```swift
+// NewFeatureSelectors.swift
+import XCTest
+
+protocol NewFeatureSelectorsSet {
+    var SAVE_BUTTON: Selector { get }
+    var TITLE_FIELD: Selector { get }
+    var all: [Selector] { get }
+}
+
+struct NewFeatureSelectors: NewFeatureSelectorsSet {
+    private enum IDs {
+        static let saveButton = AccessibilityIdentifiers.NewFeature.saveButton
+        static let titleField = AccessibilityIdentifiers.NewFeature.titleField
+    }
+
+    let SAVE_BUTTON = Selector.buttonId(
+        IDs.saveButton,
+        description: "Save button in new feature screen",
+        groups: ["newFeature"]
+    )
+
+    let TITLE_FIELD = Selector.textFieldId(
+        IDs.titleField,
+        description: "Title input field",
+        groups: ["newFeature"]
+    )
+
+    var all: [Selector] { [SAVE_BUTTON, TITLE_FIELD] }
+}
+```
+
+---
+
+## Best Practices
+
+### Naming Conventions
+
+#### Test Methods
+- Use descriptive names: `testFeatureDescription()`
+- Include TestRail link in comments above the method
+- Include the //Smoketest comment if the test belongs to the Smoke Test Suite
+
+```swift
+// https://mozilla.testrail.io/index.php?/cases/view/2306909
+// SmokeTest
+func testBookmarkLibraryAddDeleteBookmark() {
+    // test implementation
+}
+```
+
+#### PageScreen Classes
+- End with `Screen` suffix: `BrowserScreen`, `SettingsScreen`
+- Use `@MainActor` attribute for thread safety
+- Mark as `final` if not meant to be subclassed
+
+```swift
+@MainActor
+final class BrowserScreen {
+    // implementation
+}
+```
+
+#### PageScreen Methods
+- **Actions**: Start with verb (tap, enter, select, swipe)
+  - `tapOnAddressBar()`
+  - `enterSearchText(text: String)`
+  - `selectBookmark(name: String)`
+
+- **Assertions**: Start with `assert`
+  - `assertAddressBarExists()`
+  - `assertBookmarkListCount(numberOfEntries: Int)`
+  - `assertSaveButtonIsEnabled()`
+
+- **Waiting**: Start with `wait`
+  - `waitForPageLoad()`
+  - `waitForElementToDisappear()`
+
+#### Selectors
+- Use SCREAMING_SNAKE_CASE for selector constants
+- Use descriptive names: `SAVE_BUTTON`, `ADDRESS_BAR`, `TITLE_FIELD`
+- Always include description and groups
+
+```swift
+let SAVE_BUTTON = Selector.buttonId(
+    IDs.saveButton,
+    description: "Save button in bookmark editor",
+    groups: ["bookmark", "editor"]
+)
+```
+
+### Code Organization
+
+#### Test Class Structure
+```swift
+class MyFeatureTests: FeatureFlaggedTestBase {
+    // 1. PageScreen declarations
+    private var browserScreen: BrowserScreen!
+    private var toolbarScreen: ToolbarScreen!
+
+    // 2. Setup/Teardown
+    override func setUp() async throws {
+        try await super.setUp()
+        browserScreen = BrowserScreen(app: app)
+        toolbarScreen = ToolbarScreen(app: app)
+    }
+
+    override func tearDown() async throws {
+        // cleanup if needed
+        try await super.tearDown()
+    }
+
+    // 3. Helper methods (private)
+    private func bookmark() {
+        browserScreen.assertAddressBar_LockIconExist()
+        navigator.nowAt(BrowserTab)
+        navigator.goto(BrowserTabMenu)
+        navigator.performAction(Action.Bookmark)
+    }
+
+    // 4. Test methods (func test*())
+    func testMyFeature() {
+        // test implementation
+    }
+}
+```
+
+#### PageScreen Structure
+```swift
+@MainActor
+final class MyScreen {
+    // 1. Properties
+    private let app: XCUIApplication
+    private let sel: MySelectorsSet
+
+    // 2. Initializer
+    init(app: XCUIApplication, selectors: MySelectorsSet = MySelectors()) {
+        self.app = app
+        self.sel = selectors
+    }
+
+    // 3. Private computed properties for elements
+    private var saveButton: XCUIElement { sel.SAVE_BUTTON.element(in: app) }
+
+    // 4. Action methods
+    func tapSaveButton() {
+        saveButton.waitAndTap()
+    }
+
+    // 5. Assertion methods
+    func assertSaveButtonExists() {
+        BaseTestCase().mozWaitForElementToExist(saveButton)
+    }
+
+    // 6. Helper/Utility methods
+    private func scrollToBottom() {
+        // implementation
+    }
+}
+```
+
+### Writing Assertions
+
+Always use semantic assertion methods instead of raw XCTest assertions:
+
+**YES**
+```swift
+func assertTabsButtonValue(expectedCount: String) {
+    let tabsButtonValue = tabsButton.value as? String
+    XCTAssertEqual(expectedCount, tabsButtonValue,
+                   "Expected \(expectedCount) open tabs")
+}
+```
+
+**NO**
+```swift
+// Don't do this in tests - create a PageScreen method instead
+let value = app.buttons[AccessibilityIdentifiers.Toolbar.tabsButton].value
+XCTAssertEqual(value, "1")
+```
+
+### Element Waiting
+
+Always wait for elements before interacting:
+
+```swift
+func tapSaveButton() {
+    // Good practice: wait then tap
+    saveButton.waitAndTap()
+}
+
+func assertElementExists(timeout: TimeInterval = TIMEOUT) {
+    // Good practice: use mozWaitForElementToExist
+    BaseTestCase().mozWaitForElementToExist(element, timeout: timeout)
+}
+```
+
+### Selector Strategy Selection
+
+Choose the appropriate selector strategy:
+
+| Element Type      | Selector Method    | Example                                   |
+|-------------------|--------------------|-------------------------------------------|
+| Button with ID    | `.buttonId()`      | `Selector.buttonId("saveButton", ...)`    |
+| Button with label | `.buttonByLabel()` | `Selector.buttonByLabel("Save", ...)`     |
+| Text field        | `.textFieldId()`   | `Selector.textFieldId("searchField", ...)`|
+| Static text       | `.staticTextById()`| `Selector.staticTextById("title", ...)`   |
+| Link              | `.linkById()`      | `Selector.linkById("moreInfo", ...)`      |
+| Table             | `.tableById()`     | `Selector.tableById("bookmarksList", ...)`|
+| Complex query     | `.predicate()`     | Custom NSPredicate                        |
+
+---
+
+## Examples
+
+### Example 1: Simple Test
+
+```swift
+// https://mozilla.testrail.io/index.php?/cases/view/2441775
+// Smoketest
+func testURLBar() {
+    let browserScreen = BrowserScreen(app: app)
+
+    // User taps on address bar
+    browserScreen.tapOnAddressBar()
+
+    // Verify keyboard appears and bar has focus
+    browserScreen.assertAddressBarHasKeyboardFocus()
+    XCTAssert(app.keyboards.count > 0, "The keyboard is not shown")
+
+    // User types and submits
+    app.typeText("example.com\n")
+
+    // Verify navigation occurred
+    browserScreen.assertAddressBarContains(value: "example.com")
+    XCTAssertFalse(app.keyboards.count > 0, "The keyboard is shown")
+}
+```
+
+### Example 2: Multi-Screen Test
+
+```swift
+// https://mozilla.testrail.io/index.php?/cases/view/2306858
+// Smoketest
+func testSSL() {
+    let sslScreen = SSLWarningScreen(app: app)
+
+    // Navigate to expired SSL site
+    navigator.openURL("https://expired.badssl.com/")
+
+    // Verify warning appears
+    sslScreen.waitForWarning()
+    sslScreen.assertWarningVisible()
+
+    // User goes back
+    sslScreen.tapGoBack()
+    sslScreen.waitForWarningToDisappear()
+
+    // Open new tab and try again
+    navigator.performAction(Action.OpenNewTabFromTabTray)
+    navigator.openURL("https://expired.badssl.com/")
+
+    // This time, bypass the warning
+    sslScreen.waitForWarning()
+    sslScreen.assertWarningVisible()
+    sslScreen.tapAdvanced()
+    sslScreen.tapVisitSiteAnyway()
+    sslScreen.waitForPageToLoadAfterBypass()
+}
+```
+
+### Example 3: Complex Test with Multiple Assertions
+
+```swift
+// https://mozilla.testrail.io/index.php?/cases/view/2784448
+// SmokeTest
+func testBookmarksToggleIsAvailable() throws {
+    addLaunchArgument(jsonFileName: "homepageRedesignOff",
+                      featureName: "homepage-redesign-feature")
+    app.launch()
+
+    // Navigate and bookmark a page
+    navigator.openURL(url_3)
+    toolbarScreen.assertTabsButtonExists()
+    navigator.nowAt(BrowserTab)
+    bookmark()
+
+    // Go to homepage settings
+    navigator.nowAt(NewTabScreen)
+    navigator.goto(HomeSettings)
+
+    // Verify toggle exists and disable it
+    homepageSettingsScreen.assertBookmarkToggleExists()
+    homepageSettingsScreen.disableBookmarkToggle()
+    homepageSettingsScreen.assertBookmarkToggleIsDisabled()
+
+    // Verify bookmarks section is hidden
+    navigator.nowAt(HomeSettings)
+    navigator.goto(NewTabScreen)
+    navigator.goto(TabTray)
+    navigator.performAction(Action.OpenNewTabFromTabTray)
+    browserScreen.tapCancelButtonIfExist()
+    firefoxHomeScreen.assertBookmarksItemCellToNotExist()
+
+    // Re-enable toggle
+    navigator.nowAt(BrowserTab)
+    navigator.goto(HomeSettings)
+    homepageSettingsScreen.assertBookmarkToggleExists()
+    homepageSettingsScreen.enableBookmarkToggle()
+    homepageSettingsScreen.assertBookmarkToggleIsEnabled()
+
+    // Verify bookmarks section is visible again
+    navigator.nowAt(HomeSettings)
+    navigator.goto(NewTabScreen)
+    navigator.goto(TabTray)
+    navigator.performAction(Action.OpenNewTabFromTabTray)
+    browserScreen.tapCancelButtonIfExist()
+    firefoxHomeScreen.assertBookmarksItemCellExist()
+}
+```
+
+---
+
+## Troubleshooting
+
+### Common Issues
+
+#### Issue 1: Element Not Found
+**Problem:** Test fails with "element not found" error
+
+**Solutions:**
+```swift
+// 1. Add explicit wait
+BaseTestCase().mozWaitForElementToExist(element, timeout: TIMEOUT)
+
+// 2. Increase timeout for slow operations
+func assertSlowElement(timeout: TimeInterval = TIMEOUT_LONG) {
+    BaseTestCase().mozWaitForElementToExist(element, timeout: timeout)
+}
+
+// 3. Check if element is in a different state
+// e.g., button might be disabled, not missing
+func assertButtonState() {
+    BaseTestCase().mozWaitForElementToExist(button)
+    XCTAssertTrue(button.isEnabled, "Button should be enabled")
+}
+```
+
+#### Issue 2: Selector Not Working
+**Problem:** Selector doesn't find the element despite correct ID
+
+**Solutions:**
+```swift
+// 1. Try different selector strategy
+// Instead of buttonId, try buttonByLabel if ID matches label
+let BUTTON = Selector.buttonByLabel("Save", description: "...", groups: [...])
+
+// 2. Use predicate for complex queries
+let BUTTON = Selector.predicate(
+    NSPredicate(format: "elementType == %d AND label CONTAINS %@",
+                XCUIElement.ElementType.button.rawValue, "Save")
+)
+
+// 3. Check accessibility identifier in the app
+// Use Xcode's Accessibility Inspector or debug the app
+```
+
+#### Issue 3: Timing Issues
+**Problem:** Test is flaky, sometimes passes, sometimes fails
+
+**Solutions:**
+```swift
+// 1. Always wait for page load
+waitUntilPageLoad()
+
+// 2. Wait for specific element state
+func waitForButtonEnabled() {
+    let button = sel.BUTTON.element(in: app)
+    BaseTestCase().mozWaitForElementToExist(button)
+    BaseTestCase().mozWaitElementHittable(element: button, timeout: TIMEOUT)
+}
+
+// 3. Add wait between actions if needed
+browserScreen.tapButton()
+sleep(1) // Only use as last resort
+otherScreen.assertElementExists()
+```
+
+### Debugging Tips
+
+1. **Use Print Statements:**
+```swift
+func tapButton() {
+    print("🔍 Attempting to tap button with ID: \(sel.BUTTON.value)")
+    let button = sel.BUTTON.element(in: app)
+    print("🔍 Button exists: \(button.exists)")
+    print("🔍 Button isHittable: \(button.isHittable)")
+    button.waitAndTap()
+}
+```
+
+2. **Check Element Hierarchy:**
+```swift
+func printElementTree() {
+    print(app.debugDescription)
+}
+```
+
+3. **Use Accessibility Inspector:**
+   - Open Xcode → Developer Tools → Accessibility Inspector
+   - Inspect elements to find correct identifiers and types
+
+---
+
 
 # Best practices and Tips
 ## General Best Practices
