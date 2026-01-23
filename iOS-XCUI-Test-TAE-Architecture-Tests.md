@@ -163,7 +163,7 @@ Before you can create a selector, you need to know the accessibility identifier 
 **Step 2: Define the Selector**
 Once you have the accessibility identifier, create a selector file for your screen. Follow this structure:
 
-**Example: ToolbarSelectors.swift**[ToolbarSelectors.swift](firefox-ios/firefox-ios-tests/Tests/XCUITests/Selectors/ToolbarSelectors.swift)
+**Example: ToolbarSelectors.swift** [ToolbarSelectors.swift](https://github.com/mozilla-mobile/firefox-ios/firefox-ios-tests/Tests/XCUITests/Selectors/ToolbarSelectors.swift)
 <pre>
 import XCTest
 
