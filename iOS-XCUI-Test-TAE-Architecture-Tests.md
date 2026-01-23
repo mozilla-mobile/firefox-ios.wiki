@@ -2,8 +2,8 @@
 
 ## Table of Contents
 1. [Introduction](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#introduction)
-2. [Understanding Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests/#understanding-selectors)
-3. [How to create Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests/#how-to-create-selectors)
+2. [Understanding Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#understanding-selectors)
+3. [How to create Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#how-to-create-selectors)
 4. [Building Page Object](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#building-page-object)
 5. [Navigation Registration Files](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#navigation-registration-files)
 6. [Guide to Writing TAE Tests Using Page Object Model (POM)](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#guide-to-writing-tae-tests-using-page-object-model-pom)
@@ -163,7 +163,7 @@ Before you can create a selector, you need to know the accessibility identifier 
 **Step 2: Define the Selector**
 Once you have the accessibility identifier, create a selector file for your screen. Follow this structure:
 
-**Example: ToolbarSelectors.swift**
+**Example: ToolbarSelectors.swift**[ToolbarSelectors.swift](firefox-ios/firefox-ios-tests/Tests/XCUITests/Selectors/ToolbarSelectors.swift)
 <pre>
 import XCTest
 
