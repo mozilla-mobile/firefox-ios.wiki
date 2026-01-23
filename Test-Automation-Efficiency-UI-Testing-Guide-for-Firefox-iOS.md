@@ -1,4 +1,4 @@
-# iOS XCUI Test Test Automation Efficiency (TAE) Architecture
+# Test Automation Efficiency UI Testing Guide for Firefox iOS
 
 ## Table of Contents
 1. [Introduction](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#introduction)
