@@ -6,22 +6,22 @@
 3. [How to create Selectors](#how-to-create-selectors)
 4. [Building Page Object](#building-page-object)
 5. [Navigation Registration Files](#navigation-registration-files)
-6. [Guide to Writing TAE Tests Using Page Object Model (POM)](#guide-writing-TAE-tests)
-7. [Best Practices and Tips](#best-practices)
-8. [Appendix](#appendix)
+6. [Guide to Writing TAE Tests Using Page Object Model (POM)](#guide-to-writing-tae-tests-using-page-object-model-pom)
+7. [Best Practices and Tips](#best-practices-and-tips)
+8. [Appendix](#appendix)                            
 
-# Introduction
+## Introduction
 Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
 
 This guide is designed to get started quickly with writing automated tests. By the end of this guide, you will understand how to create locators, build page objects, write tests, and follow best practices for test automation.
 
-## Why the Refactor?
+### Why the Refactor?
 1. **Maintainability**: Decouples screens and transitions for modularity.  Each screen is independent, making it easier to update when the UI changes.
 2. **Readability**: Abstraction through POM improves clarity and reduces selector duplication.  Tests become more readable and easier to understand.
 3. **Performance and Stability**: Centralized waits and stabilization utilities reduce test flakiness and improve reliability. 
 4. **Observability Ready**: Prepares for metrics, reporting, and AI-based test classifications to better understand test results and failures.
 
-## Architecture Overview
+### Architecture Overview
 The TAE (Test Automation Efficiency) framework is built on a **Modular Page Object Model (POM)**. This architecture separates the **intent** of the test from the **implementation** of the UI.
 
 ❌ **Legacy Approach (Non-TAE)**
@@ -61,23 +61,23 @@ XCUITest/
    |-- ……..
 </pre>
 
-### Key components
+#### Key components
 * **Page Screens**: Represents a specific UI view. It contains the logic for how to interact with that screen (e.g., `tapSettings()`) and how to verify it (e.g., `assertButtonExists()`).
 * **Selectors**: Centralizes element lookups. This separates the "What" from the "How." We use `SelectorShortcuts` to keep definitions readable.
 * **Utils**: Contains the "Engine" of the framework, including the **Navigation Registry** (handling screen transitions) and **User State** (managing settings/logins).
 * **Test Files**: The high-level scripts that orchestrate the Page Objects to validate a feature.
 
-### How the Layers Interact
+#### How the Layers Interact
 1. **Tests** call **Page Screen** to perform actions.
 2. **Page Screens** use **Selectors** to find elements.
 3. **Selectors** use **SelectorHelper** to translate identifiers into real `XCUIElements`
 
-# Understanding Selectors
-## What is a selector?
+## Understanding Selectors
+### What is a selector?
 A selector is a data object that describes how to find a UI element in your application. It contains information about the element type, its identifier, and additional metadata like description and grouping.
 Think of a selector as a recipe for finding an element. Instead of manually searching for an element every time, you define the selector once and reuse it across your tests.
 
-## SelectorHelper: The Engine
+### SelectorHelper: The Engine
 The SelectorHelper is the core utility that powers all element lookups in your Page Object Model architecture. It defines how a Selector is translated into a real XCUIElement or XCUIElementQuery.
 SelectorHelper implements the logic behind different strategies, such as:
 * buttonById - Find a button by its accessibility identifier
@@ -86,7 +86,7 @@ SelectorHelper implements the logic behind different strategies, such as:
 * predicate - Use custom NSPredicate for complex queries
 This design keeps your element definitions completely declarative. Tests and Screens never need to know if something is a button, cell, or static text. SelectorHelper handles that translation and ensures that all waits and queries behave consistently.
 
-## SelectorShortcuts.swift: The developer API
+### SelectorShortcuts.swift: The developer API
 The SelectorShortcuts file builds on top of SelectorHelper and acts as the developer-friendly layer for defining selectors. It provides a rich set of static helper methods that make defining selectors fast, readable, and consistent.
 Common shortcut methods include:
 * buttonByLabel() - Find a button by its visible label
@@ -98,7 +98,7 @@ Common shortcut methods include:
 
 💡 Tip: Always use shortcuts instead of writing raw predicates. They are more maintainable and consistent.
 
-### Why use Selector Strategy?
+#### Why use Selector Strategy?
 1. **Consistency Across Tests**: All tests use the same locator strategy for the same elements, reducing discrepancies and making tests more reliable.
 2. **Maintainability**: When UI identifiers or element types change, you only need to update the shortcut definition in one place rather than hunting through dozens of test files.
 3. **Readability**: Compare these two approaches:
@@ -124,14 +124,14 @@ When the original test used: `app.staticTexts["No passwords found"])`
 4. **Type Safety and Grouping**: Each selector includes metadata like description and groups, making it easier to organize, search, and document UI elements.
 5. **Reduced Boilerplate**: Common patterns (finding by ID, label, or predicate) are abstracted into simple method calls, reducing code duplication.
 
-### Creating new Shortcuts
+#### Creating new Shortcuts
 
 <img width="600" alt="Screenshot 2026-01-16 at 11 06 36" src="https://github.com/user-attachments/assets/e6061863-a00d-4271-bf18-801ecb73d82d" />
 
 For the available Shortcut Methods see the appendix of this document.
 
-# How to create Selectors
-## Step by step guide
+## How to create Selectors
+### Step by step guide
 Creating selectors involves three main steps: finding the accessibility identifier, defining the selector, and using it in a page object.
 
 **Step 1: Find the Accessibility Identifier**
@@ -202,7 +202,7 @@ Use best practices
 * **Description**: A human-readable description for debugging and error messages.
 * **Groups**: Optional tags for organizing and filtering selectors (useful for reporting).
 
-## Choosing the Right Selector Type
+### Choosing the Right Selector Type
 Different UI elements require different selector types. Here's a quick reference:
 * **Buttons**: buttonById() or buttonByLabel()
 * **Text Fields**: textFieldById()
@@ -214,12 +214,12 @@ Different UI elements require different selector types. Here's a quick reference
 
 💡 Tip: Prefer using specific types (button, textField, etc.) over generic ones (any) when possible. This makes your tests more robust to UI changes.
 
-# Building Page Object
-## What is a Page Object
+## Building Page Object
+### What is a Page Object
 A Page Object is a class that encapsulates all the interactions with a specific screen in your application. It provides methods for actions (tap, type, swipe) and assertions (verify element exists, check text content).
 Think of a Page Object as a remote control for your screen. Instead of manually finding and clicking buttons, you call methods like `tapTabsButton()` or `assertMenuButtonExists()`.
 
-## Creating a Page Object
+### Creating a Page Object
 Here's how to create a page object for the Toolbar screen:
 
 <pre>
@@ -272,16 +272,16 @@ final class ToolbarScreen {
 }
 </pre>
 
-## Page Object Best Practice
+### Page Object Best Practice
 1. **Separate Actions from Assertions**: Use MARK comments to group related methods.
 2. **Always Wait for Elements**: Use _mozWaitForElementToExist_ before interacting with elements to reduce flakiness.
 3. **Use Descriptive Method Names**: Method names should clearly describe what they do (e.g., _tapTabsButton_ instead of tap).
 4. **Keep Page Objects Focused**: Each page object should represent a single screen or component.
 5. **Make Timeouts Configurable**: Allow custom timeouts for slow operations while using sensible defaults.
 
-# Navigation Registration Files 
+## Navigation Registration Files 
 
-## What Are Navigation Registration Files?
+### What Are Navigation Registration Files?
 
 Navigation Registration files define **how to navigate between different screens and states** in the Firefox iOS app during UI testing. They act as a centralized map that tells the test framework:
 
@@ -290,9 +290,9 @@ Navigation Registration files define **how to navigate between different screens
 3. **What actions** can be performed on each screen
 4. **What conditions** affect navigation (e.g., logged in vs logged out)
 
-## Why Do We Use Them? (The Problem They Solve)
+### Why Do We Use Them? (The Problem They Solve)
 
-### The Problem: Traditional UI Testing
+#### The Problem: Traditional UI Testing
 
 Without navigation registration, tests look like this:
 
@@ -317,7 +317,7 @@ func testChangingSearchSettings() {
 - ❌ **No validation**: Can create invalid navigation paths (e.g., can't go from Search to TabTray directly)
 - ❌ **Maintenance nightmare**: Navigation changes require updating every single test
 
-### The Solution: Navigation Registration with MappaMundi
+#### The Solution: Navigation Registration with MappaMundi
 
 With navigation registration:
 
@@ -340,9 +340,9 @@ func testChangingSearchSettings() {
 
 ---
 
-## The Architecture: How It Works
+### The Architecture: How It Works
 
-### 1. The MappaMundi State Machine
+#### 1. The MappaMundi State Machine
 
 The navigation system uses **MappaMundi**, a state machine library. Think of it like a graph:
 
@@ -355,7 +355,7 @@ The navigation system uses **MappaMundi**, a state machine library. Think of it 
 
 Each node is a **screen state**, and edges are **transitions** (how to move between states).
 
-### 2. The Registration Flow
+#### 2. The Registration Flow
 
 Here's how registration files fit into the system:
 
@@ -379,7 +379,7 @@ BaseTestCase.swift
                         - Conditions for navigation
 ```
 
-### 3. Screen States (Defined in FxScreenGraph.swift:28-89)
+#### 3. Screen States (Defined in FxScreenGraph.swift:28-89)
 
 Screen states are **String constants** representing app screens:
 
@@ -392,7 +392,7 @@ let URLBarOpen = "URLBarOpen"           // Address bar focused
 // ... 80+ more states
 ```
 
-### 4. Actions (Defined in FxScreenGraph.swift:173-292)
+#### 4. Actions (Defined in FxScreenGraph.swift:173-292)
 
 Actions represent **test operations** that can be performed:
 
@@ -408,7 +408,7 @@ class Action {
 
 ---
 
-## NavigationRegistry.swift - The Central Coordinator
+### NavigationRegistry.swift - The Central Coordinator
 
 **Location:** `firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift`
 
@@ -438,7 +438,7 @@ enum NavigationRegistry {
 }
 ```
 
-## Anatomy of a Registration File
+### Anatomy of a Registration File
 
 All registration files follow this pattern:
 
@@ -449,9 +449,9 @@ func register<FeatureName>Navigation(in map: MMScreenGraph<FxUserState>, app: XC
 }
 ```
 
-### Key Components
+#### Key Components
 
-#### 1. **addScreenState** - Define a Screen
+##### 1. **addScreenState** - Define a Screen
 
 ```swift
 map.addScreenState(SettingsScreen) { screenState in
@@ -459,7 +459,7 @@ map.addScreenState(SettingsScreen) { screenState in
 }
 ```
 
-#### 2. **tap** - Navigate by Tapping
+##### 2. **tap** - Navigate by Tapping
 
 ```swift
 // Basic tap: Tap element to go to destination
@@ -480,7 +480,7 @@ screenState.tap(
 )
 ```
 
-#### 3. **gesture** - Navigate via Gesture
+##### 3. **gesture** - Navigate via Gesture
 
 ```swift
 // For complex interactions (swipe, press, multi-step)
@@ -494,33 +494,33 @@ screenState.gesture(forAction: Action.ToggleNoImageMode) { userState in
 }
 ```
 
-#### 4. **press** - Long Press
+##### 4. **press** - Long Press
 
 ```swift
 screenState.press(link, to: WebLinkContextMenu)
 screenState.press(image, to: WebImageContextMenu)
 ```
 
-#### 5. **backAction** - Define How to Go Back
+##### 5. **backAction** - Define How to Go Back
 
 ```swift
 screenState.backAction = navigationControllerBackAction(for: app)
 // This is a function that taps the navigation bar back button
 ```
 
-#### 6. **dismissOnUse** - Auto-Dismiss After Action
+##### 6. **dismissOnUse** - Auto-Dismiss After Action
 
 ```swift
 screenState.dismissOnUse = true  // For modals/menus that close after use
 ```
 
-#### 7. **noop** - No Operation (Stay on Same Screen)
+##### 7. **noop** - No Operation (Stay on Same Screen)
 
 ```swift
 screenState.noop(to: BrowserTab)  // Stay on BrowserTab after action
 ```
 
-#### 8. **onEnter** - Code to Run When Entering Screen
+##### 8. **onEnter** - Code to Run When Entering Screen
 
 ```swift
 screenState.onEnter { userState in
@@ -528,7 +528,7 @@ screenState.onEnter { userState in
 }
 ```
 
-#### 9. **addScreenAction** - Global Action
+##### 9. **addScreenAction** - Global Action
 
 ```swift
 // Action that can be performed from anywhere
@@ -537,9 +537,9 @@ map.addScreenAction(Action.LoadURL, transitionTo: WebPageLoading)
 
 ---
 
-## Real Example from the Codebase
+### Real Example from the Codebase
 
-### Example: registerToolBarNavigation.swift
+#### Example: registerToolBarNavigation.swift
 
 **Purpose:** Defines toolbar button interactions (back, forward, tabs, menu, reload).
 
@@ -595,7 +595,7 @@ func registerToolBarNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIAppl
 - Mixes taps, presses, and gestures
 - Some actions change screens, others perform actions
 
-## The Registration Files
+### The Registration Files
 
 | File | Purpose |
 |------|---------|
@@ -619,9 +619,9 @@ func registerToolBarNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIAppl
 
 ---
 
-## How Tests Use Navigation
+### How Tests Use Navigation
 
-### In BaseTestCase
+#### In BaseTestCase
 
 ```swift
 class BaseTestCase: XCTestCase {
@@ -634,7 +634,7 @@ class BaseTestCase: XCTestCase {
 }
 ```
 
-### In Actual Tests
+#### In Actual Tests
 
 ```swift
 class SearchTests: BaseTestCase {
@@ -666,9 +666,9 @@ class SearchTests: BaseTestCase {
 
 ---
 
-## Writing Your Own Registration File
+### Writing Your Own Registration File
 
-### Step 1: Create the File
+#### Step 1: Create the File
 
 ```swift
 // registerMyFeatureNavigation.swift
@@ -681,7 +681,7 @@ func registerMyFeatureNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIAp
 }
 ```
 
-### Step 2: Define Screen States
+#### Step 2: Define Screen States
 
 ```swift
 // Add to FxScreenGraph.swift (line 28-89)
@@ -689,14 +689,14 @@ let MyFeatureScreen = "MyFeatureScreen"
 let MyFeatureSettings = "MyFeatureSettings"
 ```
 
-### Step 3: Define Actions (if needed)
+#### Step 3: Define Actions (if needed)
 
 ```swift
 // Add to FxScreenGraph.swift Action class (line 173-292)
 static let PerformMyFeatureAction = "PerformMyFeatureAction"
 ```
 
-### Step 4: Register Navigation
+#### Step 4: Register Navigation
 
 ```swift
 @MainActor
@@ -735,7 +735,7 @@ func registerMyFeatureNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIAp
 }
 ```
 
-### Step 5: Register in NavigationRegistry
+#### Step 5: Register in NavigationRegistry
 
 ```swift
 // NavigationRegistry.swift
@@ -745,7 +745,7 @@ static func registerAll(in map: MMScreenGraph<FxUserState>, app: XCUIApplication
 }
 ```
 
-### Step 6: Use in Tests
+#### Step 6: Use in Tests
 
 ```swift
 class MyFeatureTests: BaseTestCase {
@@ -757,9 +757,9 @@ class MyFeatureTests: BaseTestCase {
 }
 ```
 
-# Guide to Writing TAE Tests Using Page Object Model (POM)
+## Guide to Writing TAE Tests Using Page Object Model (POM)
 
-## Table of Contents
+### Table of Contents
 1. [Introduction](#introduction)
 2. [What is TAE?](#what-is-tae)
 3. [Architecture Overview](#architecture-overview)
@@ -771,11 +771,11 @@ class MyFeatureTests: BaseTestCase {
 
 ---
 
-## Introduction
+### Introduction
 
 This guide will help you write your first TAE (Test Automation Enhancement) test using the Page Object Model (POM) pattern. TAE tests are designed to be more maintainable, readable, and scalable than traditional XCUITests.
 
-### Key Benefits of TAE Tests:
+#### Key Benefits of TAE Tests:
 - **Better Maintainability**: UI changes only require updates to PageScreens, not every test
 - **Improved Readability**: Tests read like user stories with clear, semantic method names
 - **Reusability**: PageScreens and Selectors can be shared across multiple tests
@@ -784,14 +784,14 @@ This guide will help you write your first TAE (Test Automation Enhancement) test
 
 ---
 
-## What is TAE?
+### What is TAE?
 
 TAE (Test Automation Enhancement) is an enhanced testing approach that uses:
 - **PageScreens**: Classes that represent app screens and encapsulate UI interactions
 - **Selectors**: Structured element locators with metadata and descriptions
 - **Semantic Methods**: Descriptive methods like `assertTabsButtonExists()` instead of raw element queries
 
-### TAE vs Traditional Tests
+#### TAE vs Traditional Tests
 
 **Traditional Test:**
 ```swift
@@ -815,7 +815,7 @@ func testBookmark_TAE() {
 
 ---
 
-## Architecture Overview
+### Architecture Overview
 
 The TAE framework consists of three main components:
 
@@ -838,13 +838,13 @@ The TAE framework consists of three main components:
 └─────────────────┘
 ```
 
-### 1. Test Class
+#### 1. Test Class
 Your test file that contains test methods.
 
 **Location:** `Tests/XCUITests/`
 **Example:** `BookmarksTests.swift`, `NavigationTest.swift`
 
-### 2. PageScreens
+#### 2. PageScreens
 Classes representing app screens with methods for interactions and assertions.
 
 **Location:** `Tests/XCUITests/PageScreens/`
@@ -875,7 +875,7 @@ final class BrowserScreen {
 }
 ```
 
-### 3. Selectors
+#### 3. Selectors
 Protocols and structs that define element locators with metadata.
 
 **Location:** `Tests/XCUITests/Selectors/`
@@ -906,25 +906,24 @@ struct BrowserSelectors: BrowserSelectorsSet {
 
 ---
 
-## Getting Started
+### Getting Started
 
-### Prerequisites
+#### Prerequisites
 1. Basic knowledge of Swift and XCTest
 2. Familiarity with XCUITest framework
 3. Understanding of the app's UI structure
 4. Access to the Firefox iOS codebase
 
-### Required Imports
+#### Required Imports
 ```swift
 import Common
 import XCTest
 ```
-
 ---
 
-## Step-by-Step Guide
+### Step-by-Step Guide
 
-### Step 1: Create or Identify Your Test Class
+#### Step 1: Create or Identify Your Test Class
 
 Your test should inherit from `BaseTestCase` or `FeatureFlaggedTestBase`:
 
@@ -934,7 +933,7 @@ class BookmarksTests: FeatureFlaggedTestBase {
 }
 ```
 
-### Step 2: Declare PageScreen Properties
+#### Step 2: Declare PageScreen Properties
 
 At the top of your test class, declare the PageScreens you'll need:
 
@@ -947,7 +946,7 @@ class BookmarksTests: FeatureFlaggedTestBase {
 }
 ```
 
-### Step 3: Initialize PageScreens in setUp()
+#### Step 3: Initialize PageScreens in setUp()
 
 Override the `setUp()` method to initialize your PageScreens, if needed:
 
@@ -960,8 +959,7 @@ override func setUp() async throws {
     firefoxHomeScreen = FirefoxHomePageScreen(app: app)
 }
 ```
-
-### Step 4: Write Your TAE Test Method
+#### Step 4: Write Your TAE Test Method
 
 Create your test method:
 
@@ -1002,7 +1000,7 @@ func testBookmarkLibraryAddDeleteBookmark() {
 }
 ```
 
-### Step 5: Create PageScreen (if needed)
+#### Step 5: Create PageScreen (if needed)
 
 If the PageScreen doesn't exist, create it in `Tests/XCUITests/PageScreens/`:
 
@@ -1045,7 +1043,7 @@ final class NewFeatureScreen {
 }
 ```
 
-### Step 6: Create Selectors (if needed)
+#### Step 6: Create Selectors (if needed)
 
 If the Selectors don't exist, create them in `Tests/XCUITests/Selectors/`:
 
@@ -1083,11 +1081,11 @@ struct NewFeatureSelectors: NewFeatureSelectorsSet {
 
 ---
 
-## Best Practices
+### Best Practices
 
-### Naming Conventions
+#### Naming Conventions
 
-#### Test Methods
+##### Test Methods
 - Use descriptive names: `testFeatureDescription()`
 - Include TestRail link in comments above the method
 - Include the //Smoketest comment if the test belongs to the Smoke Test Suite
@@ -1100,7 +1098,7 @@ func testBookmarkLibraryAddDeleteBookmark() {
 }
 ```
 
-#### PageScreen Classes
+##### PageScreen Classes
 - End with `Screen` suffix: `BrowserScreen`, `SettingsScreen`
 - Use `@MainActor` attribute for thread safety
 - Mark as `final` if not meant to be subclassed
@@ -1112,7 +1110,7 @@ final class BrowserScreen {
 }
 ```
 
-#### PageScreen Methods
+##### PageScreen Methods
 - **Actions**: Start with verb (tap, enter, select, swipe)
   - `tapOnAddressBar()`
   - `enterSearchText(text: String)`
@@ -1127,7 +1125,7 @@ final class BrowserScreen {
   - `waitForPageLoad()`
   - `waitForElementToDisappear()`
 
-#### Selectors
+##### Selectors
 - Use SCREAMING_SNAKE_CASE for selector constants
 - Use descriptive names: `SAVE_BUTTON`, `ADDRESS_BAR`, `TITLE_FIELD`
 - Always include description and groups
@@ -1140,9 +1138,9 @@ let SAVE_BUTTON = Selector.buttonId(
 )
 ```
 
-### Code Organization
+#### Code Organization
 
-#### Test Class Structure
+##### Test Class Structure
 ```swift
 class MyFeatureTests: FeatureFlaggedTestBase {
     // 1. PageScreen declarations
@@ -1176,7 +1174,7 @@ class MyFeatureTests: FeatureFlaggedTestBase {
 }
 ```
 
-#### PageScreen Structure
+##### PageScreen Structure
 ```swift
 @MainActor
 final class MyScreen {
@@ -1210,7 +1208,7 @@ final class MyScreen {
 }
 ```
 
-### Writing Assertions
+#### Writing Assertions
 
 Always use semantic assertion methods instead of raw XCTest assertions:
 
@@ -1230,7 +1228,7 @@ let value = app.buttons[AccessibilityIdentifiers.Toolbar.tabsButton].value
 XCTAssertEqual(value, "1")
 ```
 
-### Element Waiting
+#### Element Waiting
 
 Always wait for elements before interacting:
 
@@ -1246,7 +1244,7 @@ func assertElementExists(timeout: TimeInterval = TIMEOUT) {
 }
 ```
 
-### Selector Strategy Selection
+#### Selector Strategy Selection
 
 Choose the appropriate selector strategy:
 
@@ -1262,9 +1260,9 @@ Choose the appropriate selector strategy:
 
 ---
 
-## Examples
+### Examples
 
-### Example 1: Simple Test
+#### Example 1: Simple Test
 
 ```swift
 // https://mozilla.testrail.io/index.php?/cases/view/2441775
@@ -1288,7 +1286,7 @@ func testURLBar() {
 }
 ```
 
-### Example 2: Multi-Screen Test
+#### Example 2: Multi-Screen Test
 
 ```swift
 // https://mozilla.testrail.io/index.php?/cases/view/2306858
@@ -1320,7 +1318,7 @@ func testSSL() {
 }
 ```
 
-### Example 3: Complex Test with Multiple Assertions
+#### Example 3: Complex Test with Multiple Assertions
 
 ```swift
 // https://mozilla.testrail.io/index.php?/cases/view/2784448
@@ -1372,11 +1370,11 @@ func testBookmarksToggleIsAvailable() throws {
 
 ---
 
-## Troubleshooting
+### Troubleshooting
 
-### Common Issues
+#### Common Issues
 
-#### Issue 1: Element Not Found
+##### Issue 1: Element Not Found
 **Problem:** Test fails with "element not found" error
 
 **Solutions:**
@@ -1397,7 +1395,7 @@ func assertButtonState() {
 }
 ```
 
-#### Issue 2: Selector Not Working
+##### Issue 2: Selector Not Working
 **Problem:** Selector doesn't find the element despite correct ID
 
 **Solutions:**
@@ -1416,7 +1414,7 @@ let BUTTON = Selector.predicate(
 // Use Xcode's Accessibility Inspector or debug the app
 ```
 
-#### Issue 3: Timing Issues
+##### Issue 3: Timing Issues
 **Problem:** Test is flaky, sometimes passes, sometimes fails
 
 **Solutions:**
@@ -1437,7 +1435,7 @@ sleep(1) // Only use as last resort
 otherScreen.assertElementExists()
 ```
 
-### Debugging Tips
+#### Debugging Tips
 
 1. **Use Print Statements:**
 ```swift
@@ -1463,9 +1461,8 @@ func printElementTree() {
 
 ---
 
-
-# Best practices and Tips
-## General Best Practices
+## Best Practices and Tips
+### General Best Practices
 * **One Assertion Per Test (When Possible)**: Tests should verify one thing. This makes failures easier to diagnose.
 * **Tests Should Be Independent**: Each test should be able to run in any order without depending on other tests.
 * **Use setUp and tearDown**: Initialize common objects in setUp() and clean up in tearDown().
@@ -1475,7 +1472,7 @@ func printElementTree() {
 * **Test Happy Paths and Edge Cases**: Cover both normal workflows and error scenarios.
 * **Review and Refactor**: Regularly review tests for duplication and opportunities to improve.
 
-## Common Pitfalls to avoid
+### Common Pitfalls to avoid
 * **Hardcoding Delays**: Using sleep() makes tests slow and unreliable. Use proper waits instead.
 * **Brittle Selectors**: Using text labels that change frequently or generated IDs makes tests fragile.
 * **Overly Complex Tests**: Tests that do too much are hard to debug when they fail.
@@ -1483,8 +1480,8 @@ Duplicate Code: Not using page objects leads to duplicated selectors and logic a
 * **Ignoring Flaky Tests**: Address flakiness immediately. Flaky tests reduce confidence in your test suite.
 * **Not Using Version Control**: Always commit your tests and selectors to version control.
 
-# Appendix
-## Available Shortcut Methods
+## Appendix
+### Available Shortcut Methods
 **By Identifier (ID)**
 <pre>
 - anyId(_ id:) - Finds any element type with the specified identifier.
