@@ -232,7 +232,7 @@ A Page Object is a class that encapsulates all the interactions with a specific 
 Think of a Page Object as a remote control for your screen. Instead of manually finding and clicking buttons, you call methods like `tapTabsButton()` or `assertMenuButtonExists()`.
 
 ### Creating a Page Object
-Here's how to create a page object for the Toolbar screen:
+Here's how to create a page object for the [Toolbar screen](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/PageScreens/ToolbarScreen.swift):
 
 <pre>
 import XCTest
@@ -323,7 +323,7 @@ func testChangingSearchSettings() {
 
 **Problems with this approach:**
 - ❌ **Duplicated code**: Every test that needs Settings must rewrite the navigation
-- ❌ **Brittle**: If menu structure changes, 50+ tests break
+- ❌ **Brittle**: If menu structure changes, several tests break
 - ❌ **Unclear**: Hard to understand what's being tested vs how to get there
 - ❌ **No validation**: Can create invalid navigation paths (e.g., can't go from Search to TabTray directly)
 - ❌ **Maintenance nightmare**: Navigation changes require updating every single test
@@ -389,7 +389,7 @@ BaseTestCase.swift
                         - Conditions for navigation
 ```
 
-#### 3. Screen States (Defined in FxScreenGraph.swift)
+#### 3. Screen States (Defined in [FxScreenGraph.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/FxScreenGraphTests.swift))
 
 Screen states are **String constants** representing app screens:
 
@@ -402,7 +402,7 @@ let URLBarOpen = "URLBarOpen"           // Address bar focused
 // ... 80+ more states
 ```
 
-#### 4. Actions (Defined in FxScreenGraph.swift)
+#### 4. Actions (Defined in [FxScreenGraph.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/FxScreenGraphTests.swift))
 
 Actions represent **test operations** that can be performed:
 
@@ -420,7 +420,7 @@ class Action {
 
 ### NavigationRegistry.swift - The Central Coordinator
 
-**Location:** `firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift`
+**Location:** `[firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/NavigationRegistry.swift)`
 
 This is the **entry point** that orchestrates all navigation setup:
 
@@ -553,7 +553,7 @@ map.addScreenAction(Action.LoadURL, transitionTo: WebPageLoading)
 
 **Purpose:** Defines toolbar button interactions (back, forward, tabs, menu, reload).
 
-**File Location:** `registerToolbarNavigation.swift`
+**File Location:** `[registerToolbarNavigation.swift](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/firefox-ios-tests/Tests/XCUITests/registerToolbarNavigation.swift)`
 
 ```swift
 func registerToolBarNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
