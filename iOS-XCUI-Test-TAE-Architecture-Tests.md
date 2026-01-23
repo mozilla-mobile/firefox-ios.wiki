@@ -43,11 +43,6 @@ The TAE (Test Automation Efficiency) framework is built on a **Modular Page Obje
 
         // Try to tap on the disabled Clear Private Data button
         app.tables.cells["ClearPrivateData"].waitAndTap()
-
-        // If the button is disabled, the confirmation pop-up should not exist
-        // Disabling assertion due to https://mozilla-hub.atlassian.net/browse/FXIOS-7494 issue
-        // After this issue is clarified the assertion will be re-enabled or changed.
-        // XCTAssertEqual(app.alerts.buttons["OK"].exists, false)
         }
     }</pre>
 
@@ -68,12 +63,7 @@ func testClearPrivateData_TAE() throws {
             settingScreen.assertConfirmationAlertNotPresent()
             // Try to tap on the disabled Clear Private Data button
             settingScreen.tryTapClearPrivateDataButton()
-
-            // If the button is disabled, the confirmation pop-up should not exist
-            // Disabling assertion due to https://mozilla-hub.atlassian.net/browse/FXIOS-7494 issue
-            // After this issue is clarified the assertion will be re-enabled or changed.
-            // XCTAssertEqual(app.alerts.buttons["OK"].exists, false)
-        }
+      }
     }
 </pre>
 
