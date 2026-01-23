@@ -1,14 +1,14 @@
 # iOS XCUI Test Test Automation Efficiency (TAE) Architecture
 
 ## Table of Contents
-1. [Introduction](iOS-XCUI-Test-TAE-Architecture-Tests#introduction)
-2. [Understanding Selectors](iOS-XCUI-Test-TAE-Architecture-Tests#understanding-selectors)
-3. [How to create Selectors](iOS-XCUI-Test-TAE-Architecture-Tests#how-to-create-selectors)
-4. [Building Page Object](iOS-XCUI-Test-TAE-Architecture-Tests#building-page-object)
-5. [Navigation Registration Files](iOS-XCUI-Test-TAE-Architecture-Tests#navigation-registration-files)
-6. [Guide to Writing TAE Tests Using Page Object Model (POM)](iOS-XCUI-Test-TAE-Architecture-Tests#guide-to-writing-tae-tests-using-page-object-model-pom)
-7. [Best Practices and Tips](iOS-XCUI-Test-TAE-Architecture-Tests#best-practices-and-tips)
-8. [Appendix](iOS-XCUI-Test-TAE-Architecture-Tests#appendix)     
+1. [Introduction](#introduction)
+2. [Understanding Selectors](#understanding-selectors)
+3. [How to create Selectors](#how-to-create-selectors)
+4. [Building Page Object](#building-page-object)
+5. [Navigation Registration Files](#navigation-registration-files)
+6. [Guide to Writing TAE Tests Using Page Object Model (POM)](#guide-to-writing-tae-tests-using-page-object-model-pom)
+7. [Best Practices and Tips](#best-practices-and-tips)
+8. [Appendix](#appendix)     
 
 ## Introduction
 Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
