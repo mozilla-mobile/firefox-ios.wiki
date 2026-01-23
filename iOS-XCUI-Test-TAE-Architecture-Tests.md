@@ -1,9 +1,9 @@
 # iOS XCUI Test Test Automation Efficiency (TAE) Architecture
 
 ## Table of Contents
-1. Introduction
-2. Understanding Selectors
-3. How to create Selectors
+1. [Introduction](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#introduction)
+2. [Understanding Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests/_edit#understanding-selectors)
+3. [How to create Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests/_edit#how-to-create-selectors)
 4. Building Page Object
 5. Navigation Registration Files
 6. Guide to Writing TAE Tests Using Page Object Model (POM)
