@@ -28,13 +28,54 @@ The TAE (Test Automation Efficiency) framework is built on a **Modular Page Obje
 
 **The Problem**: The test is "noisy." It is filled with `AccessibilityIdentifiers`, manual waits (`mozWaitForElement`), and direct interactions with `app.tables.cells`. If the UI hierarchy changes, this test (and every other test like it) will break.
 
-<img width="817" height="487" alt="Screenshot 2026-01-22 at 10 55 55" src="https://github.com/user-attachments/assets/a81b4071-b326-49bf-adb7-a7f2bcb4f13a" />
+<pre>func testClearPrivateData() throws {
+        XCTExpectFailure("The app was not launched", strict: false) {
+        navigator.nowAt(NewTabScreen)
+        mozWaitForElementToExist(app.buttons[AccessibilityIdentifiers.Toolbar.settingsMenuButton])
+        // Clear private data from settings and confirm
+        navigator.goto(ClearPrivateDataSettings)
+        app.tables.cells["ClearPrivateData"].waitAndTap()
+        mozWaitForElementToExist(app.tables.cells["ClearPrivateData"])
+        app.alerts.buttons["OK"].waitAndTap()
+
+        // Wait for OK pop-up to disappear after confirming
+        mozWaitForElementToNotExist(app.alerts.buttons["OK"])
+
+        // Try to tap on the disabled Clear Private Data button
+        app.tables.cells["ClearPrivateData"].waitAndTap()
+
+        // If the button is disabled, the confirmation pop-up should not exist
+        // Disabling assertion due to https://mozilla-hub.atlassian.net/browse/FXIOS-7494 issue
+        // After this issue is clarified the assertion will be re-enabled or changed.
+        // XCTAssertEqual(app.alerts.buttons["OK"].exists, false)
+        }
+    }</pre>
 
 ✅ TAE Approach
 
 **The Benefit**: The test focuses on the **User Journey**. We use Page Objects (`toolbarScreen`, `settingScreen`) to hide the complexity. The test is readable, maintainable, and stable.
 
-<img width="809" height="421" alt="Screenshot 2026-01-22 at 10 57 10" src="https://github.com/user-attachments/assets/cfc597e0-c413-4cad-bcd2-0c0ab28f18b9" />
+<pre>
+func testClearPrivateData_TAE() throws {
+        XCTExpectFailure("The app was not launched", strict: false) {
+            navigator.nowAt(NewTabScreen)
+            toolbarScreen.assertSettingsButtonExists()
+            // Clear private data from settings and confirm
+            navigator.goto(ClearPrivateDataSettings)
+            settingScreen.clearPrivateDataAndConfirm()
+
+            // Wait for OK pop-up to disappear after confirming
+            settingScreen.assertConfirmationAlertNotPresent()
+            // Try to tap on the disabled Clear Private Data button
+            settingScreen.tryTapClearPrivateDataButton()
+
+            // If the button is disabled, the confirmation pop-up should not exist
+            // Disabling assertion due to https://mozilla-hub.atlassian.net/browse/FXIOS-7494 issue
+            // After this issue is clarified the assertion will be re-enabled or changed.
+            // XCTAssertEqual(app.alerts.buttons["OK"].exists, false)
+        }
+    }
+</pre>
 
 **Key Structural Components**
 
@@ -102,25 +143,6 @@ Common shortcut methods include:
 1. **Consistency Across Tests**: All tests use the same locator strategy for the same elements, reducing discrepancies and making tests more reliable.
 2. **Maintainability**: When UI identifiers or element types change, you only need to update the shortcut definition in one place rather than hunting through dozens of test files.
 3. **Readability**: Compare these two approaches:
-
-Without shortcuts:
-
-<img width="600" alt="Screenshot 2026-01-16 at 10 58 08" src="https://github.com/user-attachments/assets/a1b7ab37-65be-4d13-8a6d-adacaddb4cb4" />
-
-With shortcuts:
-
-<img width="600" alt="Screenshot 2026-01-16 at 11 01 17" src="https://github.com/user-attachments/assets/be7de28c-5716-4138-9fc0-83422e8735cb" />
-
-The shortcut version is self-documenting and much easier to understand. For example, when we define this kind of shortcut
-
-<img width="600" alt="Screenshot 2026-01-16 at 11 03 56" src="https://github.com/user-attachments/assets/c7a4f86f-80b0-47e3-a537-f55f7b046e31" />
-
-Then, in the Selector class, we can use it in this way
-
-<img width="600" alt="Screenshot 2026-01-16 at 11 04 24" src="https://github.com/user-attachments/assets/1a65a56e-4dd3-45a2-bf58-fdf7e9b17af8" />
-
-When the original test used: `app.staticTexts["No passwords found"])`
-
 4. **Type Safety and Grouping**: Each selector includes metadata like description and groups, making it easier to organize, search, and document UI elements.
 5. **Reduced Boilerplate**: Common patterns (finding by ID, label, or predicate) are abstracted into simple method calls, reducing code duplication.
 
@@ -378,7 +400,7 @@ BaseTestCase.swift
                         - Conditions for navigation
 ```
 
-#### 3. Screen States (Defined in FxScreenGraph.swift:28-89)
+#### 3. Screen States (Defined in FxScreenGraph.swift)
 
 Screen states are **String constants** representing app screens:
 
@@ -391,7 +413,7 @@ let URLBarOpen = "URLBarOpen"           // Address bar focused
 // ... 80+ more states
 ```
 
-#### 4. Actions (Defined in FxScreenGraph.swift:173-292)
+#### 4. Actions (Defined in FxScreenGraph.swift)
 
 Actions represent **test operations** that can be performed:
 
@@ -542,7 +564,7 @@ map.addScreenAction(Action.LoadURL, transitionTo: WebPageLoading)
 
 **Purpose:** Defines toolbar button interactions (back, forward, tabs, menu, reload).
 
-**File Location:** `registerToolbarNavigation.swift:55-134`
+**File Location:** `registerToolbarNavigation.swift`
 
 ```swift
 func registerToolBarNavigation(in map: MMScreenGraph<FxUserState>, app: XCUIApplication) {
