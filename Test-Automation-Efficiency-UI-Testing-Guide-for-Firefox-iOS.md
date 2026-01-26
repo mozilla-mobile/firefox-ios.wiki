@@ -1,7 +1,7 @@
 # Test Automation Efficiency UI Testing Guide for Firefox iOS
 
 ## Table of Contents
-1. [Introduction](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#introduction)
+1. [Introduction](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#introduction)
 2. [Understanding Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#understanding-selectors)
 3. [How to create Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#how-to-create-selectors)
 4. [Building Page Object](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#building-page-object)
