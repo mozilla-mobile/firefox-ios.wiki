@@ -2,13 +2,13 @@
 
 ## Table of Contents
 1. [Introduction](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#introduction)
-2. [Understanding Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#understanding-selectors)
-3. [How to create Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#how-to-create-selectors)
-4. [Building Page Object](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#building-page-object)
-5. [Navigation Registration Files](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#navigation-registration-files)
-6. [Guide to Writing TAE Tests Using Page Object Model (POM)](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#guide-to-writing-tae-tests-using-page-object-model-pom)
-7. [Best Practices and Tips](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#best-practices-and-tips)
-8. [Appendix](https://github.com/mozilla-mobile/firefox-ios/wiki/iOS-XCUI-Test-TAE-Architecture-Tests#appendix)
+2. [Understanding Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#understanding-selectors)
+3. [How to create Selectors](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#how-to-create-selectors)
+4. [Building Page Object](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#building-page-object)
+5. [Navigation Registration Files](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#navigation-registration-files)
+6. [Guide to Writing TAE Tests Using Page Object Model (POM)](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#guide-to-writing-tae-tests-using-page-object-model-pom)
+7. [Best Practices and Tips](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#best-practices-and-tips)
+8. [Appendix](https://github.com/mozilla-mobile/firefox-ios/wiki/Test-Automation-Efficiency-UI-Testing-Guide-for-Firefox-iOS#appendix)
 
 ## Introduction
 Our automation framework for Firefox iOS has evolved from a monolithic, screen-graph-based structure (MappaMundi) toward a modular Page Object Model (POM) combined with a Navigation Registry. This refactor improves maintainability, readability, reduces flakiness, and enables observability.
