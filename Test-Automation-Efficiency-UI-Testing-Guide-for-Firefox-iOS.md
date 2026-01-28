@@ -1084,7 +1084,7 @@ struct NewFeatureSelectors: NewFeatureSelectorsSet {
 
 ##### Test Methods
 - Use descriptive names: `testFeatureDescription()`
-- Include TestRail link in comments above the method
+- Include TestRail link in comments above the method. Developers don’t need to add this link — this process is handled by the Test Automation Team. 
 - Include the //Smoketest comment if the test belongs to the Smoke Test Suite
 
 ```swift
@@ -1395,7 +1395,7 @@ func assertButtonState() {
 
 ##### Issue 2: Selector Not Working
 **Problem:** Selector doesn't find the element despite correct ID
-
+If, for any reason, the **A11y ID** or **element ID** doesn’t work, try a different selector strategy. **Remember: A11y IDs and element IDs should be the first strategy you use.**
 **Solutions:**
 ```swift
 // 1. Try different selector strategy
