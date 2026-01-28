@@ -871,6 +871,7 @@ final class BrowserScreen {
     }
 }
 ```
+* Note that you may see some test methods with the _TAE() suffix. This is temporary, so please don’t use them—this suffix is in the process of being removed.
 
 #### 3. Selectors
 Protocols and structs that define element locators with metadata.
