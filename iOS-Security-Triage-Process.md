@@ -3,7 +3,7 @@
 This page provides a brief overview of the security triage process for the Firefox iOS client. This document will likely be updated soon as part of our documentation overhaul (and migration to Confluence). It does not go into details on how to use Bugzilla, for that please see the original triage Google Doc or ping one of the security team members.
 
 ## Security Ticket Management
-Our security tickets are currently tracked in Bugzilla, and Jira. For confidentiality, we do not track sec tickets in Github. Security tickets in Github should ideally be called out during the weekly health monitor deep dive, and then duplicated to Bugzilla (the GH issue can then be removed after the reporter is informed and the ticket information is recorded).
+Our security tickets are currently tracked in Bugzilla, and Jira. For confidentiality, we do not track sec tickets in Github. Security tickets in Github should ideally be called out during the weekly health monitor deep dive, and then duplicated to Bugzilla (the GH issue can then be removed after the reporter is informed and the ticket information is recorded). Also keep in mind that because Github information is publicly visible, security issues disclosed there need to be escalated immediately to assess the security rating and impact.
 
 Because Bugzilla and Jira are not currently sync'd via automation, we currently link the tickets manually in a few places to be sure the tickets can be easily cross-referenced:
 - The Bugzilla should have the Jira link added
