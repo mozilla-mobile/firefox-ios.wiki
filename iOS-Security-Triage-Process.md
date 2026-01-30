@@ -1,4 +1,4 @@
-# iOS Security Triage Process
+# iOS Security Tickets
 
 This page provides a brief overview of the security triage process for the Firefox iOS client. This document will likely be updated soon as part of our documentation overhaul (and migration to Confluence). It does not go into details on how to use Bugzilla, for that please see the original triage Google Doc or ping one of the security team members.
 
