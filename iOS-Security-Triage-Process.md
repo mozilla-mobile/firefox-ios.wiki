@@ -12,6 +12,10 @@ Because Bugzilla and Jira are not currently sync'd via automation, we currently 
 
 **Security tickets in Jira should always be made as Stories (not Tasks or Bugs), to avoid our automation duplicating them to Github.**
 
+## Obtaining Bugzilla Access
+
+Users with existing access to tickets can add other Mozilla team members in the CC list. For more information, see our [Security Bug Access Policy](https://mozilla-hub.atlassian.net/wiki/spaces/FIREFOX/pages/11049385/Client+Security+Bug+Access+Policy).
+
 ## Firefox & Focus
 
 The security spreadsheet is divided into separate tabs for Firefox and Focus. Apart from this the process is largely identical. The component and Product fields should indicate which iOS client a ticket is filed for, but be sure to read the description and confirm (if needed) with the reporter, since these fields are often incorrect initially.
