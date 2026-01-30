@@ -18,7 +18,7 @@ Users with existing access to tickets can add other Mozilla team members in the 
 
 ## Firefox & Focus
 
-The security spreadsheet is divided into separate tabs for Firefox and Focus. Apart from this the process is largely identical. The component and Product fields should indicate which iOS client a ticket is filed for, but be sure to read the description and confirm (if needed) with the reporter, since these fields are often incorrect initially.
+The security spreadsheet is divided into separate tabs for Firefox and Focus. Apart from this the process is largely identical. The Product field in the Bugzilla should indicate which iOS client a ticket is filed for, but be sure to read the description and confirm (if needed) with the reporter, since these fields are often incorrect initially.
 
 ## Triage Workflow
 This is a brief overview of the general triage process.
