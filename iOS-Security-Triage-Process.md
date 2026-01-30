@@ -41,13 +41,11 @@ Upon receiving or picking up a security ticket, it is advisable to do the follow
 
 After fixing and validating a bug, the process is as follows:
 1. Create a PR as usual, but only include the Bugzilla and Jira links. You should omit security-related details or screenshots from the description and PR comments when possible (follow-up communication with the reviewer can be moved to Slack DMs or other secure channels)
-2. After merging the fix:
-    1. Notify the security team so that the security spreadsheet can be updated
-    2. Link the PR on the Bugzilla (in the URL, or See Also, field)
-    3. Update the Bugzilla status (typically RESOLVED - FIXED)
-    4. Update the Bugzilla fix version
-    5. Assign the security Jira to an iOS QA team member
-    6. Be sure to CC the QA member on the Bugzilla so that they are able to view it
+2. Once approved, merge the fix
+3. Notify an iOS security member, so that the security spreadsheet can be updated
+4. Link the PR on the Bugzilla (in the URL, or See Also, field)
+5. Update the Bugzilla status (typically RESOLVED - FIXED) and fix version
+6. Assign the security Jira to an iOS QA team member (be sure to CC the QA member on the Bugzilla so they can view it)
 
 ### Bounty Questions
 
