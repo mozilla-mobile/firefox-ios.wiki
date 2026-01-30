@@ -6,7 +6,7 @@ This page provides a brief overview of the security triage process for the Firef
 Our security tickets are currently tracked in Bugzilla, and Jira. For confidentiality, we do not track sec tickets in Github. Security tickets in Github should ideally be called out during the weekly health monitor deep dive, and then duplicated to Bugzilla (the GH issue can then be removed after the reporter is informed and the ticket information is recorded). Also keep in mind that because Github information is publicly visible, security issues disclosed there need to be escalated immediately to assess the security rating and impact.
 
 Because Bugzilla and Jira are not currently sync'd via automation, we currently link the tickets manually in a few places to be sure the tickets can be easily cross-referenced:
-- The Bugzilla should have the Jira link added
+- The Bugzilla should have the Jira link added (in the URL or See Also fields)
 - The Jira (on our iOS [Security epic](https://mozilla-hub.atlassian.net/browse/FXIOS-1466)) also has the Bugzilla link
 - Our iOS security spreadsheet also ties the two together and provides a place for updating the status, release, and miscellaneous dev notes
 
