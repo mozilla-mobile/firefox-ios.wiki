@@ -430,3 +430,42 @@ final class GreetingService {
 ```
 
 This couples behavior to the runtime environment, makes tests flaky across machines, and makes it hard to intentionally test different locales or regions. Use `LocaleProvider` instead.
+
+11. Testing for Memory Leaks
+A unit test can pass functionally while still leaking memory. Therefore, we have added a memory leak check helper in tests. This helps catch retain cycles early and gives confidence that objects de-initialize correctly. Tracking objects for deallocation in tests gives us a lightweight way to catch these issues before they ship.
+
+**XCTest**
+
+For XCTestCase, use the shared trackForMemoryLeaks helper in our `TestKit` under `XCTestExtension` file, see code here:
+https://github.com/mozilla-mobile/firefox-ios/blob/672acc28a3ea7edc46d8cccbbc1a850914ad6a44/BrowserKit/Sources/TestKit/XCTestExtension.swift#L9
+
+Example:
+```swift
+    func createSubject(file: StaticString = #filePath,
+                       line: UInt = #line) -> ExampleType {
+        let subject = ExampleType()
+        trackForMemoryLeaks(subject, file: file, line: line)
+        return subject
+    }
+```
+
+**Swift Testing**
+
+For Swift Testing suites, use SwiftTestingHelper, see code here: https://github.com/mozilla-mobile/firefox-ios/blob/main/BrowserKit/Sources/TestKit/SwiftTestingHelper.swift
+
+Example:
+```swift
+@Suite
+struct ExampleTests {
+    let testHelper = SwiftTestingHelper()
+     
+    // add tests here with createSubject() called
+
+    private func createSubject() -> ExampleType {
+        let subject = ExampleType()
+        testHelper.trackForMemoryLeaks(subject)
+        return subject
+    }
+}
+```
+
