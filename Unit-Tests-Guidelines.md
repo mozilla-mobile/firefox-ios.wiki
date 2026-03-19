@@ -431,7 +431,7 @@ final class GreetingService {
 
 This couples behavior to the runtime environment, makes tests flaky across machines, and makes it hard to intentionally test different locales or regions. Use `LocaleProvider` instead.
 
-11. Testing for Memory Leaks
+## 11. Testing for Memory Leaks
 A unit test can pass functionally while still leaking memory. Therefore, we have added a memory leak check helper in tests. This helps catch retain cycles early and gives confidence that objects de-initialize correctly. Tracking objects for deallocation in tests gives us a lightweight way to catch these issues before they ship.
 
 **XCTest**
