@@ -436,7 +436,7 @@ A unit test can pass functionally while still leaking memory. Therefore, we have
 
 **XCTest**
 
-For XCTestCase, use the shared trackForMemoryLeaks helper in our `TestKit` under `XCTestExtension` file, see code here:
+For XCTestCase, use the `trackForMemoryLeaks` helper method in our `TestKit` under `XCTestExtension` file, see code here:
 https://github.com/mozilla-mobile/firefox-ios/blob/672acc28a3ea7edc46d8cccbbc1a850914ad6a44/BrowserKit/Sources/TestKit/XCTestExtension.swift#L9
 
 Example:
@@ -451,7 +451,7 @@ Example:
 
 **Swift Testing**
 
-For Swift Testing suites, use SwiftTestingHelper, see code here: https://github.com/mozilla-mobile/firefox-ios/blob/main/BrowserKit/Sources/TestKit/SwiftTestingHelper.swift
+For Swift Testing suites, use `SwiftTestingHelper` in `TestKit`, see code here: https://github.com/mozilla-mobile/firefox-ios/blob/main/BrowserKit/Sources/TestKit/SwiftTestingHelper.swift
 
 Example:
 ```swift
