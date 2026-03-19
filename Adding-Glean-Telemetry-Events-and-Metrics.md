@@ -219,6 +219,7 @@ This system was set up for iOS in June 2025 with [Firefox for iOS PR 26910](http
 There are, however, a few caveats to this system:
 1. The probe-scraper GitHub action will fail if you *delete* an existing metrics.yaml file in your PR
 	1. However, the probe-scraper bot will self-correct things next time it runs; there's no longer a need to make a manual PR as we did in the past
+	2. The probe-scraper bot will open a PR ([example](https://github.com/mozilla/probe-scraper/pull/1003)). If it is not merged, iOS Glean probe scraper step will fail on our PRs. You can ask for the PR to be expedited in #glean if necessary.
 2. Newly added metrics files in a PR will not be picked up until the next time the probe-scraper bot is triggered *after* that PR is merged
 	1. This may only be a concern if we need to backport and immediately release telemetry for some reason
 
