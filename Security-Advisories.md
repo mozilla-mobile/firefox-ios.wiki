@@ -8,7 +8,7 @@ The general process, omitting getting access and first time setup is to:
 - Create a PR on the private repo
 
 ## Publishing Schedule
-Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. Release candidate dates (along with other important milestones for each release) can be found on the [iOS calendar](https://calendar.google.com/calendar/embed?src=mozilla.com_l3s2f5mcupmd3mm7i4p5kpkhno%40group.calendar.google.com).
+Security advisories should be published (submitted to the private repro, as discussed below) by the end of the week for each release candidate. Release candidate dates (along with other important milestones for each release) can be found on the [iOS section of each release on whattrainisitnow](https://whattrainisitnow.com/).
 
 ## Firefox vs. Focus
 The process for Firefox and Focus tickets is largely identical. You will generate separate YAML files for Focus and/or Firefox (if needed) containing the fixes for those products. Instructions for using the ios_advisories script for Firefox / Focus are detailed further below.
