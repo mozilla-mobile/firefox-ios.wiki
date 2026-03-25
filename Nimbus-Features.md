@@ -36,11 +36,13 @@ Some external documentation on Nimbus features can be found [here](https://exper
 
 ### The `fxios` utility
 
-The `fxios` utility should be used for managing feature flags addition and removal, and is mostly self-documenting. To see your available options, try
+The `fxios` CLI utility should be used for managing feature flags addition and removal, and is mostly self-documenting. To see your available options, try
 
 ```
 $ fxios nimbus --help
 ```
+
+For more info on the utility, check out the [fxios repo](https://github.com/mozilla-mobile/fxios-ctl)
 
 ### Editing a feature
 
