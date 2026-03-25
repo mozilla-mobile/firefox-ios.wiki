@@ -23,7 +23,7 @@ Feature files are found in the `nimbus-features` directory from the root of the 
 
 If `objects` or `enums` don't contain anything, they may be omitted from the file.
 
-When creating a new feature, please use the [`iOSNimbusFeatureUtility`](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features#the-iosnimbusfeatureutility).
+When creating a new feature, please use the [`fxios` utility](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features#the-fxios-utility).
 
 ## How to use features
 
