@@ -5,16 +5,16 @@ To verify what data is being sent through Glean, you can use the [Glean Debug Da
 
 ### Test Steps:
 
-1. Decide what your tag will be for you to track your Glean pings. It can be anything, but it should not contain spaces or characters that would need to be url escaped and it should be shorter than 20 characters. 
+1. Decide what your tag will be for you to track your Glean pings. It can be anything, but it should not contain spaces or characters that would need to be URL escaped and it should be shorter than 20 characters. 
     * Example of a valid tag: `Kayla-Glean-Test`
-2. Add your tag to the end of this Glean debug deeplinking url: `firefox://glean?logPings=true&debugViewTag=`
+2. Add your tag to the end of this Glean debug deeplinking URL: `firefox://glean?logPings=true&debugViewTag=`
     * With the above tag, the final url would look like this: `firefox://glean?logPings=true&debugViewTag=Kayla-Glean-Test`
 3. You can open Safari on either the simulator that has Firefox installed with the build you are trying to test, or on a device that has the version of Firefox you are trying to test installed
 4. Paste the deeplink URL into the Safari navigation bar and it should prompt you to open Firefox, accept this prompt
 5. Use Firefox to do things that would result in Glean data being sent
 6. Navigate to the Glean Debug Dashboard here: [https://debug-ping-preview.firebaseapp.com/]()
-    * You can also navigate to the debug dashboard for your specific tag by appending it to that url like this: `https://debug-ping-preview.firebaseapp.com/pings/Kayla-Glean-Test`
-7. You should see data appear with the date received, ping type, and payload. You can view the json here to see if your data is being sent in the way you expect
+    * You can also navigate to the debug dashboard for your specific tag by appending it to that URL like this: `https://debug-ping-preview.firebaseapp.com/pings/Kayla-Glean-Test`
+7. You should see data appear with the date received, ping type, and payload. You can view the JSON here to see if your data is being sent in the way you expect
 8. For Event data, note that if you want to trigger it being sent you need to background and foreground the app.
 
 For more detailed information you can read the [Glean Debugging Documetation](https://mozilla.github.io/glean/book/user/debugging/ios.html)
