@@ -1,33 +1,47 @@
-This page is broken into two parts, both related to testing Glean telemetry. The first part goes over testing telemetry calls manually and verifying that telemetry is sent properly through a dashboard. The second part goes over unit testing telemetry.
+This page is broken into two parts, both relating to testing Glean telemetry. The first part goes over testing telemetry calls manually and verifying that telemetry is sent properly through a dashboard. The second part goes over unit testing telemetry.
 
 # Verifying Glean Ping Data in the Debug Dashboard
-In order to verify what data is being sent through Glean, you can use the glean debug dashboard here: https://glean-debug-view-dev-237806.firebaseapp.com/
+To verify what data is being sent through Glean, you can use the [Glean Debug Dashboard](https://glean-debug-view-dev-237806.firebaseapp.com/) to check Ping and Event Stream data.
 
-### Steps to test:
-* Decide what your tag will be for you to track your Glean pings. It can be anything, but it should not contain spaces or characters that would need to be url escaped and it should be shorter than 20 characters. 
-    * Example of valid tag: "Kayla-Glean-Test"
-* Add your tag to the end of this Glean debug deeplinking url: "firefox://glean?logPings=true&debugViewTag=" 
-    * With the above tag, the final url would look like this: "firefox://glean?logPings=true&debugViewTag=Kayla-Glean-Test"
-* If you don't see the pings, try to use the following to confirm:
+### Test Steps:
+
+1. Decide what your tag will be for you to track your Glean pings. It can be anything, but it should not contain spaces or characters that would need to be url escaped and it should be shorter than 20 characters. 
+    * Example of a valid tag: `Kayla-Glean-Test`
+2. Add your tag to the end of this Glean debug deeplinking url: `firefox://glean?logPings=true&debugViewTag=`
+    * With the above tag, the final url would look like this: `firefox://glean?logPings=true&debugViewTag=Kayla-Glean-Test`
+3. You can open Safari on either the simulator that has Firefox installed with the build you are trying to test, or on a device that has the version of Firefox you are trying to test installed
+4. Paste the deeplink URL into the Safari navigation bar and it should prompt you to open Firefox, accept this prompt
+5. Use Firefox to do things that would result in Glean data being sent
+6. Navigate to the Glean Debug Dashboard here: [https://debug-ping-preview.firebaseapp.com/]()
+    * You can also navigate to the debug dashboard for your specific tag by appending it to that url like this: `https://debug-ping-preview.firebaseapp.com/pings/Kayla-Glean-Test`
+7. You should see data appear with the date received, ping type, and payload. You can view the json here to see if your data is being sent in the way you expect
+8. For Event data, note that if you want to trigger it being sent you need to background and foreground the app.
+
+For more detailed information you can read the [Glean Debugging Documetation](https://mozilla.github.io/glean/book/user/debugging/ios.html)
+
+If you don't see the pings, try the following to confirm:
+
 ```
 - Metrics Ping - > firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=metrics
 - Events Ping -> firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=events
 - Baseline Ping -> firefox://glean?logPings=true&debugViewTag=exampleTagName&sendPing=baseline
 ```
-* If you are on simulator, you can open the test URL using the terminal command:
+Alternatively, if you're testing using a single simulator, you can open the test URL using the terminal command:
+ 
 ```sh
 xcrun simctl openurl booted <URL>
 ```
-_(booted targets whichever simulator is currently running.)_
+Example:
+```
+xcrun simctl openurl booted "firefox://glean?logPings=true&debugViewTag=Kayla-Glean-Test"
+```
 
-* Alternatively, you can open safari on either the simulator that has firefox installed with the build you are trying to test, or on a device that has the version of firefox you are trying to test installed
-* Paste the deeplink url into the safari navigation bar and it should prompt you to open firefox, accept this prompt
-* Use firefox to do things that would result in Glean data being sent
-* Navigate to the glean debug dashboard here: https://debug-ping-preview.firebaseapp.com/
-    * You can also navigate to the debug dashboard for your specific tag by appending it to that url like this: https://debug-ping-preview.firebaseapp.com/pings/Kayla-Glean-Test
-* You should see data appear with the date received, ping type, and payload. You can view the json here to see if your data is being sent in the way you expect. 
-
-You can read more about this in [Glean debugging docs](https://mozilla.github.io/glean/book/user/debugging/ios.html) as well.
+### Additional Testing Tips For  App Launch Data
+If you need test telemetry that fires very early in the app launch cycle (like checking the very first baseline ping) you can insert the following lines of code at the start of the `initGlean` method and skip the steps above.
+```
+Glean.shared.setDebugViewTag("your-tag")
+Glean.shared.setLogPings(true)
+```
 
 # Unit Testing Glean Telemetry
 
