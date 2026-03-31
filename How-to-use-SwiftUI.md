@@ -1,7 +1,7 @@
 Currently, we cannot adopt SwiftUI universally across the project because Firefox still supports iOS 15. Many of the critical SwiftUI APIs that enable modern UI development were only introduced in iOS 16 and later. Since iOS 15 lacks these capabilities, relying exclusively on SwiftUI would either limit functionality or require extensive workarounds. Until we are able to drop support for iOS 15, we need to continue using a mix of UIKit and SwiftUI to ensure feature completeness and maintain compatibility for all supported versions.
 
 ## SwiftUI vs UIKit
-When faced with the choice between SwiftUI and UIKit, refer to the attached decision tree diagram to determine the appropriate approach for your specific project needs.
+When faced with the choice between SwiftUI and UIKit, refer to the attached decision tree diagram to determine the appropriate approach for your task.
 ![SwiftUI Decision Tree](https://github.com/mozilla-mobile/firefox-ios/assets/8919439/d8d2a196-9afb-4ce9-bb19-d1c667bd9fc4)
 
 ## Applicable Areas for SwiftUI Adoption
