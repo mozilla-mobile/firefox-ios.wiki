@@ -15,7 +15,6 @@ This space is for contributors and maintainers to find technical documentation, 
 - [Application Features Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-features-overview)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
 - [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
-- [Application Services dependency for Developers](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-Services-for-the-iOS-Developer)
 
 ### Redux
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
