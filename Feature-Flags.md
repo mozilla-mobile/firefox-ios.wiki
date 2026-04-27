@@ -109,7 +109,7 @@ This section will walk you through how to manually add a hypothetical `newBibimb
 After having created it, if needed, in the appropriate `.fml.yaml` file the feature is found in, add a variable indicating the feature status:
 
 ```yaml
-isEnabled:
+enabled:
   description: >
     Whether or not the feature is enabled.
   type: Boolean
@@ -164,8 +164,7 @@ case .newBibimbapMenu:
 
 // Private method
 private func checkBibimbapFeature() -> Bool {
-    let config = nimbus.features.bibimbapFeature.value()
-    return config.isEnabled
+    return nimbus.features.bibimbapFeature.value().enabled
 }
 ```
 
