@@ -106,7 +106,7 @@ This section will walk you through how to manually add a hypothetical `newBibimb
 
 #### 1. Define the Nimbus feature
 
-After having created it, if needed, in the appropriate `.fml.yaml` file the feature is found in, add a variable indicating the feature status:
+After having created nimbus file, if needed, then, in the appropriate `.fml.yaml` file the feature is found in, add a variable indicating the feature status:
 
 ```yaml
 enabled:
