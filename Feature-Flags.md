@@ -355,4 +355,4 @@ This bypasses remote config and forces the Nimbus feature to return the exact st
 - You are testing the `NimbusFeatureFlagLayer` itself or code that reads Nimbus config directly.
 - You want to verify integration with the real Nimbus plumbing end-to-end.
 
-**For most unit tests, prefer injecting a mock backend layer** — it is simpler, faster, and does not couple your tests to Nimbus internals or generated config types.
+**For most unit tests, prefer injecting a mock backend layer** - it is simpler, faster, and does not couple your tests to Nimbus internals or generated config types.
