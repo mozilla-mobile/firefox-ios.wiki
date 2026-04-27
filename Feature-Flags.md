@@ -15,18 +15,17 @@ All Nimbus-backed components share a common backend: `NimbusFeatureFlagLayer`, w
 ### Data Flow
 
 ```
-Nimbus remote config
-        │
-        ▼
-NimbusFeatureFlagLayer  ◄── implements NimbusFeatureFlagLayerProviding
-        │
-   ┌────┴────┐
-   ▼         ▼
+           Nimbus remote config
+                     │
+                     ▼
+          NimbusFeatureFlagLayer  (implements NimbusFeatureFlagLayerProviding)
+                     │
+   ┌─────────────────┴─────────────┐
+   ▼                               ▼
 FeatureFlagsProvider    UserFeaturePreferenceManager
-(is the feature on?)    (what did the user choose?)
-   │         │
-   ▼         ▼
-AppContainer (DI)  ──► consumer code via protocol conformance
+               │           │
+               ▼           ▼
+             AppContainer (DI)  (consumed via protocol conformance)
 ```
 
 ### When to Use Which
