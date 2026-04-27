@@ -1,257 +1,359 @@
-## What is a feature flag?
+# Feature Flags
 
-In the Firefox iOS codebase, we define a feature flag as a variable, inside a feature, that controls the status of the feature in the application.
+## Overview
 
-Feature flags should logically be part of their own features, even if that's the only variable in that feature. - ie. Should not be part of a generalAppFeature, or a featureFlagFeature.
+Feature flags in Firefox iOS control whether a feature is enabled in the application. The system is built around three components, each with a distinct responsibility:
 
-## How feature flags work in Firefox iOS
+| Component                      | Protocol                     | Purpose                                                                                                                                                               |
+| ------------------------------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `FeatureFlagsProvider`         | `FeatureFlagProviding`       | Checks whether a Nimbus feature flag is enabled. Supports debug overrides on beta/developer builds.                                                                   |
+| `UserFeaturePreferenceManager` | `UserFeaturePreferring`      | Reads and writes **user-facing preferences** (e.g. "show Firefox Suggest"). Falls back to Nimbus when no user preference is set.                                      |
+| `CoreBuildFlags`               | _(static enum, no protocol)_ | Compile-time flags gated on build channel (`#if MOZ_CHANNEL_*`). Used for developer-only concerns like mock data or staging endpoints — not for user-facing features. |
 
-Feature flags are all controlled by the `FeatureFlagManager` singleton. To access the singleton, you must make a class conform to the `FeatureFlaggable` protocol, which will give access to the `featureFlags` variable.
+All Nimbus-backed components share a common backend: `NimbusFeatureFlagLayer`, which wraps `FxNimbus` and translates each `FeatureFlagID` into a Nimbus config lookup.
+
+### Data Flow
+
+```
+Nimbus remote config
+        │
+        ▼
+NimbusFeatureFlagLayer  ◄── implements NimbusFeatureFlagLayerProviding
+        │
+   ┌────┴────┐
+   ▼         ▼
+FeatureFlagsProvider    UserFeaturePreferenceManager
+(is the feature on?)    (what did the user choose?)
+   │         │
+   ▼         ▼
+AppContainer (DI)  ──► consumer code via protocol conformance
+```
+
+### When to Use Which
+
+- **"Is this feature shipped / enabled by Nimbus?"** -> `featureFlagProvider.isEnabled(_:)`
+- **"What did the user choose for this setting?"** -> `userPreferences.getPreferenceFor(_:)` (bool) or the typed properties (`searchBarPosition`, `startAtHomeSetting`)
+- **"Is this a developer/build-channel concern?"** -> `CoreBuildFlags` (e.g. `CoreBuildFlags.isUsingMockData`)
+
+It may be the case that you might need to use both the feature flag provider and a user
+preference in a check.
+
+## Using Feature Flags
+
+### Nimbus Feature Flags (`FeatureFlagProviding`)
+
+Conform to `FeatureFlaggable` to get access:
 
 ```swift
 class BibimbapViewModel: FeatureFlaggable {
     var isNewMenuAvailable: Bool {
-        return featureFlags.isFeatureEnabled(.newBibimbapMenu, checking: .buildOnly)
+        featureFlagsProvider.isEnabled(.newBibimbapMenu)
     }
 }
 ```
 
-### Types of features flags
+`FeatureFlaggable` resolves `FeatureFlagProviding` from `AppContainer.shared` automatically.
 
-| Name | Description | User Togglable |
-| --- | --- | --- |
-| Core | Core features are features that are used for developer purposes and are not directly user impacting. | No |
-| Nimbus | A nimbus feature is a feature whose configuration comes from Nimbus. | Possibly |
+### User Preferences (`UserFeaturePreferring`)
 
-The vast majority of feature flags should be Nimbus flags, rather than Core flags.
+Conform to `UserFeaturePreferenceProvider`:
 
-### The `FeatureFlagManager` interface
+```swift
+class SomeSettingsController: UserFeaturePreferenceProvider {
+    func updateFirefoxSuggest() {
+        let isEnabled = userPreferences.getPreferenceFor(.firefoxSuggestFeature)
+        // ...
+    }
 
-| Interface | Purpose |
-| --- | --- |
-| `isCoreFeatureEnabled(...)` | Checking where a Core feature is enabled. |
-| `isFeatureEnabled(...)` | Checking whether a boolean based Nimbus feature is enabled. |
-| `getCustomState<T>(...)` | Checking the status of a non-boolean based Nimbus feature. |
-| `set(...)` | Saving a boolean based Nimbus feature user preference to UserDefaults. |
-| `set<T: FlaggableFeatureOptions>(...)` | Saving a non-boolean based Nimbus feature user preference to UserDefaults. |
+    func saveSearchBarChoice(_ position: SearchBarPosition) {
+        userPreferences.setSearchBarPosition(position)
+    }
+}
+```
 
-### The `checking` parameter & how feature status is checked.
+In most cases, `Bool` preferences fall back to the Nimbus default when no user preference has been saved. However, it is possible to hardcode a fallback that doesn't use Nimbus for it's default value, if these need to be different. Typed preferences (search bar position, start-at-home) have their own getters/setters.
 
-One of the complexities of feature flags is that while Nimbus may have a default, a user may turn something off. Regardless of whether or not the user is in an experiment, their preferences should be respected. To accomplish this, the previously listed interfaces that check a feature status include a specific `checking` parameter. This has three options which should cover 100% of use cases for needing to check the status of a feature.
+### Core Build Flags
 
-- `buildOnly` - this will only check Nimbus configuration for status
-- `userOnly` - this will check UserDefaults to see if the user has a preference. If they do, that is what will be returned. If they do not, then the Nimbus configuration is queried for status
-- `buildAndUser` - this will a mix of both.
+These are simple static properties — no DI or protocols needed:
 
-## How to set up a Feature Flag
+```swift
+if CoreBuildFlags.isUsingMockData {
+    // developer-channel-only behavior
+}
+```
 
-### Adding a feature flag to Nimbus
+`CoreBuildFlags` should only be used for developer/infrastructure concerns that are never user-facing.
 
-To add a feature to Nimbus, please read [Nimbus Feature](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features). Once this is done, add a variable to that feature named something indicative of a status. Here is an example of what that might look like
+### Special Cases
+
+There may be special cases where accessing something through a protocol is not possibe.
+Then, it is recommended to access the dependency directly:
+
+```swift
+let prefs: UserFeaturePreferring = AppContainer.shared.resolve()
+prefs.setPreferenceFor(.sentFromFirefox, to: true)
+```
+
+## Adding a New Feature Flag
+
+### Using the fxios Utility
+
+The preferred method of adding a feature flag is using the [`fxios`](https://github.com/mozilla-mobile/fxios-ctl) utility. Please see its documentation for how to do so. A simple `fxios nimbus --help` is a great place to start.
+
+### Adding a Feature Flag Manually
+
+This section will walk you through how to manually add a hypothetical `newBibimbapMenu` flag.
+
+#### 1. Define the Nimbus feature
+
+After having created it, if needed, in the appropriate `.fml.yaml` file the feature is found in, add a variable indicating the feature status:
 
 ```yaml
-...
-  isEnabled:
-    description: >
-      Whether or not the feature is enabled.
-    type: Boolean
-    default: false
+isEnabled:
+  description: >
+    Whether or not the feature is enabled.
+  type: Boolean
+  default: false
 ```
-After the changes have been made, be sure to build the application
 
-### Naming Convention
-To maintain consistency with examples that are used in Nimbus docs, variable names should be in `kebab-case`. 
+Rebuild the application so `FxNimbus` generates the new feature accessor.
 
-See doc for more details:
-https://experimenter.info/fml-spec#identifier-cases
+#### 2. Add a case to `FeatureFlagID`
 
-### Adding a simple boolean feature flag in the app
+In `Client/FeatureFlags/FeatureFlagID.swift`, add the new case **in alphabetical order**:
 
-Say you wanted to add a flag that controlled whether a user saw an old menu or a new menu. To add the flag in the app (for example, for the `newBibimbapMenu` flag), follow these three simple steps:
-
-1. Add `case newBibimbapMenu` to the `NimbusFeatureFlagID` enum.
-2. Add this new case to the `NimbusFlaggableFeature` struct.
-  * If the user will have a setting to interact with for the feature, you should add this such that it returns a `PrefsKeys.FeatureFlags` key, which you will have to also add.
-  * If the user doesn't have a setting for the feature, you should add it to the `return nil` part of the switch statement.
-3. In the `NimbusFeatureFlagLayer` class, you should add a case for your new feature, as well as the function it will call
 ```swift
-...
-    switch featureID {
-    case .newBibimbapMenu:
-        return checkBibimbapFeature(for: featureID, from: nimbus)
-...
-private func checkBibimbapFeature(
-    for featureID: NimbusFeatureFlagID,
-    from nimbus: FxNimbus
-) -> Bool {
-    let config = nimbus.features.bibimbapFeature.value()
+enum FeatureFlagID: String, CaseIterable {
+    // ...
+    case newBibimbapMenu
+    // ...
+}
+```
 
-    switch featureID {
-    case .newBibimbapMenu: return config.newBibimbapMenu
-    default: return false
+If the feature supports **user-togglable preferences**, meaning, that that feature can be turned on/off by the user, add it to the `userPrefsKey` computed property:
+
+```swift
+var userPrefsKey: String? {
+    switch self {
+    case .newBibimbapMenu: return PrefsKeys.FeatureFlags.NewBibimbapMenu
+    // ...
     }
 }
 ```
 
-At this point, your work is done and you now have a feature flag that can be checked.
+If the feature should be **toggleable in the debug menu** (beta/developer builds), add it to the `debugKey` computed property:
 
-### Adding a complex feature flag in the app
-
-Say you wanted a flag that had more than two options. In our example, there is a morning, afternoon, and evening version of the menu. The complexity in this case is that Nimbus features must be mapped. Improvements to this will be coming in the future, but as of now, here's how to accomplish this. We'll start with an example of a complex feature flag yaml file.
-
-Unlike a simple boolean flag, complex feature flags provide an enumeration of options:
-
-```yaml
-...
-value:
-  description: This property provides a bibimbap menu version
-  type: BibimbapMenu
-  default: afternoon
-
-...
-
-enums:
-  BibimbapMenu:
-    description: The option for what bibimbap menu version to show
-    variants:
-      morning:
-        description: Morning version of the bibimbap menu
-      afternoon:
-        description: Afternoon version of the bibimbap menu
-      evening:
-        description: Evening version of the bibimbap menu
-```
-
-The following are steps to map the flag to swift code:
-
-1. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagID` enum.
-2. Add `case bibimbapMenuVersion` to the `NimbusFeatureFlagWithCustomOptionsID` enum.
-3. Add this new case to the `NimbusFlaggableFeature` struct.
-  * If the user will have a setting to interact with for the feature, you should add this such that it returns a `PrefsKeys.FeatureFlags` key, which you will have to also add.
-  * If the user doesn't have a setting for the feature, you should add it to the `return nil` part of the switch statement.
-4. In the `FlaggableFeatureOptions` file, create an enum for your feature flag, inheriting from String and `FlaggableFeatureOptions`.
 ```swift
-enum BibimbapMenuVersion: String, FlaggableFeatureOptions {
-    case morning
-    case afternoon
-    case evening
-}
-```
-5. In the `NimbusFeatureFlagLayer` class, you should add a case for your new feature, as well as the function it will call
-```swift
-...
-    switch featureID {
+var debugKey: String? {
+    switch self {
     case .newBibimbapMenu:
-        return checkBibimbapFeature(for: featureID, from: nimbus) != .morning
-...
-private func checkBibimbapFeature(for featureID: NimbusFeatureFlagID, from nimbus: FxNimbus) -> BibimbapMenuVersion {
-    let config = nimbus.features.bibimbapFeature.value()
-    let nimbusSetting = config.bibimbapMenuVersion
-
-    switch nimbusSetting {
-    case .morning: return .morning
-    case .afternoon: return .afternoon
-    case .evening: return .evening
+        return rawValue + PrefsKeys.FeatureFlags.DebugSuffixKey
+    // ...
     }
 }
 ```
-6. In the `NimbusFlaggableFeature` class, under `getUserPreference`, you should add your case in the switch:
+
+#### 3. Add the Nimbus check in `NimbusFeatureFlagLayer`
+
+In `Client/Nimbus/NimbusFeatureFlagLayer.swift`, add a case to the `checkNimbusConfigFor(_:)` switch and a corresponding private method:
+
 ```swift
-case .bibimbapMenuVersion:
-    return nimbusLayer.checkBibimbapFeature().rawValue
-```
-7. In `LegacyFeatureFlagManager`'s `getCustomState<T>`, add your case to the switch statement.
-```swift
-case .bibimbapMenuVersion: return BibimbapMenuVersion(rawValue: userSetting) as? T
+// In checkNimbusConfigFor(_:)
+case .newBibimbapMenu:
+    return checkBibimbapFeature()
+
+// Private method
+private func checkBibimbapFeature() -> Bool {
+    let config = nimbus.features.bibimbapFeature.value()
+    return config.isEnabled
+}
 ```
 
-At this point, your work is done and you now have a feature flag that can be checked:
+#### 4. (Optional) Add a debug menu toggle
+
+If you added a `debugKey` in step 2, add a toggle in `Client/Frontend/Settings/Main/Debug/FeatureFlags/FeatureFlagsDebugViewController.swift` inside the `generateFeatureFlagToggleSettings()` method:
+
 ```swift
-lazy var bibimbapMenuVersion: BibimbapMenuVersion? = featureFlags.getCustomState(for: .bibimbapMenuVersion)
+FeatureFlagsBoolSetting(
+    with: .newBibimbapMenu,
+    titleText: format(string: "Bibimbap Menu"),
+    statusText: format(string: "Toggle the new bibimbap menu")
+) { [weak self] _ in
+    self?.reloadView()
+}
 ```
+
+`FeatureFlagsBoolSetting` reads from `featureFlagsProvider.isEnabled(_:)` and writes via `featureFlagsProvider.setDebugOverride(_:to:)`.
+
+#### 5. (Optional) Wire up a user preference
+
+If this feature has a user-facing setting (you added a `userPrefsKey`), use `UserFeaturePreferring` to read/write that preference. Add a corresponding `PrefsKeys` entry if one doesn't exist.
 
 ## Feature Flags Debug Menu
-In order to test your feature flag using the app, we now have a `Feature Flags` section in our secret settings (tap on the version number in settings 5 times). Scroll down until you see the `Feature Flags` cell and tap on it. This setting is only available for developer / beta builds and is hidden from production. The view contains a top portion where you can toggle certain features flags on and off and the bottom contains the current values that the app has.
 
-| Debug Menu | Feature Flags Section |
-| --- | --- |
-|![simulator_screenshot_C795C119-96B3-4DBF-B00B-5C0A2464AF4D](https://github.com/user-attachments/assets/523a69b6-dbe4-4d57-a9bf-0cece2affba3) | ![simulator_screenshot_1A1253CC-54F5-405E-B51C-91E457F55DCC](https://github.com/user-attachments/assets/27058da6-a25a-4442-9eff-bb883994a7f6) |
+A Feature Flags section is available in the debug menu on **beta and developer builds only**. It lets you override any flag that has a `debugKey` defined.
 
-**How to add a new toggle**
-1. Add the feature flag case to `debugKey` for `NimbusFeatureFlagID` and ensure that it returns a string using `rawValue + PrefsKeys.FeatureFlags.DebugSuffixKey`. Cases return a `debugKey` that is `nil` by default.
-2. Create a new `FeatureFlagsBoolSetting` specific to the feature flag case you want to toggle in `FeatureFlagsDebugViewController `.
-3. Add the new setting to `SettingSection` in `FeatureFlagsDebugViewController`.
-4. Run the app and navigate to the feature flag debug setting. Confirm that you can now see your new feature flag toggle setting and it works appropriately.
-
-Proposal PR: https://github.com/mozilla-mobile/firefox-ios/pulls?q=is%3Apr+debug+menu+is%3Aclosed+
-
-## Unit Testing with Feature Flags
-
-We should test that our business logic around feature flags is correct (as we should expect different outcomes when a flag is enabled than when it is disabled).
-
-First of all, you should call the following in your `setUp()` method whenever your code will be calling feature flags:
-```swift
-override func setUp() {
-   super.setUp()
-   ...
-   LegacyFeatureFlagsManager.shared.initializeDeveloperFeatures(with: MockProfile())
-}
-```
-
-### Setup Nimbus Defaults for Unit Testing
-
-We can initialize our feature with a default configuration prior to executing our test. This overrides the default Nimbus settings and is similar to editing a local YAML file to "enable" a certain feature for your local dev environment.
-
-As an example, let's look at the Sent from Firefox experiment. The default configuration can be found in `sentFromFirefoxFeature.yaml`. This experiment is disabled by default, but we want to test our code for when it is enabled. There are only two values we are concerned with: `enabled`, which tells us whether the user is enrolled in the experiment, and `isTreatmentA`, which is used for A/B testing two different text strings shown to users.
-
-We can create a helper method in our unit tests to initialize Nimbus with our desired configuration for a given feature, for example:
+Debug overrides are checked **before** the Nimbus backend in `FeatureFlagsProvider.isEnabled(_:)`:
 
 ```swift
-private func setupNimbusSentFromFirefoxTesting(isEnabled: Bool, isTreatmentA: Bool) {
-        FxNimbus.shared.features.sentFromFirefoxFeature.with { _, _ in
-            return SentFromFirefoxFeature(
-                enabled: isEnabled,
-                isTreatmentA: isTreatmentA
-            )
-        }
+func isEnabled(_ flag: FeatureFlagID) -> Bool {
+    #if MOZ_CHANNEL_beta || MOZ_CHANNEL_developer
+    if let debugKey = flag.debugKey,
+       let override = prefs.boolForKey(debugKey) {
+        return override
     }
-```
-
-We can then call this in our unit tests like so, which allows us to test how our code handles each type of configuration:
-```swift
-setupNimbusSentFromFirefoxTesting(isEnabled: <value>, isTreatmentA: <value>)
-```
-
-Another example of this can be found at the end of [NimbusOnboardingFeatureLayerTests.swift](https://github.com/mozilla-mobile/firefox-ios/blob/3ebb79d3059f6faa3042262b34927544d4cd4382/firefox-ios/firefox-ios-tests/Tests/ClientTests/OnboardingTests/NimbusOnboardingFeatureLayerTests.swift#L490). The `setupNimbusForStringTesting()` method has a slightly more complicated setup using a dictionary.
-
-**Note**: Make sure you don't skip the `setup()` for testing with feature flags. Otherwise, your stubbed values here will never be returned.
-
-### Testing .buildOnly, .buildAndUser, and .userOnly
-
-Recall that:
-- `buildOnly` refers to the value in Nimbus (e.g. the user's enrollment in an experiment or feature)
-- `userOnly` refers to the value of the user's preference (e.g. the user has toggled the feature on / off in the general Settings; not all features can be toggled off)
-- `buildAndUser` takes the logical AND of those two values
-
-Regarding `userOnly`: Users can toggle some features on / off in our general settings. If a user toggles off a feature, we have to ensure that even if they're enrolled in a related experiment, that feature is disabled. We want to respect the user's decision. Some features cannot be disabled by the user.
-
-Once again we can look at the Sent from Firefox experiment as an example. The ShareManager should override sharing behaviour only for users enrolled in the Sent from Firefox experiment who have _not_ explicitly opted out using the toggle in the general settings. This particular toggle is set to `true` by default, so users have to explicitly opt out if they don't want to use the experiment treatment when they become enrolled via Nimbus. The experimentation value in question is the `enabled` value in the `sentFromFirefoxFeature.yaml` file.
-
-For this example, we want to test that users who have `enabled` `.userOnly` set to `false` do not get the Sent from Firefox experiment treatment even if `enabled` `.buildOnly` is set to `true`. 
-
-For unit tests, we can simulate a user preference with the following:
-
-```swift
-UserDefaults.standard.set(<override bool>, forKey: PrefsKeys.NimbusUserEnabledFeatureTestsOverride)
-```
-By setting `PrefsKeys.NimbusUserEnabledFeatureTestsOverride` on UserDefaults, we can ensure the override value (either `true` or `false`) is returned for _every_ user preference check. The current implementation is very basic, so if different values need to be returned within a single test, this implementation will need to be extended.
-
-The user preference override will persist across your unit tests until you reset your state. Thus, in your `tearDown()` method you should also clear this testing state:
-```swift
- override func tearDown() {
-     UserDefaults.standard.removeObject(forKey: PrefsKeys.NimbusUserEnabledFeatureTestsOverride)
-     super.tearDown()
+    #endif
+    return backendLayer.checkNimbusConfigFor(flag)
 }
 ```
 
-By using `NimbusUserEnabledFeatureTestsOverride` in conjunction with setting a default nimbus testing state, you can thoroughly test features that should only be enabled when `.buildAndUser` is true (i.e. both the nimbus setting and the user setting return `true`). You can also test that functionality is disabled when just `.userOnly` value changes, regardless of the nimbus defaults setup for testing.
+This means a debug override will take precedence over whatever Nimbus returns, but only on non-release builds.
+
+### Adding a new toggle to the debug menu
+
+1. Ensure the `FeatureFlagID` case has a `debugKey` (see step 2 of "Adding a Feature Flag Manually" above).
+2. Add a `FeatureFlagsBoolSetting` entry in `FeatureFlagsDebugViewController.generateFeatureFlagToggleSettings()`.
+3. Run the app on a beta/developer build, navigate to secret settings, and verify the toggle appears and works.
+
+## Testing & Injection
+
+The feature flags system is designed around protocol-driven dependency injection. Every component depends on a protocol (`NimbusFeatureFlagLayerProviding`, `FeatureFlagProviding`, `UserFeaturePreferring`), so tests can substitute lightweight mocks without touching Nimbus at all.
+
+### Preferred Approach: Mock the Backend Layer
+
+**This is the recommended way to test code that depends on feature flags.** Instead of configuring Nimbus, inject a `MockNimbusFeatureFlagLayer` that implements `NimbusFeatureFlagLayerProviding` with a simple `Set<FeatureFlagID>`:
+
+```swift
+final class MockNimbusFeatureFlagLayer: NimbusFeatureFlagLayerProviding, @unchecked Sendable {
+    var enabledFlags: Set<FeatureFlagID> = []
+
+    func checkNimbusConfigFor(_ featureID: FeatureFlagID) -> Bool {
+        enabledFlags.contains(featureID)
+    }
+
+    func checkStartAtHomeConfiguration() -> StartAtHome {
+        return .afterFourHours
+    }
+}
+```
+
+Then you have two options, depending on your needs: you can either test using the
+`DependencyHelperMock`, or construct the provider directly in your test:
+
+#### Injecting via `DependencyHelperMock`
+
+Many test suites use `DependencyHelperMock.bootstrapDependencies(...)` to register mocks into `AppContainer`. This helper accepts an `injectedNimbusLayer` parameter, which flows into both `FeatureFlagsProvider` and `UserFeaturePreferenceManager`:
+
+```swift
+override func setUp() async throws {
+    try await super.setUp()
+    let mockLayer = MockNimbusFeatureFlagLayer()
+    mockLayer.enabledFlags = [.translation, .httpsUpgrade]
+    DependencyHelperMock().bootstrapDependencies(injectedNimbusLayer: mockLayer)
+}
+
+override func tearDown() async throws {
+    DependencyHelperMock().reset()
+    try await super.tearDown()
+}
+```
+
+This is useful for integration-style tests where the code under test resolves its dependencies from `AppContainer` rather than accepting them as constructor arguments.
+
+#### Constructing Mock Directly in the Test
+
+You can also directly construct the provider in your tests. This is really only preferred
+if you need direct
+
+```swift
+final class FeatureFlagsProviderTests: XCTestCase {
+    private var prefs: MockProfilePrefs!
+    private var mockLayer: MockNimbusFeatureFlagLayer!
+    private var subject: FeatureFlagsProvider!
+
+    override func setUp() {
+        super.setUp()
+        prefs = MockProfilePrefs()
+        mockLayer = MockNimbusFeatureFlagLayer()
+        subject = FeatureFlagsProvider(prefs: prefs, backendLayer: mockLayer)
+    }
+
+    func testTranslationEnabled() {
+        mockLayer.enabledFlags = [.translation]
+        XCTAssertTrue(subject.isEnabled(.translation))
+    }
+
+    func testTranslationDisabled() {
+        mockLayer.enabledFlags = []
+        XCTAssertFalse(subject.isEnabled(.translation))
+    }
+}
+```
+
+The same pattern works for `UserFeaturePreferenceManager` — pass a `MockNimbusFeatureFlagLayer` and a `MockProfilePrefs` to control both the Nimbus fallback and the stored user preferences.
+
+### Mocking at the Provider Level
+
+When testing code that _consumes_ feature flags (e.g. a view model that calls `isEnabled`), you don't need the real provider at all. Mock the protocol directly:
+
+```swift
+final class MockNimbusFeatureFlags: FeatureFlagProviding, @unchecked Sendable {
+    var enabledFlags: Set<FeatureFlagID> = []
+    var debugOverrides: [FeatureFlagID: Bool] = [:]
+
+    func isEnabled(_ flag: FeatureFlagID) -> Bool {
+        enabledFlags.contains(flag)
+    }
+
+    func setDebugOverride(_ flag: FeatureFlagID, to value: Bool) {
+        debugOverrides[flag] = value
+    }
+}
+```
+
+Similarly for user preferences:
+
+```swift
+final class MockUserFeaturePreferences: UserFeaturePreferring, @unchecked Sendable {
+    var boolPreferences: [FeatureFlagID: Bool] = [:]
+    var searchBarPosition = SearchBarPosition.bottom
+    var startAtHomeSetting = StartAtHome.afterFourHours
+
+    func getPreferenceFor(_ flag: FeatureFlagID) -> Bool {
+        return boolPreferences[flag] ?? false
+    }
+
+    func setPreferenceFor(_ flag: FeatureFlagID, to value: Bool) {
+        boolPreferences[flag] = value
+    }
+
+    func setSearchBarPosition(_ position: SearchBarPosition) { searchBarPosition = position }
+    func setStartAtHomeSetting(_ setting: StartAtHome) { startAtHomeSetting = setting }
+}
+```
+
+These mocks sholud then be registered into `AppContainer` via `DependencyHelperMock` or passed directly to the code under test, depending on how the consumer accesses its dependencies.
+
+### Testing Nimbus Integration Directly
+
+In some cases you may need to verify behavior that depends on specific Nimbus feature _configurations_ (not just enabled/disabled), such as experiment treatment arms or multi-field feature configs. In these situations, you can override the Nimbus feature directly using the `FxNimbus.shared.features.<feature>.with` API:
+
+```swift
+private func setupNimbusTrendingSearchesTesting(isEnabled: Bool) {
+    FxNimbus.shared.features.trendingSearchesFeature.with { _, _ in
+        return TrendingSearchesFeature(
+            enabled: isEnabled,
+            maxSuggestions: 5
+        )
+    }
+}
+```
+
+This bypasses remote config and forces the Nimbus feature to return the exact struct you provide. Use this approach when:
+
+- You need to test a specific combination of Nimbus feature fields (not just a bool toggle).
+- You are testing the `NimbusFeatureFlagLayer` itself or code that reads Nimbus config directly.
+- You want to verify integration with the real Nimbus plumbing end-to-end.
+
+**For most unit tests, prefer injecting a mock backend layer** — it is simpler, faster, and does not couple your tests to Nimbus internals or generated config types.
