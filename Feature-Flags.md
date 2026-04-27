@@ -263,7 +263,7 @@ This is useful for integration-style tests where the code under test resolves it
 #### Constructing Mock Directly in the Test
 
 You can also directly construct the provider in your tests. This is really only preferred
-if you need direct
+if you need direct access to the provider in tests.
 
 ```swift
 final class FeatureFlagsProviderTests: XCTestCase {
@@ -290,7 +290,7 @@ final class FeatureFlagsProviderTests: XCTestCase {
 }
 ```
 
-The same pattern works for `UserFeaturePreferenceManager` — pass a `MockNimbusFeatureFlagLayer` and a `MockProfilePrefs` to control both the Nimbus fallback and the stored user preferences.
+The same pattern works for `UserFeaturePreferenceManager` - pass a `MockNimbusFeatureFlagLayer` and a `MockProfilePrefs` to control both the Nimbus fallback and the stored user preferences.
 
 ### Mocking at the Provider Level
 
