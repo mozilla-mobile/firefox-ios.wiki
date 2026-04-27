@@ -8,7 +8,7 @@ Feature flags in Firefox iOS control whether a feature is enabled in the applica
 | ------------------------------ | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `FeatureFlagsProvider`         | `FeatureFlagProviding`       | Checks whether a Nimbus feature flag is enabled. Supports debug overrides on beta/developer builds.                                                                   |
 | `UserFeaturePreferenceManager` | `UserFeaturePreferring`      | Reads and writes **user-facing preferences** (e.g. "show Firefox Suggest"). Falls back to Nimbus when no user preference is set.                                      |
-| `CoreBuildFlags`               | _(static enum, no protocol)_ | Compile-time flags gated on build channel (`#if MOZ_CHANNEL_*`). Used for developer-only concerns like mock data or staging endpoints — not for user-facing features. |
+| `CoreBuildFlags`               | _(static enum, no protocol)_ | Compile-time flags gated on build channel (`#if MOZ_CHANNEL_*`). Used for developer-only concerns like mock data or staging endpoints - not for user-facing features. |
 
 All Nimbus-backed components share a common backend: `NimbusFeatureFlagLayer`, which wraps `FxNimbus` and translates each `FeatureFlagID` into a Nimbus config lookup.
 
