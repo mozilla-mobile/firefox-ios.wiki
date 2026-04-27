@@ -20,8 +20,8 @@ All Nimbus-backed components share a common backend: `NimbusFeatureFlagLayer`, w
                      ▼
           NimbusFeatureFlagLayer  (implements NimbusFeatureFlagLayerProviding)
                      │
-   ┌─────────────────┴─────────────┐
-   ▼                               ▼
+       ┌─────────────┴─────────────┐
+       ▼                           ▼
 FeatureFlagsProvider    UserFeaturePreferenceManager
                │           │
                ▼           ▼
