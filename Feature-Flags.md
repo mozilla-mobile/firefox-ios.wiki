@@ -218,9 +218,7 @@ This means a debug override will take precedence over whatever Nimbus returns, b
 
 The feature flags system is designed around protocol-driven dependency injection. Every component depends on a protocol (`NimbusFeatureFlagLayerProviding`, `FeatureFlagProviding`, `UserFeaturePreferring`), so tests can substitute lightweight mocks without touching Nimbus at all.
 
-### Preferred Approach: Mock the Backend Layer
-
-**This is the recommended way to test code that depends on feature flags.** Instead of configuring Nimbus, inject a `MockNimbusFeatureFlagLayer` that implements `NimbusFeatureFlagLayerProviding` with a simple `Set<FeatureFlagID>`:
+**The recommended way to test code that depends on feature flags, is to mock the backend layer.** Instead of configuring Nimbus, inject a `MockNimbusFeatureFlagLayer` that implements `NimbusFeatureFlagLayerProviding` with a simple `Set<FeatureFlagID>`:
 
 ```swift
 final class MockNimbusFeatureFlagLayer: NimbusFeatureFlagLayerProviding, @unchecked Sendable {
@@ -241,14 +239,21 @@ Then you have two options, depending on your needs: you can either test using th
 
 #### Injecting via `DependencyHelperMock`
 
-Many test suites use `DependencyHelperMock.bootstrapDependencies(...)` to register mocks into `AppContainer`. This helper accepts an `injectedNimbusLayer` parameter, which flows into both `FeatureFlagsProvider` and `UserFeaturePreferenceManager`:
+Many test suites use `DependencyHelperMock.bootstrapDependencies(...)` to register mocks into `AppContainer`. This helper accepts `injectedFeatureFlagsProvider` and `injectedUserFeaturePreferences` parameters. To construct these, you'll need to inject them with the `MockNimbusFeatureFlagLayer`:
 
 ```swift
 override func setUp() async throws {
     try await super.setUp()
-    let mockLayer = MockNimbusFeatureFlagLayer()
-    mockLayer.enabledFlags = [.translation, .httpsUpgrade]
-    DependencyHelperMock().bootstrapDependencies(injectedNimbusLayer: mockLayer)
+    let profile = MockProfile()
+    let mockNimbusLayer = MockNimbusFeatureFlagLayer()
+    mockNimbusLayer.enabledFlags = [.translation, .httpsUpgrade]
+    let mockFeatureFlagProvider = MockFeatureFlagProvider(prefs: profile.prefs, backendLayer: mockNimbusLayer)
+    let mockUserFeaturePreferences = MockUserFeaturePreferenceManager(prefs: profile.prefs, backendLayer: mockNimbusLayer)
+    DependencyHelperMock().bootstrapDependencies(
+        injectedProfile: profile,
+        injectedFeatureFlagProvider: mockFeatureFlagProvider,
+        injectedUserFeaturePreferences: mockUserFeaturePreferences
+    )
 }
 
 override func tearDown() async throws {
@@ -290,48 +295,6 @@ final class FeatureFlagsProviderTests: XCTestCase {
 ```
 
 The same pattern works for `UserFeaturePreferenceManager` - pass a `MockNimbusFeatureFlagLayer` and a `MockProfilePrefs` to control both the Nimbus fallback and the stored user preferences.
-
-### Mocking at the Provider Level
-
-When testing code that _consumes_ feature flags (e.g. a view model that calls `isEnabled`), you don't need the real provider at all. Mock the protocol directly:
-
-```swift
-final class MockNimbusFeatureFlags: FeatureFlagProviding, @unchecked Sendable {
-    var enabledFlags: Set<FeatureFlagID> = []
-    var debugOverrides: [FeatureFlagID: Bool] = [:]
-
-    func isEnabled(_ flag: FeatureFlagID) -> Bool {
-        enabledFlags.contains(flag)
-    }
-
-    func setDebugOverride(_ flag: FeatureFlagID, to value: Bool) {
-        debugOverrides[flag] = value
-    }
-}
-```
-
-Similarly for user preferences:
-
-```swift
-final class MockUserFeaturePreferences: UserFeaturePreferring, @unchecked Sendable {
-    var boolPreferences: [FeatureFlagID: Bool] = [:]
-    var searchBarPosition = SearchBarPosition.bottom
-    var startAtHomeSetting = StartAtHome.afterFourHours
-
-    func getPreferenceFor(_ flag: FeatureFlagID) -> Bool {
-        return boolPreferences[flag] ?? false
-    }
-
-    func setPreferenceFor(_ flag: FeatureFlagID, to value: Bool) {
-        boolPreferences[flag] = value
-    }
-
-    func setSearchBarPosition(_ position: SearchBarPosition) { searchBarPosition = position }
-    func setStartAtHomeSetting(_ setting: StartAtHome) { startAtHomeSetting = setting }
-}
-```
-
-These mocks sholud then be registered into `AppContainer` via `DependencyHelperMock` or passed directly to the code under test, depending on how the consumer accesses its dependencies.
 
 ### Testing Nimbus Integration Directly
 
