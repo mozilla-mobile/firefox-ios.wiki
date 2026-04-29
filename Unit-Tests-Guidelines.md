@@ -23,18 +23,24 @@ Proper setup and teardown methods ensure that each test starts with a clean envi
 
 ### Do:
 Use setup to initialize test data common to multiple tests.
-Use teardown to clean up or reset shared resources so that tests are independent. For teardown, ensure that we cleanup operations before calling the superclass’s cleanup method.
+Use teardown to clean up or reset shared resources so that tests are independent. For teardown, ensure that we cleanup operations before calling the superclass’s cleanup method. 
+
+🔥 Note: In terms of order, tear things down in opposite order from how it was set up. This avoids dangling references or unexpected side effects. In the example below, if the subject under test (sut) depends on something, it should be destroyed before that dependency disappears.
 
 ```swift
 override func setUp() {
     super.setUp()
     // Initialize common resources, e.g., mock services, test data
-    viewModel = ViewModel()
+    apiClient = MockAPIClient()
+    database = InMemoryDatabase()
+    sut = MyService(apiClient: apiClient, database: database)
 }
 
 override func tearDown() {
    // Clean up after each test, e.g., release mocks, reset state
-   viewModel = nil
+   sut = nil
+   database = nil
+   apiClient = nil
    super.tearDown()
 }
 ```
