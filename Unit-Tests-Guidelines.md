@@ -25,7 +25,7 @@ Proper setup and teardown methods ensure that each test starts with a clean envi
 Use setup to initialize test data common to multiple tests.
 Use teardown to clean up or reset shared resources so that tests are independent. For teardown, ensure that we cleanup operations before calling the superclass’s cleanup method. 
 
-🔥 Note: In terms of order, tear things down in opposite order from how it was set up. This avoids dangling references or unexpected side effects. In the example below, if the subject under test (sut) depends on something, it should be destroyed before that dependency disappears.
+🔥 Note: In terms of order, tear things down in opposite / reverse order from how it was set up. This avoids dangling references or unexpected side effects. In the example below, if the subject under test (sut) depends on something, it should be destroyed before that dependency disappears.
 
 ```swift
 override func setUp() {
@@ -45,7 +45,7 @@ override func tearDown() {
 }
 ```
 ### Avoid:
-Sharing mutable state between tests without proper isolation. Complex setup methods that make it difficult to understand the test. Keep setup simple and focused and call super class teardown method last.
+Sharing mutable state between tests without proper isolation. Complex setup methods that make it difficult to understand the test. Keep setup simple and focused and call super class teardown method last. 
 
 ## 2. Choosing Assertions
 Assertions verify that the result of the code under test is as expected. Choose more meaningful and specific assertions for readability.
