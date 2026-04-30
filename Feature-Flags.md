@@ -246,7 +246,6 @@ override func setUp() async throws {
     try await super.setUp()
     let profile = MockProfile()
     let mockNimbusLayer = MockNimbusFeatureFlagLayer()
-    mockNimbusLayer.enabledFlags = [.translation, .httpsUpgrade]
     let mockFeatureFlagProvider = MockFeatureFlagProvider(prefs: profile.prefs, backendLayer: mockNimbusLayer)
     let mockUserFeaturePreferences = MockUserFeaturePreferenceManager(prefs: profile.prefs, backendLayer: mockNimbusLayer)
     DependencyHelperMock().bootstrapDependencies(
@@ -258,8 +257,16 @@ override func setUp() async throws {
 
 override func tearDown() async throws {
     DependencyHelperMock().reset()
+    mockUserFeaturePreferences = nil
+    mockFeatureFlagProvider = nil
+    mockNimbusLayer = nil
+    profile = nil
     try await super.tearDown()
 }
+
+func testSomething() {
+    // setting up feature flags in the test for specific things to test
+    mockNimbusLayer.enabledFlags = [.translation]
 ```
 
 This is useful for integration-style tests where the code under test resolves its dependencies from `AppContainer` rather than accepting them as constructor arguments.
