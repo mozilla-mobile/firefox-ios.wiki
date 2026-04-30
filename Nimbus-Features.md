@@ -65,3 +65,25 @@ In either case, the `fxios` utility is the easiest way to add a feature, regardl
 In the case that the feature has a feature flag, the `fxios` utility will have already taken care of the setup for that. Most feature should have an `enabled` property, which will be checked by the `NimbusFeatureFlagLayer` and the upstream abstractions for feature flags.
 
 In the case of a configuration for a feature, that configuration should be extracted from Nimbus through a specific `<FeatureName>NimbusLayer` class, that should be mockable for easy testing, which will then be used in the appropriate places in the app to access the required configuration for that feature. 
+
+## Testing
+
+When testing a feature, you're either testing the feature flag (in which case, see the [Feature Flags Testing](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Flags) discussion), or the feature configuration. In these latter situation, there are two approaches: you can either test using a mock, or you can override the Nimbus feature directly using the `FxNimbus.shared.features.<feature>.with` API:
+
+```swift
+private func setupNimbusTrendingSearchesTesting(isEnabled: Bool) {
+    FxNimbus.shared.features.trendingSearchesFeature.with { _, _ in
+        return TrendingSearchesFeature(
+            enabled: isEnabled,
+            maxSuggestions: 5
+        )
+    }
+}
+```
+
+This bypasses remote config and forces the Nimbus feature to return the exact struct you provide. Use this approach when:
+
+- You need to test a specific combination of Nimbus feature fields (not just a feature flag toggle).
+- You want to verify integration with the real Nimbus plumbing end-to-end.
+
+**For most unit tests, prefer injecting a mock backend layer** - it is simpler, faster, and does not couple your tests to Nimbus internals or generated config types.
