@@ -25,11 +25,13 @@ If `objects` or `enums` don't contain anything, they may be omitted from the fil
 
 When creating a new feature, please use the [`fxios` utility](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-Features#the-fxios-utility).
 
+For a more involved discussion of feature flags, please see [Feature Flags](https://github.com/mozilla-mobile/firefox-ios/wiki/Feature-Flags)
+
 ## How to use features
 
 Some external documentation on Nimbus features can be found [here](https://experimenter.info/feature-variables-and-me/). However, setting up a new feature in code is fairly simple, if these steps are followed.
 
-1. Use the iOSNimbusFeatureUtility to add a feature
+1. Use the `fxios` utility to add a feature
 2. Add the feature to the feature spreadsheet (found in the Slack channel's documents tab)
 3. Implement a layer translating the feature from FxNimbus to what you need to use.
 4. Use the layer in the app appropriately.
@@ -53,3 +55,13 @@ To edit a feature simply means to add or remove a variable, as well as adding or
 One current drawback is that the build system knows if there's been a change to the `nimbus.fml.yaml` file, but doesn't know about changes in files found in the `include` block. If you make a change and update one of those file, to see these changes reflected in the generated `FxNimbus.swift`, you must clean and rebuild in Xcode.
 
 Note: The top level feature name should not be changed unless working with a Nimbus engineer to make sure the old name is removed from the database, as this is currently a manual process. This only applies if editing a feature that is also present in the `main` branch. If you are working on a branch where you are adding a new feature and it has not yet been merged to `main`, feel free to change the feature name as much as you like.
+
+### How to Think About a Feature's Structure
+
+Most features will be one of three types: a simple feature flag, a configuration for a feature, or a combination of the two.
+
+In either case, the `fxios` utility is the easiest way to add a feature, regardless of what it should be.
+
+In the case that the feature has a feature flag, the `fxios` utility will have already taken care of the setup for that. Most feature should have an `enabled` property, which will be checked by the `NimbusFeatureFlagLayer` and the upstream abstractions for feature flags.
+
+In the case of a configuration for a feature, that configuration should be extracted from Nimbus through a specific `<FeatureName>NimbusLayer` class, that should be mockable for easy testing, which will then be used in the appropriate places in the app to access the required configuration for that feature. 
