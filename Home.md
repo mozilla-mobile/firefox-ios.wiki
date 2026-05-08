@@ -12,14 +12,10 @@ This space is for contributors and maintainers to find technical documentation, 
 
 ## 🏗 Architecture
 - [Architecture](https://github.com/mozilla-mobile/firefox-ios/wiki/Architecture)
-- [Application Features Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Application-features-overview)
 - [UI Component Library](https://github.com/mozilla-mobile/firefox-ios/wiki/UI-Component-Library)
-- [Navigation & Coordinators](https://github.com/mozilla-mobile/firefox-ios/wiki/Navigation-&-Coordinators)
 
 ### Redux
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
-- [How to implement](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-%E2%80%90-How-to-Implement)
-- [Guidelines + FAQs](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-Guidelines---FAQs)
 
 ## 🔧 Development
 > ❗[Development homepage](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-homepage) contains all subpages.
