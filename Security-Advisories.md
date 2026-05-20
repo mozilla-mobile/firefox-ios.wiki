@@ -37,7 +37,7 @@ Running security advisories script requires a python script. This is done easily
 
 # Creating & Publishing Advisories
 
-Note: this process is currently in flux, as the original repo hosting the Python scripts has been removed and the security team is moving towards a more automated process. Please ping Matt R. or the Mozilla security team for questions in the interim, the wiki will be updated with new instructions as soon as the process is clarified.
+_Note: this process is currently in flux, as the original repo hosting the Python scripts has been removed and the security team is moving towards a more automated process. Please ping Matt R. or the Mozilla security team for questions in the interim, the wiki will be updated with new instructions as soon as the process is clarified. (5/20/26)_
 
 ### Checking for Bugzilla tickets
 
