@@ -37,6 +37,8 @@ Running security advisories script requires a python script. This is done easily
 
 # Creating & Publishing Advisories
 
+Note: this process is currently in flux, as the original repo hosting the Python scripts has been removed and the security team is moving towards a more automated process. Please ping Matt R. or the Mozilla security team for questions in the interim, the wiki will be updated with new instructions as soon as the process is clarified.
+
 ### Checking for Bugzilla tickets
 
 1. Make sure that the security bugs have an updated tracking flag with the correct version number. If the flag doesn't exists for the particular version, you can check in with the #release-coordination people. If you have admin access you can do the change on the [admin page](https://bugzilla.mozilla.org/page.cgi?id=tracking_flags_admin_list.html).
