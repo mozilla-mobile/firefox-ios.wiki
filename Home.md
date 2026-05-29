@@ -32,7 +32,6 @@ This section outlines day-to-day development practices — coding guidelines, te
 - [Retry Bitrise Pipeline](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
 - [Release & Nightly CI workflows](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-&-Nightly-CI-Workflows)
 - [Health Monitoring](https://github.com/mozilla-mobile/firefox-ios/wiki/Health-Monitoring)
-- [Release checklist](https://github.com/mozilla-mobile/firefox-ios/wiki/Release-Checklist)
 
 ## 🧪 Testing
 ### Unit tests
