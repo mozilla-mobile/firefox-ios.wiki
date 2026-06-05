@@ -17,25 +17,13 @@ The documentation found here is best thought of as an informative mental map of 
 - [Wallpapers](https://github.com/mozilla-mobile/firefox-ios/wiki/Wallpapers)
 - [Notification Service](https://github.com/mozilla-mobile/firefox-ios/wiki/Notification-Service-and-Push)
 
-## 🌐 Localization
-- [How to add and modify Strings](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-add-and-modify-Strings)
-- [Import and Export with Localization Tools](https://github.com/mozilla-mobile/firefox-ios/wiki/Localization-Process)
-
 ## 📝 Logging
 - [Logging Strategy](https://github.com/mozilla-mobile/firefox-ios/wiki/Logging-Strategy)
 - [How to get your device logs](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-device-logs)
 - [How to get your device database](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-get-your-browser-DB-off-the-device)
 
-## 🤖 CI system - Bitrise
-- [Bitrise General Overview](https://github.com/mozilla-mobile/firefox-ios/wiki/Bitrise-Overview)
-- [Bitrise Builds & Pipelines - How to Rebuild](https://github.com/mozilla-mobile/firefox-ios/wiki/Retry-Bitrise-Pipeline)
-
 ## 💥 Crash Reporting
 - [Sentry](https://github.com/mozilla-mobile/firefox-ios/wiki/Crash-Reporting-with-Sentry)
-
-## 📊 Telemetry
-- [Adding Glean Telemetry Events and Metrics](https://github.com/mozilla-mobile/firefox-ios/wiki/Adding-Glean-Telemetry-Events-and-Metrics)
-- [Testing Glean](https://github.com/mozilla-mobile/firefox-ios/wiki/Glean-testing)
 
 ## ✨ Nimbus
 - [What's a Nimbus](https://github.com/mozilla-mobile/firefox-ios/wiki/Nimbus-&-Experiments)
