@@ -75,3 +75,24 @@ done
 - Make a PR and double check that everything shows up correctly
 
 You have now achieved expert level status on String Localization. Rejoice. Celebrate! Do a victory dance!!!
+
+---
+
+## A note on `InfoPlist.strings`
+
+- Info.plist strings translations are inside the localized `InfoPlist.strings` files. 
+  - The automated process should also collect these. You can check by inspecting the outputs of the "Firefox: Reference String Linter" check on your PR, then inspecting the generated `firefox-ios.xliff` file.
+- The strings you see in the `Info.plist` file are *not* what get used when you run the app. The localized strings are used. 
+  - To check: test changing `NSCameraUsageDescription` in `Info.plist`--the camera permission will not change in the app, but will continue to show the localized text from the matching `InfoPlist.strings` files
+- When adding/updating a string, update the `en-US.lproj/InfoPlist.strings` file (it's the file named `InfoPlist` under which all other files are nested in the Xcode folder hierarchy). For good measure you can update the `en.lproj` one as well (the top of the sublist, labelled `InfoPlist (English)`).
+  - It seems Xcode or the l10n process may automate at least *some* of this for standard strings, because it seems strings like `NSSpeechRecognitionUsageDescription` exist only in the Info.plist file but were still translated in the InfoPlist.strings subfiles
+- Add a comment to new strings in the `InfoPlist` file to give translators the necessary context.
+<img width="399" height="212" alt="Screenshot 2026-06-16 at 2 04 54 PM" src="https://github.com/user-attachments/assets/e78a25be-da75-4bc4-a1e4-ad8986c24506" />
+
+### Examples
+- Adding a new "App Icon" string to the Info.plist `UIApplicationShortcutItems`s:
+  - [PR adding the string](https://github.com/mozilla-mobile/firefox-ios/pull/34089/changes)
+  - [PR to the l10n repo extracting this and new strings](https://github.com/mozilla-l10n/firefoxios-l10n/pull/333/changes)
+  - [Translations coming in on Pontoon](https://pontoon.mozilla.org/entities/335261/) for this new key
+
+
