@@ -3,10 +3,12 @@
 Welcome to the Firefox iOS Wiki! 
 This space is for contributors and maintainers to find technical documentation, development guides, and project resources.
 
-## 🚀 Getting Started
+## 🔧Getting the Project to Build
 - [Automatic Project Setup with FXIOS (in Beta)](https://github.com/mozilla-mobile/fxios-ctl#-fxios)
 - [Firefox iOS Project Manual Build Instructions](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/README.md#building-the-code)
 - [Focus iOS Project Manual Build Instructions](https://github.com/mozilla-mobile/firefox-ios/blob/main/focus-ios/README.md#focus-ios)
+
+## 🚀 Getting Started
 - [Contribution Guidelines](https://github.com/mozilla-mobile/firefox-ios/blob/main/CONTRIBUTING.md)
 - [Pull Requests](https://github.com/mozilla-mobile/firefox-ios/blob/main/CONTRIBUTING.md#pull-requests)
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
