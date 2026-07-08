@@ -5,7 +5,7 @@ This space is for contributors and maintainers to find technical documentation, 
 
 ## 🚀 Getting Started
 
-- [Build Instructions](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/README.md#building-the-code)
+- [Firefox iOS Project Build Instructions](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/README.md#building-the-code)
 - [Contribution Guidelines](https://github.com/mozilla-mobile/firefox-ios/blob/main/CONTRIBUTING.md)
 - [Pull Requests](https://github.com/mozilla-mobile/firefox-ios/blob/main/CONTRIBUTING.md#pull-requests)
 - [Naming PRs](https://github.com/mozilla-mobile/firefox-ios/wiki/Pull-Request-Naming-Guide)
