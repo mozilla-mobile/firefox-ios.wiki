@@ -6,7 +6,7 @@ This space is for contributors and maintainers to find technical documentation, 
 ## 🔧Getting the Project to Build
 - [Firefox iOS Manual Build Instructions](https://github.com/mozilla-mobile/firefox-ios/blob/main/firefox-ios/README.md#building-the-code)
 - [Focus iOS Manual Build Instructions](https://github.com/mozilla-mobile/firefox-ios/blob/main/focus-ios/README.md#focus-ios)
-- [Automatic Project Setup with FXIOS (in Beta)](https://github.com/mozilla-mobile/fxios-ctl#-fxios)
+- [Automated Project Setup with FXIOS](https://github.com/mozilla-mobile/firefox-ios/wiki/Automated-Project-Setup-with-FXIOS)
 
 ## 🚀 Getting Started
 - [Contribution Guidelines](https://github.com/mozilla-mobile/firefox-ios/blob/main/CONTRIBUTING.md)
