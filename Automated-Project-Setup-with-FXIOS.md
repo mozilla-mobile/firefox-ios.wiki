@@ -5,8 +5,8 @@ The recommended way of setting up the repo is through the [fxios](https://github
 Note that, if you're using a fork, you'll have to use the `--with-fork <fork-url>` option. This will set your fork as `origin` and the main firefox-ios repo as `upstream`. `fork-url` can be either the ssh or the https version.
 
 ```bash
-brew tap mozilla-mobile/fxios
 brew trust mozilla-mobile/fxios
+brew tap mozilla-mobile/fxios
 brew install fxios
 
 # Installing from the main repo
