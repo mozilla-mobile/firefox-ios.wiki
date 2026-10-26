@@ -61,14 +61,14 @@ _Note: this process is currently in flux, as the original repo hosting the Pytho
 
 ### Generate Advisory
 1. Navigate to the root of the foundation-security-advisories-private project
-2. Be sure to switch back to `master` branch (if needed), and pull the latest changes from remote
+2. Be sure to switch back to `main` branch (if needed), and pull the latest changes from remote
 3. Create virtual environment for this repository as it was done for secadv project
 4. Install project requirements with `pip install -r requirements.txt`
 5. Install local dependencies with `pip install ./`
 
 ### Create the YML file
 1. Find the latest .yml file present in the announcement folder `ls announce/YEAR`
-    - **Important note**: this process for identifying which MFSA file number to use is currently in flux. Right now we have other teams which will create branches (though not necessarily PRs) which "reserve" MFSA file numbers. Those files will not always be reflected immediately in the private repo's latest `master` branch.
+    - **Important note**: this process for identifying which MFSA file number to use is currently in flux. Right now we have other teams which will create branches (though not necessarily PRs) which "reserve" MFSA file numbers. Those files will not always be reflected immediately in the private repo's latest `main` branch.
     - The current advice from Tom for dealing with this potential conflict is:
         - _"If it's less than a week before release reach out to me or whoever is on advisory duty to figure out what number to use so you don't step on each other.  The day before release there will probably be a branch adv-NNN in the private repo with that release's advisories."_
 2. Navigate to the root of the secadv project and activate the virtual environment
