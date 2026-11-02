@@ -10,7 +10,7 @@ Much of the code in this project is very old and has decayed significantly since
 
 One of the steps we have taken is to introduce a local Swift package called BrowserKit. This package contains several libraries that take on specific responsibilities within the app. Read more about when and how to add to this package here:
 
-- [Working with BrowserKit](https://mozilla-hub.atlassian.net/wiki/spaces/FXIOS/pages/2493218927/Working+with+BrowserKit)
+- [Working with BrowserKit](https://github.com/mozilla-mobile/firefox-ios/wiki/Working-with-BrowserKit)
 
 ### Modern Swift Tools - SwiftUI & Swift Concurrency
 
