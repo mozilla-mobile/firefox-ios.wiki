@@ -1,5 +1,3 @@
-# Redux Guidelines FAQs
-
 # Before you continue
 
 This page involves some tidbits and guidelines when implementing or working with Redux in our application. If you are looking where to get started, please visit our other Redux wiki pages first:
