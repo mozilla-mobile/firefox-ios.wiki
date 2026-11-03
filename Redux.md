@@ -8,6 +8,7 @@ Image Credit: [Redux Middleware - A Guide For Beginners | Infinijith Blog](https
 We're using Redux to solve race conditions in our project. View controllers are often handling too much logic, and MVVM pattern used in some places in our application isn't solving race conditions issues. We have our own Redux library implemented under `BrowserKit`, and it's currently undergoing (as of 2024) to use Redux in new and older parts of our codebase, introducing that pattern one bit at a time. 
 
 ## Architecture
+<img width="840" alt="image" src="https://github.com/user-attachments/assets/464ec480-db21-4d37-b5d3-6f09af646839" />
 
 The base of Redux architecture is that information always only flows in one direction. We don’t have communication between individual view controllers or individual delegator callback blocks. Information flow is structured and set in one very specific way. It is important that actions are dispatched on a single thread and that new states are processed sequentially. There should be only one global thread-safe instance of a store.
 
@@ -55,6 +56,7 @@ AppState contains an array of `ActiveScreenState` and the reducer handles two ac
 The implementation of ActiveScreenState's reducer loops through the active screens array with the current state and action and the reducer of the active screens that can handle that action will return a new state.
 
 For every new screen that integrates Redux we need to add a case to `AppScreenState` and `AppScreen` enums and implement the related case in each reducer.
+
 
 ### Store
 
