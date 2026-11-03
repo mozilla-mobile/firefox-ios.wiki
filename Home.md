@@ -19,6 +19,8 @@ This space is for contributors and maintainers to find technical documentation, 
 
 ### Redux
 - [Redux](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux)
+- [Redux - How to Implement](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-%E2%80%90-How-to-Implement)
+- [Redux Guidelines FAQS](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-Guidelines---FAQs)
 
 ## 🔧 Development
 > ❗[Development homepage](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-homepage) contains all subpages.
