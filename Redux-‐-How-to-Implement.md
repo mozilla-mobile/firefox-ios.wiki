@@ -1,5 +1,3 @@
-# Redux ‐ How to Implement
-
 # How to add a new Redux component
 
 ### Introduction
