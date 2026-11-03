@@ -57,6 +57,8 @@ The implementation of ActiveScreenState's reducer loops through the active scree
 
 For every new screen that integrates Redux we need to add a case to `AppScreenState` and `AppScreen` enums and implement the related case in each reducer.
 
+<img width="622" alt="image" src="https://github.com/user-attachments/assets/766baede-a4c3-4c1e-8cfd-9cfb36a83b6e" />
+
 
 ### Store
 
