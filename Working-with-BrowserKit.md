@@ -14,6 +14,3 @@ For single classes or lightweight utilities that are intended to be shared acros
 
 When building out a new feature or refactoring code in the existing codebase, any large block of self-contained code would likely make sense to put in a new library within BrowserKit.
 
-## Technical Notes
-
-[How to create a BrowserKit package](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-create-a-BrowserKit-package)
