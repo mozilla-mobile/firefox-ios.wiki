@@ -1,5 +1,3 @@
-# Navigation and Coordinators
-
 # Context
 
 Coordinators are the current pattern used in our application to navigate. Coordinators are a specialized type of delegate that lets us remove the job of app navigation from our view controllers. They’ve been around for a while (since [2015](https://khanlou.com/2015/01/the-coordinator/)) and are used in a myriad of applications. They help to make our view controllers more manageable and reusable, while also letting us adjust our app's flow whenever we need. View controllers work best when they are stand alone in an app, unaware of their position in the app’s flow, or even that they are part of a flow in the first place. Not only does this help make our code easier to test and reason about, but it also allows you to re-use view controllers elsewhere in our app more easily. In other words, `ViewController A` is not aware it's presenting `ViewController B`, and `ViewController B` doesn't know it can also be presented from `ViewController C`.
