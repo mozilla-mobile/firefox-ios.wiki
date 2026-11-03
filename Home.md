@@ -22,6 +22,10 @@ This space is for contributors and maintainers to find technical documentation, 
 - [Redux - How to Implement](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-%E2%80%90-How-to-Implement)
 - [Redux Guidelines FAQS](https://github.com/mozilla-mobile/firefox-ios/wiki/Redux-Guidelines---FAQs)
 
+### BrowserViewController
+- [BrowserViewController View Hierarchy](https://github.com/mozilla-mobile/firefox-ios/wiki/BrowserViewController-view-hierarchy)
+- [BrowserViewController WebView Responsibilities](https://github.com/mozilla-mobile/firefox-ios/wiki/BrowserViewController-webview-responsibilities)
+
 ## 🔧 Development
 > ❗[Development homepage](https://github.com/mozilla-mobile/firefox-ios/wiki/Development-homepage) contains all subpages.
 
