@@ -22,7 +22,7 @@ To be able to do a security advisories, you'll need specific accesses and roles.
 
 ### Github Repo
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
-- git clone https://github.com/tomrittervg/secadv.git
+- git clone https://github.com/mozfreddyb/secadv
 - cd secadv && cp apikey-example.py apikey.py
 - Go to https://bugzilla.mozilla.org/userprefs.cgi?tab=apikey and create an API key. Paste it in apikey.py by keeping the leading and trailing ".
 
