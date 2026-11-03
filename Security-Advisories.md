@@ -55,7 +55,7 @@ _Note: this process is currently in flux, as the original repo hosting the Pytho
 2. Attach it to the bug
 
 ### Resolving missing CVEs
-- If the Bugzilla is missing a CVE (Common Vulnerabilities and Exposures) number, ask Matt R. (iOS team) or request in #release-coordination for a CVE  number: `@dveditz @tritter I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
+- If the Bugzilla is missing a CVE (Common Vulnerabilities and Exposures) number, ask Matt R. (iOS team) or request in #release-coordination for a CVE  number: `@dveditz @sfriedberger I need a CVE for https://bugzilla.mozilla.org/show_bug.cgi?id=xxx`
 - In some cases, you may have tickets that have not been assigned a CVE deliberately but still need to be included (by manually referencing an existing CVE). **If needed, you can force the script to output the YAML regardless of the missing CVE(s) by passing `--yaml force`.**
 - For steps to generate CVEs yourself, see Generating CVEs (bottom)
 
@@ -88,7 +88,7 @@ Hopefully there are no errors. If it has errors and you need help, contact the [
 ### Add and commit the file
 1. Create a new branch for your changes (e.g. `<your_initials>/firefox-130`)
 2. Add the newly-added YAML file, and commit it (e.g. `Advisories for Firefox iOS v130`)
-3. Create a PR ([repo](https://github.com/mozilla/foundation-security-advisories-private/)) with the new file, tagging @tritter and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
+3. Create a PR ([repo](https://github.com/mozilla/foundation-security-advisories-private/)) with the new file, tagging @sfriedberger and/or @dveditz for review (e.g. `Security advisories for Firefox iOS v130`)
     - Be sure to target the `advXXX` branch for the given release version (for example, `adv130` for v130).
 
 ### Deactivate the virtual environment
@@ -113,5 +113,5 @@ Typically you will not need to generate CVEs yourself, instead you can ping an e
 Note: if for some reason a CVE isn't used, it should not be ignored/discarded. Reach out to the security team, so that it can be tracked and reused later.
 
 # Publication
-Generally for iOS no further action should be needed. Once the private repo PR with the iOS advisories is merged, the release management team will handle the process of publishing the public announcement. If for some reason the advisory was created outside the normal release cycle schedule, you can ping #release-coordination to ask for the advisory to be made public (tag @tritter @dveditz for visibility).
+Generally for iOS no further action should be needed. Once the private repo PR with the iOS advisories is merged, the release management team will handle the process of publishing the public announcement. If for some reason the advisory was created outside the normal release cycle schedule, you can ping #release-coordination to ask for the advisory to be made public (tag @sfriedberger @dveditz for visibility).
 
