@@ -18,7 +18,7 @@ The process for Firefox and Focus tickets is largely identical. You will generat
 To be able to do a security advisories, you'll need specific accesses and roles. 
 - You'll need to be part of either Mozilla or Mozilla-mobile GitHub org. You can check if you are part of a group directly on your [GitHub Settings](https://github.com/settings/organizations).
 - Add your GitHub identity verified on [PeopleMo](https://people.mozilla.org/). You can add your GitHub identity directly on your PeopleMo profile page.
-- As of 2024/02, message @sfriedberger on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
+- As of 2026/11, message @sfriedberger on Slack to ask for access to https://github.com/mozilla/foundation-security-advisories-private.git
 
 ### Github Repo
 - git clone https://github.com/mozilla/foundation-security-advisories-private.git
