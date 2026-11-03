@@ -16,4 +16,4 @@ When building out a new feature or refactoring code in the existing codebase, an
 
 ## Technical Notes
 
-[How to create a BrowserKit package](https://mozilla-hub.atlassian.net/wiki/spaces/FXIOS/pages/2316894216/How+to+create+a+BrowserKit+package)
+[How to create a BrowserKit package](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-create-a-BrowserKit-package)
