@@ -14,12 +14,30 @@ One of the steps we have taken is to introduce a local Swift package called Brow
 
 ### Modern Swift Tools - SwiftUI & Swift Concurrency
 
-We want to encourage the use of new technologies in the codebase where it makes sense. The codebase currently has some SwiftUI and some Swift Concurrency and we plan to use more of these patterns going forward. However we do need to be careful with how we use these technologies as they can do more harm than good when used carelessly. See the pages below on details for how we want to incorporate these technologies going forward.
-
-- [How and When to use SwiftUI](https://github.com/mozilla-mobile/firefox-ios/wiki/How-and-When-to-use-SwiftUI)
-- [How to use Swift Concurrency](https://github.com/mozilla-mobile/firefox-ios/wiki/How-to-use-Swift-Concurrency)
+We want to encourage the use of new technologies in the codebase where it makes sense. The codebase currently has some SwiftUI and some Swift Concurrency and we plan to use more of these patterns going forward. However we do need to be careful with how we use these technologies as they can do more harm than good when used carelessly. See the SwiftUI page and Concurrency writeup below on details for how we want to incorporate these technologies going forward.
 
 At this point in time we do not use Combine.
+
+- [How and When to use SwiftUI](https://github.com/mozilla-mobile/firefox-ios/wiki/How-and-When-to-use-SwiftUI)
+
+### Concurrency Guidelines
+
+The migration to Swift 6 does not mean you cannot continue to use GCD and completion handlers. In fact, you can and should continue to use GCD where it makes sense.
+
+What we want to enforce is local *consistency.*
+
+### Swift Concurrency vs. GCD Rules
+
+- Avoid mixing GCD and Concurrency
+    - When working with old APIs and legacy code built on completion handlers, queues, thread locks, semaphores, etc., **continue to use GCD**
+    - When working with code that uses Strict Concurrency (actors, async, await, Tasks) then **continue to use Swift Concurrency**
+- *Never* mix low-level threading synchronization tools (e.g. locks, semaphores) with Swift Concurrency
+- Use checked continuations to bridge GCD to Swift Concurrency
+- Avoid calling asynchronous (`async`) code in synchronous contexts
+    - This is usually a recipe for misuse of `Task {}`and we want to avoid unstructured concurrency
+- *Never try to wait *for asynchronous (`async`) code called *in synchronous contexts*
+    -   There’s no safe way to wrap asynchronous code so you can call it from synchronous code and wait for the result ([learn more](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/concurrency/#Defining-and-Calling-Asynchronous-Functions))
+
 
 ### Extensions
 
