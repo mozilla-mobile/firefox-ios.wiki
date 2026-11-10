@@ -475,3 +475,13 @@ struct ExampleTests {
 }
 ```
 
+**Do not track Redux middlewares for memory leaks**
+
+Do not call trackForMemoryLeaks on Redux middlewares. Our middleware pattern registers provider closures with the store, and those closures strongly capture self. The store keeps the middleware alive, so the leak check always fails, even though the test and the production code are correct.
+
+It is possible to work around this by resetting the middleware's provider to an empty one before the test ends, but we decided not to, for two reasons:
+- It exists only to satisfy the leak check. It changes how the test sets up the middleware, so the test no longer matches production.
+- The extra helper and teardown steps add complexity for little benefit, because the check only reports the retain cycle the middleware pattern already has.
+
+Instead, test the middleware's behavior (the actions it dispatches and the state it produces) and leave leak tracking off. Keep tracking the objects a middleware depends on, such as view models, managers and services, in their own tests.
+
