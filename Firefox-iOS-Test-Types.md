@@ -38,17 +38,9 @@ For Firefox, iOS the full functional tests are included in the `FullFunctionalTe
 
 ## Performance Tests
 
-We leverage Firebase to test the app on the physical devices and some premade databases to measure the performance of the app under heavy load. The tests are run on Bitrise as scheduled builds a few times per week. These tests are developed, maintained and monitored by Mobile Test Engineering.
+We leverage Firebase [Robo test](https://firebase.google.com/docs/test-lab/ios/robo-ux-test) to crawl the Firefox iOS app methodically on a physical device. The information about any errors and crashes are recorded if they occurs.
 
-### Robo test on Firebase
-
-[Robo test](https://firebase.google.com/docs/test-lab/ios/robo-ux-test) crawls the Firefox iOS app methodically after the app is loaded to physical devices from Google Firebase. The information about any errors and crashes are recorded if they occurs.
-
-### History and Tabs
-
-The performance tests load some premade databases that are filled with data, such as history, bookmarks and tabs, before the app is started. These tests are run on a weekly basis to ensure that the app is still performant when the app handles the load. The statistics such as time and memory are recorded.
-
-The tests are included in the `PerformanceTestPlan` test plan.
+We leverage [Bitrise](https://bitrise.io/)'s iOS simulators to measure the performance of Firefox iOS app in the following areas: history, bookmarks, tabs and app start. These tests, which are included in the `PerformanceTestPlan` test plan, are developed, maintained and monitored by Mobile Test Engineering.
 
 ## Sync Integration Tests
 
